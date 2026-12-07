@@ -1,0 +1,1593 @@
+{
+    "count_qubits": 5,
+    "depth": 107,
+    "fitness": null,
+    "base_fitness": null,
+    "fidelity": 1.0,
+    "nsga2_rank": -1,
+    "nsga2_crowding_distance": 0.0,
+    "columns": [
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -1.6074803624538276
+                    ],
+                    "step_sizes": []
+                },
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        -1.5024097646273686
+                    ],
+                    "step_sizes": []
+                },
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        2
+                    ],
+                    "parameters": [
+                        -1.5338223058412666
+                    ],
+                    "step_sizes": []
+                },
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        3
+                    ],
+                    "parameters": [
+                        -1.5467352983461318
+                    ],
+                    "step_sizes": []
+                },
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        4
+                    ],
+                    "parameters": [
+                        1.4513439435914535
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.7474491759548412
+                    ],
+                    "step_sizes": []
+                },
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        1.0616334753822492
+                    ],
+                    "step_sizes": []
+                },
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        2
+                    ],
+                    "parameters": [
+                        1.6455219067461302
+                    ],
+                    "step_sizes": []
+                },
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        3
+                    ],
+                    "parameters": [
+                        1.597810664825245
+                    ],
+                    "step_sizes": []
+                },
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        4
+                    ],
+                    "parameters": [
+                        -0.2619581996247007
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -0.40851175928833694
+                    ],
+                    "step_sizes": []
+                },
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        -0.2613987783907481
+                    ],
+                    "step_sizes": []
+                },
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        2
+                    ],
+                    "parameters": [
+                        0.9186742730689215
+                    ],
+                    "step_sizes": []
+                },
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        3
+                    ],
+                    "parameters": [
+                        1.4552673016298883
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        4,
+                        3
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        3
+                    ],
+                    "parameters": [
+                        -1.5420179349390204
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        3
+                    ],
+                    "parameters": [
+                        0.20471944305091044
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        3
+                    ],
+                    "parameters": [
+                        -0.7895079348667275
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        3,
+                        2
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        2
+                    ],
+                    "parameters": [
+                        -1.453258771620983
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        2
+                    ],
+                    "parameters": [
+                        1.5540899212144716
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        2
+                    ],
+                    "parameters": [
+                        1.803914981318032
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        4,
+                        2
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        2
+                    ],
+                    "parameters": [
+                        2.0416341789635055
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        2
+                    ],
+                    "parameters": [
+                        1.7369271975867033
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        2
+                    ],
+                    "parameters": [
+                        -2.2389689297360893
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        3,
+                        2
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        2
+                    ],
+                    "parameters": [
+                        2.366218461158958
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        2
+                    ],
+                    "parameters": [
+                        2.515240294777671
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        2
+                    ],
+                    "parameters": [
+                        0.9879734174277939
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        2,
+                        1
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        -1.38112268873254
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        1.580162480402083
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        1.46225522645289
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        3,
+                        1
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        1.6866305381029818
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        1.533213215788079
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        -0.9439042738066279
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        2,
+                        1
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        1.8058719513841952
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        1.5225174924490363
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        -1.2086852776924388
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        4,
+                        1
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        1.5905423274117512
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        1.5675513821944072
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        -1.245049516521275
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        2,
+                        1
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        -1.8760338894587196
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        1.5655994040917947
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        1.5374256149092682
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        3,
+                        1
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        1.5407514415021968
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        1.5637798760671235
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        -2.029606034439419
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        2,
+                        1
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        -2.523989889895674
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        1.6073838055610996
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        1
+                    ],
+                    "parameters": [
+                        -2.8898650403711246
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        1,
+                        0
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -1.3374108683094326
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.5755256252104843
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.5359967311931895
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        2,
+                        0
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        2.067987122526258
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.575563610025011
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -1.589576008102611
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        1,
+                        0
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.5938760129339755
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.5735921568253575
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -1.6952018140788683
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        3,
+                        0
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.9856574495033268
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.5781344888581368
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -1.60566057851895
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        1,
+                        0
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -1.2453136499957993
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.5619213584955354
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.6261114440162707
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        2,
+                        0
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.5322832228810368
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.5758938790907078
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -1.3076399145126545
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        1,
+                        0
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -1.552261143327808
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        2.357204271831066
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.343969046884503
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        4,
+                        0
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.7253922737416119
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.6060505413454333
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -2.0183913055133775
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        1,
+                        0
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -1.5223781907144218
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.567498125865317
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.7067694711705892
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        2,
+                        0
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.690515857161655
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.589446381113435
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -1.879519923923406
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        1,
+                        0
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -1.5973873430648176
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.5730045188712205
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        0.5467166782308261
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        3,
+                        0
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.914394191385587
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.5580157281058962
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -1.4971691735431472
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        1,
+                        0
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -0.9933155103805027
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.6843152636037528
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.1825937769256178
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        2,
+                        0
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.6819535968446804
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.5713367803646188
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -1.5805103605817823
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "CXGate",
+                    "qubits": [
+                        1,
+                        0
+                    ],
+                    "parameters": [],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -0.267277905275658
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RYGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        1.5409778411482322
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        },
+        {
+            "gates": [
+                {
+                    "gate_class_name": "RZGate",
+                    "qubits": [
+                        0
+                    ],
+                    "parameters": [
+                        -0.9904303870251905
+                    ],
+                    "step_sizes": []
+                }
+            ]
+        }
+    ]
+}

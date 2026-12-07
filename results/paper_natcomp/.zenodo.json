@@ -1,0 +1,34 @@
+{
+    "upload_type": "dataset",
+    "title": "GAES4QCO Reproducibility Dataset: Adaptive Multi-Phase Evolutionary Dynamics and Failure Modes in NISQ Quantum State Preparation",
+    "creators": [
+        {
+            "name": "França de Lima, Luiz Miguel",
+            "affiliation": "Departamento de Computação, Universidade Federal Rural de Pernambuco, Recife, PE, Brazil",
+            "orcid": "0009-0008-3585-6534"
+        },
+        {
+            "name": "da Silva Alcântara, Maigan Stefanne",
+            "affiliation": "Departamento de Computação, Universidade Federal Rural de Pernambuco, Recife, PE, Brazil",
+            "orcid": "0000-0001-8765-3765"
+        }
+    ],
+    "description": "Consolidated benchmark evaluations, seed-matched Qiskit baselines, de-confounded RQ2 ablation summaries, operator telemetry, winning circuit genomes (best_circuits.tar.gz), and SHA-256 integrity manifests accompanying the Springer Natural Computing manuscript on GAES4QCO.",
+    "access_right": "open",
+    "license": "MIT",
+    "keywords": [
+        "Evolutionary algorithms",
+        "Quantum state preparation",
+        "NISQ noise",
+        "Multi-phase optimization",
+        "Evolution strategies",
+        "GAES4QCO"
+    ],
+    "related_identifiers": [
+        {
+            "identifier": "https://github.com/LuizMFL/GAES4QCO",
+            "relation": "isSupplementTo",
+            "scheme": "url"
+        }
+    ]
+}
