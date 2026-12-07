@@ -3,7 +3,7 @@ import time
 import json
 import logging
 from pathlib import Path
-from typing import List
+from typing import List, Optional
 
 import numpy as np
 from tqdm import tqdm
@@ -51,22 +51,31 @@ class ExperimentRunner:
         self.test_filename = test_filename
         self.container = container()
 
-    def _configure_container_for_phase(self, phase_config: PhaseConfig, observer_filename: str):
+    def _configure_container_for_phase(
+        self,
+        phase_config: PhaseConfig,
+        observer_filename: str,
+        max_evaluations: Optional[int] = None,
+    ) -> None:
         self.container.config.from_dict({
             "quantum": {
                 "target_statevector_data": self.config.target_statevector_data,
                 "num_qubits": self.config.num_qubits,
                 "target_depth": self.config.target_depth,
-                "allowed_gates": self.config.allowed_gates
+                "allowed_gates": self.config.allowed_gates,
+                "backend_seed": self.config.backend_seed,
+                "coupling_map_type": self.config.coupling_map_type,
+                "max_allowed_cx": self.config.max_allowed_cx,
             },
             "selection_strategy": {
+                "optimizer": self.config.optimizer_type,
                 "fitness": phase_config.fitness_evaluator.value if hasattr(phase_config.fitness_evaluator, 'value') else phase_config.fitness_evaluator,
                 "fitness_shaper": "sharing" if phase_config.use_fitness_sharing else "default",
                 "rate_adapter": "adaptive" if phase_config.use_adaptive_rates else "default",
                 "mutation": "bandit" if phase_config.use_bandit_mutation else "default",
                 "parent_selection": phase_config.parent_selection.value if hasattr(phase_config.parent_selection, 'value') else phase_config.parent_selection,
                 "survivor_selection": phase_config.survivor_selection.value if hasattr(phase_config.survivor_selection, 'value') else phase_config.survivor_selection,
-                "crossover": phase_config.crossover_strategy
+                "crossover": phase_config.crossover_strategy,
             },
             "evolution": {
                 "population_size": self.config.population_size,
@@ -77,7 +86,12 @@ class ExperimentRunner:
                 "max_depth": self.config.max_depth,
                 "min_depth": self.config.min_depth,
                 "stepsize": phase_config.use_stepsize,
-                "c_factor": self.config.c_factor
+                "c_factor": self.config.c_factor,
+                "fixed_angle_sigma": self.config.fixed_angle_sigma,
+                "memetic_phase_a_fraction": self.config.memetic_phase_a_fraction,
+                "cobyla_rhobeg": self.config.cobyla_rhobeg,
+                "hea_layers": self.config.hea_layers,
+                "max_evaluations": max_evaluations,
             },
             "adaptive_rates": {
                 "min_mutation_rate": phase_config.min_mutation_rate,
@@ -87,12 +101,12 @@ class ExperimentRunner:
             },
             "niching": {
                 "sharing_radius": self.config.sharing_radius,
-                "alpha": self.config.alpha
+                "alpha": self.config.alpha,
             },
             "observer": {
                 "filename": observer_filename,
-                "test_filename": self.test_filename
-            }
+                "test_filename": self.test_filename,
+            },
         })
 
     def run(self, position_id: int) -> dict:
@@ -120,6 +134,8 @@ class ExperimentRunner:
                 }
 
         population: Population = Population()
+        remaining_budget: Optional[int] = self.config.max_evaluations
+        cumulative_evals = 0
 
         total_generations = sum(p.generations for p in self.config.phases)
         short_name = Path(self.test_filename).stem[:15]
@@ -128,7 +144,7 @@ class ExperimentRunner:
         with tqdm(
                 total=total_generations,
                 position=position_id,
-                leave=False,  # Some quando terminar, para o próximo experimento assumir a linha
+                leave=False,
                 dynamic_ncols=True,
                 bar_format="{l_bar}{bar}| {n_fmt}/{total_fmt} [{elapsed}<{remaining}, {rate_fmt}]"
         ) as pbar:
@@ -136,7 +152,6 @@ class ExperimentRunner:
             for i, phase in enumerate(self.config.phases):
                 logging.info(f"--- FASE {i} ---")
 
-                # Atualiza o status visual mostrando a transição de fase!
                 pbar.set_description(f"⚙️ {short_name} [Fase {i + 1}/{len(self.config.phases)}]")
 
                 config_file_path = Path(config_file_paths[i])
@@ -148,11 +163,34 @@ class ExperimentRunner:
                     loaded_population = checkpoint_manager.load_phase_checkpoint(checkpoint_folder)
                     if loaded_population and loaded_population.get_individuals():
                         population = loaded_population
-                        # Preenche a barra para os checkpoints pulados
+                        if remaining_budget is not None:
+                            try:
+                                with open(results_file_path, 'r', encoding='utf-8') as f:
+                                    phase_res = json.load(f)
+                                used_in_phase = int(phase_res.get("summary", {}).get("total_fitness_evaluations", 0))
+                                cumulative_evals += used_in_phase
+                                remaining_budget = max(0, remaining_budget - used_in_phase)
+                            except (OSError, json.JSONDecodeError, ValueError, TypeError):
+                                pass
                         pbar.update(phase.generations)
                         continue
 
-                self._configure_container_for_phase(phase, results_file_path)
+                if phase.max_evaluations is not None and remaining_budget is not None:
+                    effective_budget: Optional[int] = min(phase.max_evaluations, remaining_budget)
+                elif phase.max_evaluations is not None:
+                    effective_budget = phase.max_evaluations
+                else:
+                    effective_budget = remaining_budget
+
+                self._configure_container_for_phase(
+                    phase,
+                    results_file_path,
+                    max_evaluations=effective_budget,
+                )
+                self.container.optimization.reset_singletons()
+                evaluator = self.container.optimization.evaluator()
+                if hasattr(evaluator, "reset_counts"):
+                    evaluator.reset_counts()
 
                 if not population.get_individuals():
                     pop_factory = self.container.population_fac()
@@ -166,8 +204,16 @@ class ExperimentRunner:
                     json.dump(self.config.to_dict(), f, indent=4)
 
                 optimizer = self.container.optimizer()
-                # Passa a barra de progresso para o Optimizer alimentar!
                 population = optimizer.run(population, phase.generations, phase.fidelity_threshold_stop, pbar)
+
+                phase_evals = (
+                    int(evaluator.call_count)
+                    if hasattr(evaluator, "call_count")
+                    else int(getattr(optimizer, "_total_evaluations", 0))
+                )
+                cumulative_evals += phase_evals
+                if remaining_budget is not None:
+                    remaining_budget = max(0, remaining_budget - phase_evals)
 
                 adapter = self.container.circuit.qiskit_adapter()
                 save_final_population(population.get_individuals(), adapter, config_file_path)
@@ -179,5 +225,6 @@ class ExperimentRunner:
         return {
             "seed": self.config.seed,
             "best_fitness": best_circuit.fitness if best_circuit else 0.0,
-            "duration_seconds": duration
+            "duration_seconds": duration,
+            "total_evaluations": cumulative_evals,
         }

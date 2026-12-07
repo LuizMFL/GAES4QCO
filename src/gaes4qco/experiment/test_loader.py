@@ -11,6 +11,7 @@ from experiment.config import ExperimentConfig, PhaseConfig, FitnessEvaluatorTyp
 from evolutionary_algorithm.selection import SelectionType
 from quantum_circuit.circuit import Circuit
 from quantum_circuit.interfaces import IQuantumCircuitAdapter
+from shared.exceptions import TargetCircuitError
 
 PROJECT_PATH = Path(__file__).resolve().parents[3]
 TARGET_DIR = PROJECT_PATH / "results" / "target_circuits"
@@ -46,16 +47,21 @@ class TestConfigLoader:
             raise FileNotFoundError(f"Arquivo alvo explícito não encontrado em: {filepath_json}")
 
         print(f"📂 Loading explicitly defined target circuit from {filepath_json.name}")
-        with open(filepath_json, "r", encoding="utf-8") as f:
-            data = json.load(f)
+        try:
+            with open(filepath_json, "r", encoding="utf-8") as f:
+                data = json.load(f)
 
-        container = QuantumCircuitContainer()
-        adapter = container.qiskit_adapter()
-        factory = container.circuit_factory()
+            container = QuantumCircuitContainer()
+            adapter = container.qiskit_adapter()
+            factory = container.circuit_factory()
 
-        circuit = factory.create_from_dict(data)
-        qiskit_circuit = adapter.from_domain(circuit)
-        target_sv = Statevector.from_instruction(qiskit_circuit)
+            circuit = factory.create_from_dict(data)
+            qiskit_circuit = adapter.from_domain(circuit)
+            target_sv = Statevector.from_instruction(qiskit_circuit)
+        except Exception as exc:
+            raise TargetCircuitError(
+                f"Falha ao carregar circuito alvo '{filepath_json}': {exc}"
+            ) from exc
 
         return target_sv, str(filepath_json.with_suffix(''))
 
@@ -104,8 +110,9 @@ class TestConfigLoader:
             return json.load(f)
 
     @staticmethod
-    def _build_phase(phase_dict: dict) -> PhaseConfig:
+    def _build_phase(phase_dict: dict, parent_cfg: Optional[dict] = None) -> PhaseConfig:
         """Constructs a PhaseConfig from its dict representation."""
+        parent = parent_cfg or {}
         return PhaseConfig(
             use_stepsize=phase_dict["use_stepsize"],
             fitness_evaluator=FitnessEvaluatorType[phase_dict["fitness_evaluator"].upper()],
@@ -117,18 +124,19 @@ class TestConfigLoader:
             crossover_strategy=phase_dict["crossover_strategy"].lower(),
             generations=int(phase_dict["generations"]),
             fidelity_threshold_stop=phase_dict.get("fidelity_threshold_stop"),
-            crossover_rate=phase_dict.get("crossover_rate"),
-            mutation_rate=phase_dict.get("mutation_rate"),
-            min_mutation_rate=phase_dict.get("min_mutation_rate"),
-            max_mutation_rate=phase_dict.get("max_mutation_rate"),
-            min_crossover_rate=phase_dict.get("min_crossover_rate"),
-            max_crossover_rate=phase_dict.get("max_crossover_rate"),
-            result_filepath=phase_dict.get("result_filepath")
+            crossover_rate=phase_dict.get("crossover_rate", parent.get("crossover_rate")),
+            mutation_rate=phase_dict.get("mutation_rate", parent.get("mutation_rate")),
+            min_mutation_rate=phase_dict.get("min_mutation_rate", parent.get("min_mutation_rate")),
+            max_mutation_rate=phase_dict.get("max_mutation_rate", parent.get("max_mutation_rate")),
+            min_crossover_rate=phase_dict.get("min_crossover_rate", parent.get("min_crossover_rate")),
+            max_crossover_rate=phase_dict.get("max_crossover_rate", parent.get("max_crossover_rate")),
+            result_filepath=phase_dict.get("result_filepath"),
+            max_evaluations=phase_dict.get("max_evaluations"),
         )
 
     def _build_experiment(self, cfg: dict) -> ExperimentConfig:
         """Constructs an ExperimentConfig, filling only required fields."""
-        phases = [self._build_phase(p) for p in cfg["phases"]]
+        phases = [self._build_phase(p, parent_cfg=cfg) for p in cfg["phases"]]
 
         if "seed_target" not in cfg and "filename_target_circuit" in cfg:
             target_path = PROJECT_PATH / cfg["filename_target_circuit"]
@@ -157,7 +165,10 @@ class TestConfigLoader:
         optional_keys = [
             "allowed_gates", "num_qubits", "elitism_size", "population_size",
             "tournament_size", "diversity_threshold", "injection_rate",
-            "sharing_radius", "alpha", "c_factor"
+            "sharing_radius", "alpha", "c_factor",
+            "optimizer_type", "max_evaluations", "coupling_map_type",
+            "backend_seed", "results_subdir", "max_allowed_cx", "fixed_angle_sigma",
+            "memetic_phase_a_fraction", "cobyla_rhobeg", "hea_layers",
         ]
         for key in optional_keys:
             if key in cfg:

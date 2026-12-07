@@ -1,4 +1,5 @@
 import enum
+import math
 from dataclasses import dataclass, asdict, is_dataclass
 from enum import Enum
 from typing import List, Any, Optional, Generator
@@ -7,7 +8,17 @@ import json
 import hashlib
 
 from evolutionary_algorithm.selection import SelectionType
+from shared.exceptions import InvalidConfigurationError
 from shared.value_objects import CrossoverType
+
+VALID_OPTIMIZER_TYPES = {
+    "ga",
+    "random_search",
+    "one_plus_one_es",
+    "one_plus_one_es_cobyla",
+    "hea_cobyla",
+}
+VALID_COUPLING_MAP_TYPES = {None, "line", "ring"}
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
@@ -40,6 +51,7 @@ class PhaseConfig:
     max_crossover_rate: Optional[float] = None
 
     result_filepath: Optional[str] = None
+    max_evaluations: Optional[int] = None
 
 
 @dataclass
@@ -62,8 +74,54 @@ class ExperimentConfig:
     sharing_radius: Optional[float] = None
     alpha: Optional[float] = None
     c_factor: Optional[float] = None
+    optimizer_type: str = "ga"
+    max_evaluations: Optional[int] = None
+    coupling_map_type: Optional[str] = None
+    backend_seed: int = 42
+    results_subdir: Optional[str] = None
+    max_allowed_cx: int = 14
+    fixed_angle_sigma: Optional[float] = None
+    memetic_phase_a_fraction: Optional[float] = None
+    cobyla_rhobeg: Optional[float] = None
+    hea_layers: Optional[int] = None
 
     def __post_init__(self):
+        if self.max_allowed_cx <= 0:
+            raise InvalidConfigurationError("max_allowed_cx deve ser positivo.")
+        if self.fixed_angle_sigma is not None and (
+            isinstance(self.fixed_angle_sigma, bool)
+            or not math.isfinite(float(self.fixed_angle_sigma))
+            or self.fixed_angle_sigma <= 0
+        ):
+            raise InvalidConfigurationError("fixed_angle_sigma deve ser positivo quando fornecido.")
+        if self.memetic_phase_a_fraction is not None and (
+            isinstance(self.memetic_phase_a_fraction, bool)
+            or not math.isfinite(float(self.memetic_phase_a_fraction))
+            or not (0.0 <= float(self.memetic_phase_a_fraction) <= 1.0)
+        ):
+            raise InvalidConfigurationError("memetic_phase_a_fraction deve estar em [0.0, 1.0].")
+        if self.cobyla_rhobeg is not None and (
+            isinstance(self.cobyla_rhobeg, bool)
+            or not math.isfinite(float(self.cobyla_rhobeg))
+            or float(self.cobyla_rhobeg) <= 0.0
+        ):
+            raise InvalidConfigurationError("cobyla_rhobeg deve ser positivo quando fornecido.")
+        if self.hea_layers is not None and (
+            isinstance(self.hea_layers, bool)
+            or not isinstance(self.hea_layers, int)
+            or self.hea_layers <= 0
+        ):
+            raise InvalidConfigurationError("hea_layers deve ser inteiro positivo quando fornecido.")
+        if self.optimizer_type not in VALID_OPTIMIZER_TYPES:
+            raise InvalidConfigurationError(
+                f"optimizer_type inválido: '{self.optimizer_type}'. Valores suportados: {sorted(VALID_OPTIMIZER_TYPES)}."
+            )
+        if self.coupling_map_type not in VALID_COUPLING_MAP_TYPES:
+            raise InvalidConfigurationError(
+                f"coupling_map_type inválido: '{self.coupling_map_type}'. Valores suportados: None, 'line', 'ring'."
+            )
+        if self.max_evaluations is not None and self.max_evaluations < 0:
+            raise InvalidConfigurationError("max_evaluations não pode ser negativo.")
         uses_tournament = any(
             p.parent_selection == SelectionType.TOURNAMENT or
             p.survivor_selection == SelectionType.TOURNAMENT
@@ -73,6 +131,8 @@ class ExperimentConfig:
         uses_stepsize = any(p.use_stepsize for p in self.phases)
 
         for i, p in enumerate(self.phases):
+            if p.max_evaluations is not None and p.max_evaluations < 0:
+                raise InvalidConfigurationError(f"max_evaluations na fase {i} não pode ser negativo.")
             if not p.use_adaptive_rates and (p.crossover_rate is None or p.mutation_rate is None):
                 raise ValueError(f"crossover_rate e mutation_rate são exigidos na fase {i} (taxas fixas).")
             if p.use_adaptive_rates and None in (p.min_mutation_rate, p.max_mutation_rate, p.min_crossover_rate,
@@ -107,9 +167,31 @@ class ExperimentConfig:
         data = asdict(self)
         data.pop("target_statevector_data", None)
         data.pop("resume_from_checkpoint", None)
+        if data.get("optimizer_type") == "ga":
+            data.pop("optimizer_type", None)
+        if data.get("max_evaluations") is None:
+            data.pop("max_evaluations", None)
+        if data.get("coupling_map_type") is None:
+            data.pop("coupling_map_type", None)
+        if data.get("backend_seed") == 42:
+            data.pop("backend_seed", None)
+        if data.get("results_subdir") is None:
+            data.pop("results_subdir", None)
+        if data.get("max_allowed_cx") == 14:
+            data.pop("max_allowed_cx", None)
+        if data.get("fixed_angle_sigma") is None:
+            data.pop("fixed_angle_sigma", None)
+        if data.get("memetic_phase_a_fraction") is None:
+            data.pop("memetic_phase_a_fraction", None)
+        if data.get("cobyla_rhobeg") is None:
+            data.pop("cobyla_rhobeg", None)
+        if data.get("hea_layers") is None:
+            data.pop("hea_layers", None)
         if "phases" in data:
             for phase in data["phases"]:
                 phase.pop("result_filepath", None)
+                if phase.get("max_evaluations") is None:
+                    phase.pop("max_evaluations", None)
 
         def custom_serializer(o):
             if is_dataclass(o): return asdict(o)
@@ -125,7 +207,7 @@ class ExperimentConfig:
 
     @property
     def config_file_path(self) -> Generator[str, Any, None]:
-        folder_path = PROJECT_ROOT / "results"
+        folder_path = PROJECT_ROOT / self.results_subdir if self.results_subdir else PROJECT_ROOT / "results"
         for i, (config_foldername, config_hash) in enumerate(zip(self.get_config_foldername(), self.get_config_hash())):
             folder_path = folder_path / config_foldername
             yield str(folder_path / f"{config_hash}_config.json")

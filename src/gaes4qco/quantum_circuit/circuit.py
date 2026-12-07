@@ -19,7 +19,6 @@ class Circuit:
         self.count_qubits = count_qubits
         self.columns = columns
         self.fitness = fitness
-        self.base_fitness = fitness
         self.base_fitness = base_fitness
         self.fidelity = fidelity
         self.rank: int = -1
@@ -36,11 +35,12 @@ class Circuit:
     def depth(self) -> int:
         return len(self.columns)
 
-    def get_structural_key(self, round_decimals: int = 5) -> Tuple:
+    def get_structural_key(self, round_decimals: Optional[int] = 5) -> Tuple:
         """
         Calcula e retorna uma chave única e imutável que representa a estrutura do circuito.
         Mantém a direcionalidade de gates multi-qubits intacta e discretiza parâmetros
         contínuos para diferenciar variações angulares significativas na distância de Levenshtein.
+        Quando `round_decimals` é `None`, retorna apenas o esqueleto (gate-type + qubits).
         """
         col_tuples = []
         for col in self.columns:
@@ -51,7 +51,10 @@ class Circuit:
             gate_tuples = []
             for gate in sorted_gates:
                 # Arredonda os parâmetros contínuos para a precisão desejada (discretização)
-                rounded_params = tuple(round(p, round_decimals) for p in gate.parameters) if gate.parameters else ()
+                if round_decimals is None:
+                    rounded_params = ()
+                else:
+                    rounded_params = tuple(round(p, round_decimals) for p in gate.parameters) if gate.parameters else ()
 
                 gate_sig = (gate.gate_class.__name__, tuple(gate.qubits), rounded_params)
                 gate_tuples.append(gate_sig)

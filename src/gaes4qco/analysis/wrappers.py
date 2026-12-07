@@ -60,3 +60,10 @@ class DistanceMetricProfilerWrapper(BaseProfilerWrapper, IDistanceMetric):
     @profile_time
     def calculate(self, *args, **kwargs):
         return self._decorated.calculate(*args, **kwargs)
+
+    def get_key(self, circuit):
+        return self._decorated.get_key(circuit)
+
+    @profile_time
+    def calculate_from_keys(self, key1, key2):
+        return self._decorated.calculate_from_keys(key1, key2)

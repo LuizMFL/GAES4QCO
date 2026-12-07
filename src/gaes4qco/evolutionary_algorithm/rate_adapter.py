@@ -8,6 +8,10 @@ class FixedRateAdapter(IRateAdapter):
     def __init__(self, crossover_rate: float, mutation_rate: float):
         self._rates = EvolutionRates(crossover_rate, mutation_rate)
 
+    @property
+    def requires_diversity(self) -> bool:
+        return False
+
     def adapt(self, diversity: float) -> EvolutionRates:
         # Simplesmente retorna as taxas fixas, ignorando a diversidade.
         return self._rates
@@ -24,6 +28,10 @@ class DiversityAdaptiveRateAdapter(IRateAdapter):
         self.max_mr = max_mutation_rate
         self.min_cr = min_crossover_rate
         self.max_cr = max_crossover_rate
+
+    @property
+    def requires_diversity(self) -> bool:
+        return True
 
     def adapt(self, diversity: float) -> EvolutionRates:
         """

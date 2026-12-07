@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Union
+from typing import Any, Union
 
 from qiskit.quantum_info import Statevector
 
@@ -30,6 +30,16 @@ class IPlotter(ABC):
 
 
 class IDistanceMetric(ABC):
+
+    @staticmethod
+    def get_key(circuit: Circuit) -> Any:
+        """Extrai a representação estrutural pré-computada de um circuito."""
+        pass
+
+    @staticmethod
+    def calculate_from_keys(key1: Any, key2: Any) -> float:
+        """Calcula a distância entre duas representações estruturais pré-computadas."""
+        pass
 
     @staticmethod
     def calculate(ind1: Circuit, ind2: Circuit) -> float:

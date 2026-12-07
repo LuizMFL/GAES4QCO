@@ -1,19 +1,41 @@
 import random
 from inspect import Parameter, signature
-from typing import Type, List, Dict, Tuple, Optional
+from typing import Dict, List, Optional, Tuple, Type
 
 from numpy import pi as PI
 from qiskit.circuit import Gate as QiskitGate
-
-from qiskit.circuit.library.standard_gates import (
-    XGate, YGate, ZGate, HGate, SGate, TGate, SXGate,
-    RXGate, RYGate, RZGate, PhaseGate, UGate, CXGate, CZGate,
-    CYGate, DCXGate, ECRGate, RZXGate, RZZGate, RXXGate, RYYGate,
-    CHGate, RCCXGate, IGate, RGate, CU1Gate, CU3Gate
+from qiskit.circuit.library import (
+    CHGate,
+    CPhaseGate,
+    CUGate,
+    CXGate,
+    CYGate,
+    CZGate,
+    DCXGate,
+    ECRGate,
+    HGate,
+    IGate,
+    PhaseGate,
+    RCCXGate,
+    RGate,
+    RXGate,
+    RXXGate,
+    RYGate,
+    RYYGate,
+    RZGate,
+    RZXGate,
+    RZZGate,
+    SGate,
+    SXGate,
+    TGate,
+    UGate,
+    XGate,
+    YGate,
+    ZGate,
 )
+from shared.value_objects import StepSize
 
 from .gate import Gate
-from shared.value_objects import StepSize
 
 
 class GateFactory:
@@ -34,7 +56,7 @@ class GateFactory:
                 UGate, PhaseGate, RGate, RXGate, RYGate, RZGate],
             2: [RXXGate, RYYGate, RZZGate, RZXGate,
                 DCXGate, ECRGate, CXGate, CZGate, CYGate,
-                CU1Gate, CU3Gate, CHGate],
+                CPhaseGate, CUGate, CHGate],
             3: [RCCXGate],
         }
 
@@ -45,6 +67,11 @@ class GateFactory:
             for cls in gate_list
             if (self._allowed_gates is None or cls.__name__ in self._allowed_gates)
         }
+
+        if self._allowed_gates is None or "CU1Gate" in self._allowed_gates or "CPhaseGate" in self._allowed_gates:
+            self._gate_name_map.setdefault("CU1Gate", CPhaseGate)
+        if self._allowed_gates is None or "CU3Gate" in self._allowed_gates or "CUGate" in self._allowed_gates:
+            self._gate_name_map.setdefault("CU3Gate", CUGate)
 
         # Reconstrói o mapa filtrado
         self._gate_class_map: Dict[int, List[Type[QiskitGate]]] = {}
@@ -79,8 +106,6 @@ class GateFactory:
         Cria uma IGate (porta identidade) fixa em um qubit específico.
         Não adiciona aleatoriedade, usada em casos de preenchimento estrutural.
         """
-        from qiskit.circuit.library.standard_gates import IGate
-
         return Gate(
             gate_class=IGate,
             qubits=[qubit],
@@ -98,13 +123,17 @@ class GateFactory:
         if not gate_class:
             raise ValueError(f"Gate '{gate_name}' desconhecido. Não é possível reconstruir o circuito.")
 
+        parameters = data.get("parameters")
+        if gate_name == "CU3Gate" and parameters is not None and len(parameters) == 3:
+            parameters = [*parameters, 0.0]
+
         steps_sizes_dict = data.get("step_sizes")
         steps_sizes = [StepSize(**step_size) for step_size in steps_sizes_dict] if steps_sizes_dict else None
 
         return Gate(
             gate_class=gate_class,
             qubits=data.get("qubits"),
-            parameters=data.get("parameters"),
+            parameters=parameters,
             steps_sizes=steps_sizes
         )
 
@@ -140,7 +169,11 @@ class GateFactory:
         generated_angles = []
         for p in sig.parameters.values():
             # Verifica se é um parâmetro de ângulo que precisa ser preenchido
-            if p.name not in ['self', 'label'] and p.default is Parameter.empty:
+            if (
+                p.name not in ("self", "label", "ctrl_state")
+                and p.kind in (Parameter.POSITIONAL_ONLY, Parameter.POSITIONAL_OR_KEYWORD)
+                and p.default is Parameter.empty
+            ):
                 angle = random.uniform(0, PI) if "theta" in p.name else random.uniform(0, 2 * PI)
                 generated_angles.append(angle)
         return generated_angles

@@ -1,13 +1,14 @@
-import random
 import math
-from typing import List, Optional
+import random
+from typing import Any, Dict, List, Optional
 
-from shared.value_objects import StepSize
-from .interfaces import IMutationStrategy, IMutationPopulation
-from .population import Population
+from optimization.interfaces import IFitnessEvaluator
 from quantum_circuit.circuit import Circuit, Column
 from quantum_circuit.gate_factory import GateFactory
-from optimization.interfaces import IFitnessEvaluator
+from shared.value_objects import StepSize
+
+from .interfaces import IMutationPopulation, IMutationStrategy
+from .population import Population
 
 
 def _reset_evaluation_flags(circuit: Circuit):
@@ -25,6 +26,9 @@ class RandomMutationSelector(IMutationPopulation):
     ):
         self._strategies = mutation_strategies
         self.mutation_rate = mutation_rate
+        self._counts: Dict[str, int] = {s.__class__.__name__: 0 for s in self._strategies}
+        self._cx_deltas: Dict[str, float] = {s.__class__.__name__: 0.0 for s in self._strategies}
+        self._total_applications: int = 0
 
     def mutate(self, population: Population) -> Population:
         mutated_individuals = []
@@ -34,14 +38,36 @@ class RandomMutationSelector(IMutationPopulation):
                 applicable_strategies = [s for s in self._strategies if s.can_apply(individual_copy)]
                 if applicable_strategies:
                     strategy: IMutationStrategy = random.choice(applicable_strategies)
+                    pre_cx = individual_copy.get_cx_count()
                     mutated_circuit = strategy.mutate_individual(individual_copy)
-                    _reset_evaluation_flags(mutated_circuit)
+                    post_cx = mutated_circuit.get_cx_count()
+                    strategy_name = strategy.__class__.__name__
+                    self._counts[strategy_name] = self._counts.get(strategy_name, 0) + 1
+                    self._cx_deltas[strategy_name] = self._cx_deltas.get(strategy_name, 0.0) + float(post_cx - pre_cx)
+                    self._total_applications += 1
                     mutated_individuals.append(mutated_circuit)
                 else:
                     mutated_individuals.append(circuit)
             else:
                 mutated_individuals.append(circuit)
         return Population(mutated_individuals)
+
+    def get_telemetry(self) -> Dict[str, Any]:
+        """Retorna telemetria acumulada de aplicações por operador e deriva de CX."""
+        total = self._total_applications
+        return {
+            "arm_counts": dict(self._counts),
+            "arm_shares": {
+                name: (count / total if total > 0 else 0.0)
+                for name, count in self._counts.items()
+            },
+            "arm_mean_rewards": {name: 0.0 for name in self._counts},
+            "arm_cx_deltas": {
+                name: (self._cx_deltas[name] / self._counts[name] if self._counts[name] > 0 else 0.0)
+                for name in self._counts
+            },
+            "total_applications": total,
+        }
 
 
 class BanditMutationSelector(IMutationPopulation):
@@ -56,6 +82,7 @@ class BanditMutationSelector(IMutationPopulation):
         self._fitness_evaluator = fitness_evaluator
         self._rewards = {s.__class__.__name__: 0.0 for s in self._strategies}
         self._counts = {s.__class__.__name__: 0 for s in self._strategies}
+        self._cx_deltas: Dict[str, float] = {s.__class__.__name__: 0.0 for s in self._strategies}
         self._total_applications = 0
 
     def _select_strategy(self, individual: Circuit) -> IMutationStrategy:
@@ -85,28 +112,59 @@ class BanditMutationSelector(IMutationPopulation):
                 individual_copy = circuit.copy()
                 strategy = self._select_strategy(individual_copy)
 
-                individual_copy.fitness, individual_copy.fidelity = self._fitness_evaluator.evaluate(
-                        individual_copy)
-                individual_copy.base_fitness = individual_copy.fitness
+                if individual_copy.fidelity is None or individual_copy.base_fitness is None:
+                    individual_copy.fitness, individual_copy.fidelity = self._fitness_evaluator.evaluate(
+                        individual_copy
+                    )
+                    individual_copy.base_fitness = individual_copy.fitness
 
                 original_fitness = individual_copy.base_fitness
+                pre_cx = individual_copy.get_cx_count()
 
                 mutated_circuit = strategy.mutate_individual(individual_copy)
-                _reset_evaluation_flags(mutated_circuit)
-                mutated_circuit.fitness, mutated_circuit.fidelity = self._fitness_evaluator.evaluate(
-                    mutated_circuit)
-                mutated_circuit.base_fitness = mutated_circuit.fitness
+                post_cx = mutated_circuit.get_cx_count()
+                if mutated_circuit.fidelity is None or mutated_circuit.fitness is None:
+                    mutated_circuit.fitness, mutated_circuit.fidelity = self._fitness_evaluator.evaluate(
+                        mutated_circuit
+                    )
+                    mutated_circuit.base_fitness = mutated_circuit.fitness
 
-                reward = mutated_circuit.fitness - original_fitness
+                post_fitness = (
+                    mutated_circuit.base_fitness
+                    if mutated_circuit.base_fitness is not None
+                    else mutated_circuit.fitness
+                )
+                reward = post_fitness - original_fitness
                 strategy_name = strategy.__class__.__name__
                 self._counts[strategy_name] += 1
                 self._rewards[strategy_name] += reward
+                self._cx_deltas[strategy_name] = self._cx_deltas.get(strategy_name, 0.0) + float(post_cx - pre_cx)
                 self._total_applications += 1
 
                 mutated_individuals.append(mutated_circuit)
             else:
                 mutated_individuals.append(circuit)
         return Population(mutated_individuals)
+
+    def get_telemetry(self) -> Dict[str, Any]:
+        """Retorna telemetria UCB1 acumulada: contagens, frações, recompensas médias e deriva de CX."""
+        total = self._total_applications
+        return {
+            "arm_counts": dict(self._counts),
+            "arm_shares": {
+                name: (count / total if total > 0 else 0.0)
+                for name, count in self._counts.items()
+            },
+            "arm_mean_rewards": {
+                name: (self._rewards[name] / self._counts[name] if self._counts[name] > 0 else 0.0)
+                for name in self._counts
+            },
+            "arm_cx_deltas": {
+                name: (self._cx_deltas[name] / self._counts[name] if self._counts[name] > 0 else 0.0)
+                for name in self._counts
+            },
+            "total_applications": total,
+        }
 
 
 class SwapColumnsMutation(IMutationStrategy):
@@ -117,6 +175,7 @@ class SwapColumnsMutation(IMutationStrategy):
         col1_idx, col2_idx = random.sample(range(circuit.depth), 2)
         circuit.columns[col1_idx], circuit.columns[col2_idx] = \
             circuit.columns[col2_idx], circuit.columns[col1_idx]
+        _reset_evaluation_flags(circuit)
         return circuit
 
 
@@ -136,6 +195,7 @@ class SingleGateFlipMutation(IMutationStrategy):
         new_gate = self._gate_factory.build_gate(removed_gate.qubits, self.use_evolutionary_strategy)
         target_col.add_gate(new_gate)
         circuit.columns[col_idx] = target_col
+        _reset_evaluation_flags(circuit)
         return circuit
 
 
@@ -178,14 +238,29 @@ class ChangeDepthMutation(IMutationStrategy):
                     except ValueError:
                         break
                 circuit.columns.append(new_column)
+        if actual_change != 0:
+            _reset_evaluation_flags(circuit)
         return circuit
 
 
 class GateParameterMutation(IMutationStrategy):
-    def __init__(self, fitness_evaluator: IFitnessEvaluator, c_factor: Optional[float], use_evolutionary_strategy: bool):
+    def __init__(
+        self,
+        fitness_evaluator: IFitnessEvaluator,
+        c_factor: Optional[float],
+        use_evolutionary_strategy: bool,
+        fixed_angle_sigma: Optional[float] = None,
+    ):
+        if fixed_angle_sigma is not None and (
+            isinstance(fixed_angle_sigma, bool)
+            or not math.isfinite(float(fixed_angle_sigma))
+            or fixed_angle_sigma <= 0
+        ):
+            raise ValueError("fixed_angle_sigma deve ser positivo quando fornecido.")
         self._fitness_evaluator = fitness_evaluator
         self._c_factor = c_factor
         self.use_evolutionary_strategy = use_evolutionary_strategy
+        self._fixed_angle_sigma = fixed_angle_sigma
 
     def can_apply(self, circuit: Circuit) -> bool:
         return any(gate.parameters for col in circuit.columns for gate in col.get_gates())
@@ -208,8 +283,9 @@ class GateParameterMutation(IMutationStrategy):
                 target_gate.steps_sizes = [StepSize() for _ in target_gate.parameters]
 
         if target_gate.steps_sizes and i_param < len(target_gate.steps_sizes):
-            circuit.fitness, circuit.fidelity = self._fitness_evaluator.evaluate(circuit)
-            circuit.base_fitness = circuit.fitness
+            if circuit.fidelity is None or circuit.base_fitness is None:
+                circuit.fitness, circuit.fidelity = self._fitness_evaluator.evaluate(circuit)
+                circuit.base_fitness = circuit.fitness
             original_fitness = circuit.base_fitness
 
             step_size = target_gate.steps_sizes[i_param]
@@ -233,7 +309,8 @@ class GateParameterMutation(IMutationStrategy):
             elif success_rate < 1/5:
                 step_size.sigma *= self._c_factor
         else:
-            change = random.gauss(0, math.pi / 4)
+            sigma = self._fixed_angle_sigma if self._fixed_angle_sigma is not None else (math.pi / 4)
+            change = random.gauss(0, sigma)
             target_gate.parameters[i_param] = (target_gate.parameters[i_param] + change) % (2 * math.pi)
             _reset_evaluation_flags(circuit)
 
@@ -241,12 +318,35 @@ class GateParameterMutation(IMutationStrategy):
 
 
 class SwapControlTargetMutation(IMutationStrategy):
-    CONTROL_GATE_NAMES = {"CXGate", "CZGate", "CYGate", "DCXGate", "ECRGate", "CHGate", "RCCXGate", "CU1Gate", "CU3Gate"}
+    CONTROL_GATE_NAMES = {
+        "CXGate",
+        "CZGate",
+        "CYGate",
+        "DCXGate",
+        "ECRGate",
+        "CHGate",
+        "RCCXGate",
+        "CPhaseGate",
+        "CUGate",
+        "CU1Gate",
+        "CU3Gate",
+    }
 
     @staticmethod
     def _get_num_controls(gate_class):
         name = gate_class.__name__
-        if name in {"CXGate", "CZGate", "CYGate", "DCXGate", "ECRGate", "CHGate", "CU1Gate", "CU3Gate"}:
+        if name in {
+            "CXGate",
+            "CZGate",
+            "CYGate",
+            "DCXGate",
+            "ECRGate",
+            "CHGate",
+            "CPhaseGate",
+            "CUGate",
+            "CU1Gate",
+            "CU3Gate",
+        }:
             return 1
         if name == "RCCXGate":
             return 2
@@ -283,4 +383,5 @@ class SwapControlTargetMutation(IMutationStrategy):
         new_qubits[idx_control], new_qubits[idx_target] = new_qubits[idx_target], new_qubits[idx_control]
         
         target_gate.qubits = new_qubits
+        _reset_evaluation_flags(circuit)
         return circuit

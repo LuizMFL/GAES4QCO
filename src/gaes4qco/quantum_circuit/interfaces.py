@@ -1,7 +1,8 @@
 from abc import ABC, abstractmethod
-from typing import Dict, Any
+from typing import Any, Dict, Optional, Union
 
 from qiskit.circuit import QuantumCircuit as QiskitCircuit
+from qiskit.quantum_info import Statevector
 from .circuit import Circuit
 
 
@@ -19,10 +20,17 @@ class IQuantumCircuitAdapter(ABC):
 class IQuantumExecutor(ABC):
     """Interface para classes que executam um circuito quântico e retornam os resultados."""
     @abstractmethod
-    def execute(self, circuit: Circuit, shots: int, measure: bool, verbose: bool = True) -> Dict[str, int]:
+    def execute(
+        self,
+        circuit: Circuit,
+        shots: int,
+        measure: bool = True,
+        verbose: bool = True,
+        seed_simulator: Optional[int] = None,
+    ) -> Union[Dict[str, int], Statevector]:
         """
         Executa um circuito por um número de 'shots' (medições) e retorna
-        a contagem de resultados (ex: {'001': 512, '101': 488}).
+        a contagem de resultados (ex: {'001': 512, '101': 488}) ou um Statevector.
         """
         pass
 
