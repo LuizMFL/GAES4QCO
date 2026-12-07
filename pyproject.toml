@@ -1,40 +1,48 @@
 [project]
 name = "gaes4qco"
 version = "0.2.1"
-description = "Pacote para otimização de Circuitos Quânticos"
-authors = []
+description = "Genetic Algorithms and Evolution Strategies for Quantum Circuit Optimization"
+authors = [
+    { name = "Luiz M. F. L.", email = "luiz.m.franca1@gmail.com" },
+]
 dependencies = [
-    "qiskit==0.46.0",
-    "numpy",
+    "qiskit>=1.4.2,<2.0.0",
+    "qiskit-aer>=0.15.1,<0.17.0",
+    "numpy<2.0.0",
+    "scipy>=1.11,<1.14",
     "dependency-injector",
-    "qiskit-aer-gpu==0.13.3",
-    "qiskit-ibm-provider==0.9.0",
-    "matplotlib"
+    "matplotlib",
+    "pylatexenc",
+    "tqdm",
 ]
 readme = "README.md"
 requires-python = ">=3.9, <3.12"
 license = { text = "MIT" }
 
 [project.optional-dependencies]
+gpu = [
+    "qiskit-aer-gpu>=0.15.1,<0.17.0",
+]
 dev = [
-    "qiskit-ibm-runtime",
     "pytest",
+    "ruff",
+    "mypy",
     "black",
-    "matplotlib"
 ]
 
 [tool.setuptools]
 include-package-data = true
 
-[tool.setuptools.package-data]
-"GAES4QCO" = ["data/*", "models/*"]
-
 [tool.setuptools.packages.find]
-include = ["GAES4QCO*"]
+where = ["src"]
+include = ["gaes4qco*"]
+
+[tool.pytest.ini_options]
+testpaths = ["unit_tests"]
+pythonpath = ["src/gaes4qco"]
 
 [build-system]
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
-[project.scripts]
-onsafety-ia-epi = "GAES4QCO.arquivo:main"
+

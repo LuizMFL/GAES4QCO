@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "GAES4QCO: Genetic Algorithms and Evolution Strategies for Quantum Circuit Optimization"
+version: "0.2.1"
+license: MIT
+repository-code: "https://github.com/LuizMFL/GAES4QCO"
+authors:
+  - family-names: "França"
+    given-names: "Luiz M."
+    email: "luiz.m.franca1@gmail.com"
+keywords:
+  - quantum circuit synthesis
+  - evolutionary computation
+  - genetic algorithm
+  - evolution strategies
+  - NISQ
