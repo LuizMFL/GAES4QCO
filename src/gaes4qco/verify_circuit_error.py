@@ -1,20 +1,15 @@
 import json
-import warnings
-from pathlib import Path
-from collections import defaultdict
-from multiprocessing import Pool, cpu_count, RLock
 import time
+from collections import defaultdict
+from multiprocessing import Pool, RLock, cpu_count
+from pathlib import Path
 
-from tqdm import tqdm
 import numpy as np
-from qiskit.quantum_info import Statevector
-from qiskit import transpile
-
-# Ignora os avisos de deprecamento do Qiskit IBM Provider
-warnings.filterwarnings("ignore", category=UserWarning, module="qiskit_ibm_provider.api.session")
-
 from containers import AppContainer
 from experiment.config import ExperimentConfig
+from qiskit import transpile
+from qiskit.quantum_info import Statevector
+from tqdm import tqdm
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 TESTS_DIR = PROJECT_ROOT / "tests"
@@ -80,8 +75,11 @@ def process_target(target_group_data: dict) -> dict:
         report_entry["target_logical_depth"] = target_circuit.depth
         report_entry["target_physical_depth"] = transpiled_target.depth()
 
-    # Cria um mapa rápido de circuitos já avaliados para este alvo (O(1) lookup)
-    cache_map = {c["filename"]: c for c in existing_data.get("optimized_circuits", [])}
+    # Cria um mapa rápido de circuitos já avaliados usando chave composta (test_name, filename)
+    cache_map = {
+        (c.get("test_name"), c.get("filename")): c
+        for c in existing_data.get("optimized_circuits", [])
+    }
 
     all_circuit_files = []
     for test in associated_tests:
@@ -102,9 +100,9 @@ def process_target(target_group_data: dict) -> dict:
             bar_format="{l_bar}{bar}| {n_fmt}/{total_fmt} [{elapsed}<{remaining}]"
     ):
         # CACHE DOS CIRCUITOS: Se já processou, copia os dados e pula o simulador
-        if circ_file.name in cache_map:
-            cached_result = cache_map[circ_file.name]
-            # Garante que o nome do teste está atualizado caso tenhamos movido pastas
+        cache_key = (test_name, circ_file.name)
+        if cache_key in cache_map:
+            cached_result = dict(cache_map[cache_key])
             cached_result["test_name"] = test_name
             report_entry["optimized_circuits"].append(cached_result)
             continue

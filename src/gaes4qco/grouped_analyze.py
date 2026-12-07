@@ -1,23 +1,19 @@
 import json
+from enum import Enum
 from pathlib import Path
 from typing import Dict, List
+
 import numpy as np
-from enum import Enum
-import warnings
-
-# Ignora avisos do Qiskit
-warnings.filterwarnings("ignore", category=UserWarning, module="qiskit_ibm_provider.api.session")
-
 from analysis.circuit_error_evaluator import CircuitErrorEvaluator
-from analysis.plotter import (
-    GroupErrorRatePlotter,
-    EvolutionAggregatedPlotter,
-    FidelityDepthAggregatedPlotter
-)
 from analysis.loader import JsonDataLoader
+from analysis.plotter import (
+    EvolutionAggregatedPlotter,
+    FidelityDepthAggregatedPlotter,
+    GroupErrorRatePlotter,
+)
 from containers import AppContainer
-from experiment.test_loader import TestConfigLoader
 from experiment.config import ExperimentConfig
+from experiment.test_loader import TestConfigLoader
 
 PROJECT_PATH = Path(__file__).parents[2]
 RESULTS_DIR = PROJECT_PATH / "results"

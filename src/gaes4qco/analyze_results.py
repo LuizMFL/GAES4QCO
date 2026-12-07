@@ -1,24 +1,20 @@
 import json
-import numpy as np
 from pathlib import Path
-import warnings
 
-# Ignora o UserWarning específico do pkg_resources no qiskit_ibm_provider
-warnings.filterwarnings("ignore", category=UserWarning, module="qiskit_ibm_provider.api.session")
-
+import numpy as np
 from analysis.circuit_error_evaluator import CircuitErrorEvaluator
 from analysis.loader import JsonDataLoader
 from analysis.plotter import (
-    EvolutionPlotter,
-    FidelityDepthPlotter,
+    ErrorRatePlotter,
     EvolutionAggregatedPlotter,
-    FidelityDepthAggregatedPlotter, ErrorRatePlotter,
+    EvolutionPlotter,
+    FidelityDepthAggregatedPlotter,
+    FidelityDepthPlotter,
 )
 from analysis.utils import dataclass_to_primitive
 from containers import AppContainer
-from experiment.test_loader import TestConfigLoader
 from experiment.config import ExperimentConfig
-
+from experiment.test_loader import TestConfigLoader
 
 PROJECT_PATH = Path(__file__).parents[2]
 RESULTS_DIR = PROJECT_PATH / "results"
