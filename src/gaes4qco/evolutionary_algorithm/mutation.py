@@ -1,3 +1,4 @@
+from collections import deque
 import math
 import random
 from typing import Any, Dict, List, Optional
@@ -385,3 +386,228 @@ class SwapControlTargetMutation(IMutationStrategy):
         target_gate.qubits = new_qubits
         _reset_evaluation_flags(circuit)
         return circuit
+
+
+class ArityTransitionGateMutation(IMutationStrategy):
+    """Mutação estrutural conservadora de partição que converte 1q+1q <-> CXGate em uma coluna."""
+
+    def __init__(self, gate_factory: GateFactory, use_evolutionary_strategy: bool) -> None:
+        self._gate_factory = gate_factory
+        self.use_evolutionary_strategy = use_evolutionary_strategy
+
+    def _supports_two_qubit_merge(self) -> bool:
+        return (
+            "CXGate" in self._gate_factory._gate_name_map
+            or 2 in self._gate_factory._gate_class_map
+        )
+
+    def _supports_one_qubit_split(self) -> bool:
+        return 1 in self._gate_factory._gate_class_map
+
+    def _column_modes(self, col: Column) -> List[str]:
+        one_q_count = sum(1 for g in col.gates if len(g.qubits) == 1)
+        two_q_count = sum(1 for g in col.gates if len(g.qubits) == 2)
+        modes: List[str] = []
+        if one_q_count >= 2 and self._supports_two_qubit_merge():
+            modes.append("merge")
+        if two_q_count >= 1 and self._supports_one_qubit_split():
+            modes.append("split")
+        return modes
+
+    def can_apply(self, circuit: Circuit) -> bool:
+        if circuit.count_qubits < 2:
+            return False
+        return any(self._column_modes(col) for col in circuit.columns)
+
+    def _build_two_qubit_gate(self, q1: int, q2: int):
+        ordered_pair = [q1, q2] if random.random() < 0.5 else [q2, q1]
+        if "CXGate" in self._gate_factory._gate_name_map:
+            return self._gate_factory.create_from_dict({
+                "gate_class_name": "CXGate",
+                "qubits": ordered_pair,
+                "parameters": [],
+                "step_sizes": None,
+            })
+        return self._gate_factory.build_gate(ordered_pair, self.use_evolutionary_strategy)
+
+    def mutate_individual(self, circuit: Circuit) -> Circuit:
+        eligible = [
+            (col_idx, modes)
+            for col_idx, col in enumerate(circuit.columns)
+            for modes in (self._column_modes(col),)
+            if modes
+        ]
+        if not eligible:
+            return circuit
+
+        col_idx, modes = random.choice(eligible)
+        target_col = circuit.columns[col_idx]
+        mode = random.choice(modes)
+
+        if mode == "merge":
+            one_q_indices = [idx for idx, g in enumerate(target_col.gates) if len(g.qubits) == 1]
+            idx_a, idx_b = random.sample(one_q_indices, 2)
+            for idx in sorted((idx_a, idx_b), reverse=True):
+                gate = target_col.gates.pop(idx)
+                if idx == idx_a:
+                    q_a = gate.qubits[0]
+                else:
+                    q_b = gate.qubits[0]
+            new_cx = self._build_two_qubit_gate(q_a, q_b)
+            target_col.add_gate(new_cx)
+        else:
+            two_q_indices = [idx for idx, g in enumerate(target_col.gates) if len(g.qubits) == 2]
+            idx_two = random.choice(two_q_indices)
+            removed_two_q = target_col.gates.pop(idx_two)
+            for q in removed_two_q.qubits:
+                new_one_q = self._gate_factory.build_gate([q], self.use_evolutionary_strategy)
+                target_col.add_gate(new_one_q)
+
+        _reset_evaluation_flags(circuit)
+        return circuit
+
+
+class SlidingRankBanditMutationSelector(IMutationPopulation):
+    """
+    Seletor de operadores por Multi-Armed Bandit com janela deslizante e atribuição de
+    crédito por rank decrescente (Fialho et al., 2010 / DaCosta et al., 2008).
+    """
+
+    def __init__(
+        self,
+        mutation_strategies: List[IMutationStrategy],
+        mutation_rate: float,
+        fitness_evaluator: IFitnessEvaluator,
+        window_size: int = 50,
+        exploration_scale: float = 0.5,
+        decay_factor: float = 0.5,
+    ) -> None:
+        if window_size <= 0:
+            raise ValueError("window_size deve ser positivo.")
+        if exploration_scale < 0.0:
+            raise ValueError("exploration_scale não pode ser negativo.")
+        if not (0.0 < decay_factor <= 1.0):
+            raise ValueError("decay_factor deve estar em (0.0, 1.0].")
+
+        self._strategies = mutation_strategies
+        self.mutation_rate = mutation_rate
+        self._fitness_evaluator = fitness_evaluator
+        self.window_size = int(window_size)
+        self.exploration_scale = float(exploration_scale)
+        self.decay_factor = float(decay_factor)
+
+        self._window: deque[tuple[str, float]] = deque(maxlen=self.window_size)
+        self._rewards: Dict[str, float] = {s.__class__.__name__: 0.0 for s in self._strategies}
+        self._counts: Dict[str, int] = {s.__class__.__name__: 0 for s in self._strategies}
+        self._cx_deltas: Dict[str, float] = {s.__class__.__name__: 0.0 for s in self._strategies}
+        self._total_applications: int = 0
+
+    def _window_stats(self) -> tuple[Dict[str, int], Dict[str, float]]:
+        win_counts: Dict[str, int] = {s.__class__.__name__: 0 for s in self._strategies}
+        win_gains: Dict[str, float] = {s.__class__.__name__: 0.0 for s in self._strategies}
+        for name, gain in self._window:
+            if name in win_counts:
+                win_counts[name] += 1
+                win_gains[name] += gain
+
+        ranked = sorted(
+            ((name, gain) for name, gain in win_gains.items() if gain > 0.0),
+            key=lambda item: item[1],
+            reverse=True,
+        )
+        decayed_weights: Dict[str, float] = {name: 0.0 for name in win_counts}
+        for rank_idx, (name, gain) in enumerate(ranked):
+            decayed_weights[name] = (self.decay_factor ** rank_idx) * gain
+
+        total_weight = sum(decayed_weights.values())
+        credits: Dict[str, float] = {
+            name: (w / total_weight if total_weight > 0.0 else 0.0)
+            for name, w in decayed_weights.items()
+        }
+        return win_counts, credits
+
+    def _select_strategy(self, individual: Circuit) -> IMutationStrategy:
+        applicable_strategies = [s for s in self._strategies if s.can_apply(individual)]
+        if not applicable_strategies:
+            raise RuntimeError("Nenhuma estratégia de mutação aplicável encontrada.")
+
+        win_counts, credits = self._window_stats()
+        untried = [s for s in applicable_strategies if win_counts[s.__class__.__name__] == 0]
+        if untried:
+            return random.choice(untried)
+
+        n_window = max(1, len(self._window))
+        ucb_scores: Dict[str, float] = {}
+        for s in applicable_strategies:
+            name = s.__class__.__name__
+            exploration_term = self.exploration_scale * math.sqrt((2.0 * math.log(n_window)) / win_counts[name])
+            ucb_scores[name] = credits[name] + exploration_term
+
+        best_strategy_name = max(ucb_scores, key=lambda k: ucb_scores[k])
+        return next(s for s in applicable_strategies if s.__class__.__name__ == best_strategy_name)
+
+    def mutate(self, population: Population) -> Population:
+        mutated_individuals = []
+        for circuit in population.get_individuals():
+            if random.random() < self.mutation_rate:
+                individual_copy = circuit.copy()
+                strategy = self._select_strategy(individual_copy)
+
+                if individual_copy.fidelity is None or individual_copy.base_fitness is None:
+                    individual_copy.fitness, individual_copy.fidelity = self._fitness_evaluator.evaluate(
+                        individual_copy
+                    )
+                    individual_copy.base_fitness = individual_copy.fitness
+
+                original_fitness = individual_copy.base_fitness
+                pre_cx = individual_copy.get_cx_count()
+
+                mutated_circuit = strategy.mutate_individual(individual_copy)
+                post_cx = mutated_circuit.get_cx_count()
+                if mutated_circuit.fidelity is None or mutated_circuit.fitness is None:
+                    mutated_circuit.fitness, mutated_circuit.fidelity = self._fitness_evaluator.evaluate(
+                        mutated_circuit
+                    )
+                    mutated_circuit.base_fitness = mutated_circuit.fitness
+
+                post_fitness = (
+                    mutated_circuit.base_fitness
+                    if mutated_circuit.base_fitness is not None
+                    else mutated_circuit.fitness
+                )
+                delta_fitness = float(post_fitness - original_fitness)
+                clipped_gain = max(0.0, delta_fitness)
+
+                strategy_name = strategy.__class__.__name__
+                self._window.append((strategy_name, clipped_gain))
+                self._counts[strategy_name] += 1
+                self._rewards[strategy_name] += delta_fitness
+                self._cx_deltas[strategy_name] = self._cx_deltas.get(strategy_name, 0.0) + float(post_cx - pre_cx)
+                self._total_applications += 1
+
+                mutated_individuals.append(mutated_circuit)
+            else:
+                mutated_individuals.append(circuit)
+        return Population(mutated_individuals)
+
+    def get_telemetry(self) -> Dict[str, Any]:
+        """Retorna telemetria Sliding-Rank UCB1 acumulada no mesmo schema do BanditMutationSelector."""
+        total = self._total_applications
+        _, window_credits = self._window_stats()
+        return {
+            "arm_counts": dict(self._counts),
+            "arm_shares": {
+                name: (count / total if total > 0 else 0.0)
+                for name, count in self._counts.items()
+            },
+            "arm_mean_rewards": {
+                name: (self._rewards[name] / self._counts[name] if self._counts[name] > 0 else 0.0)
+                for name in self._counts
+            },
+            "arm_rank_credits": window_credits,
+            "arm_cx_deltas": {
+                name: (self._cx_deltas[name] / self._counts[name] if self._counts[name] > 0 else 0.0)
+                for name in self._counts
+            },
+            "total_applications": total,
+        }

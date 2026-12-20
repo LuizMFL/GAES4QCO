@@ -1,0 +1,72 @@
+{
+    "seed": 114,
+    "filename_target_circuit": "results/target_circuits/target_GHZ.json",
+    "resume_from_checkpoint": true,
+    "num_qubits": 4,
+    "min_depth": 4,
+    "target_depth": 20,
+    "max_depth": 40,
+    "max_allowed_cx": 14,
+    "allowed_gates": [
+        "IGate",
+        "HGate",
+        "RXGate",
+        "RYGate",
+        "RZGate",
+        "CXGate"
+    ],
+    "max_evaluations": 20000,
+    "results_subdir": "results/paper_natcomp/runs",
+    "backend_seed": 42,
+    "metadata": {
+        "target": "GHZ-4",
+        "method": "MultiPhase_AdaptiveGA",
+        "num_qubits": 4,
+        "budget": 20000
+    },
+    "optimizer_type": "ga",
+    "population_size": 100,
+    "elitism_size": 10,
+    "tournament_size": 3,
+    "sharing_radius": 0.35,
+    "alpha": 1.0,
+    "c_factor": 0.85,
+    "phases": [
+        {
+            "fitness_evaluator": "DEFAULT",
+            "use_stepsize": true,
+            "use_adaptive_rates": true,
+            "min_mutation_rate": 0.15,
+            "max_mutation_rate": 0.65,
+            "min_crossover_rate": 0.45,
+            "max_crossover_rate": 0.9,
+            "use_bandit_mutation": true,
+            "parent_selection": "TOURNAMENT",
+            "survivor_selection": "TOURNAMENT",
+            "use_fitness_sharing": true,
+            "crossover_strategy": "blockwise",
+            "generations": 300,
+            "fidelity_threshold_stop": 0.9999,
+            "max_evaluations": 8000,
+            "result_filepath": "results/paper_natcomp/runs/pha=0_FD_bl_to_to_AD_BD_ST_FT/fbef87a0_results.json"
+        },
+        {
+            "fitness_evaluator": "CNOT_PENALTY",
+            "use_stepsize": true,
+            "use_adaptive_rates": true,
+            "min_mutation_rate": 0.1,
+            "max_mutation_rate": 0.5,
+            "min_crossover_rate": 0.5,
+            "max_crossover_rate": 0.9,
+            "use_bandit_mutation": true,
+            "parent_selection": "TOURNAMENT",
+            "survivor_selection": "TOURNAMENT",
+            "use_fitness_sharing": false,
+            "crossover_strategy": "singlepoint",
+            "generations": 1000,
+            "fidelity_threshold_stop": null,
+            "max_evaluations": null,
+            "result_filepath": "results/paper_natcomp/runs/pha=0_FD_bl_to_to_AD_BD_ST_FT/pha=1_CP_si_to_to_AD_BD_ST_NL/37f3146e_results.json"
+        }
+    ]
+}

@@ -17,7 +17,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from multiprocessing import cpu_count, get_context
 from pathlib import Path
-from typing import Any
+from typing import Any, TypedDict
 
 import numpy as np
 from containers import (
@@ -35,9 +35,9 @@ from generate_benchmarks import (
     HAAR_PANEL_SEEDS,
     generate_haar_panel_targets,
 )
-from qiskit import QuantumCircuit, transpile
+from qiskit import ClassicalRegister, QuantumCircuit, transpile
 from qiskit.providers.fake_provider import GenericBackendV2
-from qiskit.quantum_info import Statevector, state_fidelity
+from qiskit.quantum_info import DensityMatrix, Statevector, state_fidelity
 from qiskit.transpiler import CouplingMap
 from qiskit_aer import AerSimulator
 
@@ -826,6 +826,89 @@ def transpile_with_exact_swap_count(
     return transpiled, swap_count
 
 
+class NoisyEvaluationDetails(TypedDict):
+    noisy_fidelity: float
+    tvd: float
+    tvd_exact: float
+    counts: dict[str, int]
+    final_layout: list[int]
+
+
+def extract_final_logical_to_physical_layout(transpiled: QuantumCircuit) -> list[int]:
+    """Return length-n list mapping logical qubit i -> final physical wire p_i."""
+    nq = transpiled.num_qubits
+    if transpiled.layout is None:
+        return list(range(nq))
+    mapping = [int(p) for p in transpiled.layout.final_index_layout(filter_ancillas=True)]
+    if len(mapping) != nq or sorted(mapping) != list(range(nq)):
+        raise ValueError(f"Invalid final_index_layout {mapping} for {nq}-qubit circuit.")
+    return mapping
+
+
+def align_density_matrix_to_logical_wires(
+    rho_phys: DensityMatrix | np.ndarray[Any, Any],
+    final_layout: Sequence[int],
+) -> DensityMatrix:
+    """Permute physical-wire density matrix back to logical qubit ordering (0..n-1)."""
+    n = len(final_layout)
+    mat = np.asarray(rho_phys.data if isinstance(rho_phys, DensityMatrix) else rho_phys, dtype=np.complex128)
+    if list(final_layout) == list(range(n)):
+        return DensityMatrix(mat)
+    tensor = mat.reshape((2,) * (2 * n))
+    ket_axes = [n - 1 - int(final_layout[n - 1 - k]) for k in range(n)]
+    bra_axes = [n + axis for axis in ket_axes]
+    aligned = np.transpose(tensor, axes=ket_axes + bra_axes).reshape((2**n, 2**n))
+    return DensityMatrix(aligned)
+
+
+def compute_exact_tvd_from_density_matrix(
+    target_sv: Statevector,
+    rho_logical: DensityMatrix,
+) -> float:
+    """Compute exact pre-readout computational-basis TVD from diag(rho_logical)."""
+    p_ideal = np.asarray(target_sv.probabilities(), dtype=np.float64)
+    p_noisy = np.clip(np.real(np.diag(np.asarray(rho_logical.data))), 0.0, 1.0)
+    s = float(np.sum(p_noisy))
+    if s > 0.0:
+        p_noisy = p_noisy / s
+    return float(0.5 * np.sum(np.abs(p_ideal - p_noisy)))
+
+
+def evaluate_transpiled_noisy_circuit_detailed(
+    transpiled: QuantumCircuit,
+    sim_backend: AerSimulator,
+    target_sv: Statevector,
+    ideal_probs: dict[str, float],
+    shots: int,
+    seed_simulator: int,
+) -> NoisyEvaluationDetails:
+    """Executa uma unica passagem no AerSimulator(method='density_matrix') com alinhamento exato de layout logico."""
+    final_layout = extract_final_logical_to_physical_layout(transpiled)
+    qc_measured = transpiled.copy()
+    qc_measured.save_density_matrix(label="rho_noisy")
+    creg = ClassicalRegister(qc_measured.num_qubits, "meas")
+    qc_measured.add_register(creg)
+    for logical_q, physical_q in enumerate(final_layout):
+        qc_measured.measure(physical_q, creg[logical_q])
+
+    job = sim_backend.run(qc_measured, shots=shots, seed_simulator=seed_simulator)
+    res = job.result()
+    rho_noisy = res.data(0)["rho_noisy"]
+    rho_logical = align_density_matrix_to_logical_wires(rho_noisy, final_layout)
+    noisy_fidelity = min(1.0, max(0.0, float(state_fidelity(target_sv, rho_logical))))
+    tvd_exact = compute_exact_tvd_from_density_matrix(target_sv, rho_logical)
+    raw_counts = res.get_counts(qc_measured)
+    counts: dict[str, int] = {str(k): int(v) for k, v in raw_counts.items()}
+    tvd = compute_tvd_from_counts(ideal_probs, counts, shots)
+    return {
+        "noisy_fidelity": noisy_fidelity,
+        "tvd": tvd,
+        "tvd_exact": tvd_exact,
+        "counts": counts,
+        "final_layout": final_layout,
+    }
+
+
 def evaluate_transpiled_noisy_circuit(
     transpiled: QuantumCircuit,
     sim_backend: AerSimulator,
@@ -835,17 +918,15 @@ def evaluate_transpiled_noisy_circuit(
     seed_simulator: int,
 ) -> tuple[float, float, dict[str, int]]:
     """Executa uma unica passagem no AerSimulator(method='density_matrix') extraindo noisy_fidelity pre-leitura e TVD."""
-    qc_measured = transpiled.copy()
-    qc_measured.save_density_matrix(label="rho_noisy")
-    qc_measured.measure_all()
-    job = sim_backend.run(qc_measured, shots=shots, seed_simulator=seed_simulator)
-    res = job.result()
-    rho_noisy = res.data(0)["rho_noisy"]
-    noisy_fidelity = min(1.0, max(0.0, float(state_fidelity(target_sv, rho_noisy))))
-    raw_counts = res.get_counts(qc_measured)
-    counts: dict[str, int] = {str(k): int(v) for k, v in raw_counts.items()}
-    tvd = compute_tvd_from_counts(ideal_probs, counts, shots)
-    return noisy_fidelity, tvd, counts
+    details = evaluate_transpiled_noisy_circuit_detailed(
+        transpiled=transpiled,
+        sim_backend=sim_backend,
+        target_sv=target_sv,
+        ideal_probs=ideal_probs,
+        shots=shots,
+        seed_simulator=seed_simulator,
+    )
+    return details["noisy_fidelity"], details["tvd"], details["counts"]
 
 
 def _resolve_worker_target_sv(
@@ -971,7 +1052,7 @@ def _evaluate_analytic_canonical_task(task: dict[str, Any]) -> list[dict[str, An
             )
             physical_depth = int(transpiled.depth())
             routed_cx_count = int(transpiled.count_ops().get("cx", 0))
-            noisy_fidelity, tvd, _ = evaluate_transpiled_noisy_circuit(
+            details = evaluate_transpiled_noisy_circuit_detailed(
                 transpiled=transpiled,
                 sim_backend=bundle.sim_backend,
                 target_sv=target_sv,
@@ -993,8 +1074,10 @@ def _evaluate_analytic_canonical_task(task: dict[str, Any]) -> list[dict[str, An
                 "routed_cx_count": routed_cx_count,
                 "cx_count": routed_cx_count,
                 "swap_count": swap_count,
-                "tvd": tvd,
-                "noisy_fidelity": noisy_fidelity,
+                "tvd": details["tvd"],
+                "tvd_exact": details["tvd_exact"],
+                "noisy_fidelity": details["noisy_fidelity"],
+                "final_layout": details["final_layout"],
                 "shots": shots,
                 "seed": current_seed,
             })
@@ -1105,7 +1188,7 @@ def _evaluate_qiskit_baseline_task(task: dict[str, Any]) -> list[dict[str, Any]]
             physical_depth = int(transpiled.depth())
             cx_count = int(transpiled.count_ops().get("cx", 0))
 
-            noisy_fidelity, tvd, _ = evaluate_transpiled_noisy_circuit(
+            details = evaluate_transpiled_noisy_circuit_detailed(
                 transpiled=transpiled,
                 sim_backend=bundle.sim_backend,
                 target_sv=target_sv,
@@ -1124,8 +1207,10 @@ def _evaluate_qiskit_baseline_task(task: dict[str, Any]) -> list[dict[str, Any]]
                 "physical_depth": physical_depth,
                 "cx_count": cx_count,
                 "swap_count": swap_count,
-                "tvd": tvd,
-                "noisy_fidelity": noisy_fidelity,
+                "tvd": details["tvd"],
+                "tvd_exact": details["tvd_exact"],
+                "noisy_fidelity": details["noisy_fidelity"],
+                "final_layout": details["final_layout"],
                 "shots": shots,
                 "seed": current_seed,
             })
@@ -1262,6 +1347,7 @@ def _evaluate_single_run_noisy(task: dict[str, Any]) -> list[dict[str, Any]]:
     for topo_kind in ("line", "ring"):
         bundle = _WORKER_BUNDLES[(num_qubits, topo_kind)]
         by_opt: dict[int, dict[str, int | float]] = {}
+        final_layout_by_opt: dict[int, list[int]] = {}
 
         for opt_level in NOISY_ROUTING_OPT_LEVELS:
             transpiled, swap_count = transpile_with_exact_swap_count(
@@ -1272,7 +1358,7 @@ def _evaluate_single_run_noisy(task: dict[str, Any]) -> list[dict[str, Any]]:
             )
             physical_depth = int(transpiled.depth())
             routed_cx_count = int(transpiled.count_ops().get("cx", 0))
-            noisy_fidelity, tvd, _ = evaluate_transpiled_noisy_circuit(
+            details = evaluate_transpiled_noisy_circuit_detailed(
                 transpiled=transpiled,
                 sim_backend=bundle.sim_backend,
                 target_sv=target_sv,
@@ -1284,9 +1370,11 @@ def _evaluate_single_run_noisy(task: dict[str, Any]) -> list[dict[str, Any]]:
                 "physical_depth": physical_depth,
                 "routed_cx_count": routed_cx_count,
                 "swap_count": swap_count,
-                "tvd": tvd,
-                "noisy_fidelity": noisy_fidelity,
+                "tvd": details["tvd"],
+                "tvd_exact": details["tvd_exact"],
+                "noisy_fidelity": details["noisy_fidelity"],
             }
+            final_layout_by_opt[opt_level] = details["final_layout"]
 
         canon = by_opt[CANONICAL_ROUTING_OPT_LEVEL]
         opt0 = by_opt[0]
@@ -1308,17 +1396,23 @@ def _evaluate_single_run_noisy(task: dict[str, Any]) -> list[dict[str, Any]]:
             "routed_cx_count": int(canon["routed_cx_count"]),
             "swap_count": int(canon["swap_count"]),
             "tvd": float(canon["tvd"]),
+            "tvd_exact": float(canon["tvd_exact"]),
             "noisy_fidelity": float(canon["noisy_fidelity"]),
+            "final_layout": list(final_layout_by_opt[CANONICAL_ROUTING_OPT_LEVEL]),
             "physical_depth_opt0": int(opt0["physical_depth"]),
             "routed_cx_count_opt0": int(opt0["routed_cx_count"]),
             "swap_count_opt0": int(opt0["swap_count"]),
             "tvd_opt0": float(opt0["tvd"]),
+            "tvd_exact_opt0": float(opt0["tvd_exact"]),
             "noisy_fidelity_opt0": float(opt0["noisy_fidelity"]),
+            "final_layout_opt0": list(final_layout_by_opt[0]),
             "physical_depth_opt3": int(opt3["physical_depth"]),
             "routed_cx_count_opt3": int(opt3["routed_cx_count"]),
             "swap_count_opt3": int(opt3["swap_count"]),
             "tvd_opt3": float(opt3["tvd"]),
+            "tvd_exact_opt3": float(opt3["tvd_exact"]),
             "noisy_fidelity_opt3": float(opt3["noisy_fidelity"]),
+            "final_layout_opt3": list(final_layout_by_opt[3]),
             "circuit_file": rel_circuit_file,
         })
     return rows
@@ -1424,7 +1518,13 @@ def evaluate_rq2_noisy(
 
 
 def consolidate_telemetry_summary(
-    suite_dirs: Sequence[Path] = (SUITE_TESTS_DIR, RQ2_TESTS_DIR),
+    suite_dirs: Sequence[Path] = (
+        SUITE_TESTS_DIR,
+        RQ2_TESTS_DIR,
+        PROJECT_ROOT / "tests" / "Etapa7_RQ2_Factorial",
+        PROJECT_ROOT / "tests" / "Etapa7_Regime_Sweep",
+        PROJECT_ROOT / "tests" / "Etapa7_Operator_Diagnostics",
+    ),
     output_path: Path = TELEMETRY_SUMMARY_JSON,
 ) -> dict[str, Any]:
     """Consolida telemetria de operadores (UCB1, sharing, D_5dec vs D_skel, sigma, crossover) das rodadas concluidas."""
@@ -1434,7 +1534,9 @@ def consolidate_telemetry_summary(
     for suite_dir in suite_dirs:
         if not suite_dir.exists():
             continue
-        json_files = sorted(suite_dir.glob("*.json"))
+        json_files = sorted(
+            p for p in suite_dir.rglob("*.json") if p.parent.name not in {"tuning", "budget_horizon"}
+        )
         if not json_files:
             continue
         loader = TestConfigLoader(suite_dir)
@@ -1774,7 +1876,7 @@ def _collect_winning_circuit_files(
     for suite_dir in suite_dirs:
         if not suite_dir.exists():
             continue
-        json_files = sorted(suite_dir.glob("*.json"))
+        json_files = sorted(suite_dir.rglob("*.json"))
         if not json_files:
             continue
         loader = TestConfigLoader(suite_dir)
@@ -1807,6 +1909,9 @@ def package_artifacts(
     suite_dirs: Sequence[Path] = (
         SUITE_TESTS_DIR,
         RQ2_TESTS_DIR,
+        PROJECT_ROOT / "tests" / "Etapa7_RQ2_Factorial",
+        PROJECT_ROOT / "tests" / "Etapa7_Regime_Sweep",
+        PROJECT_ROOT / "tests" / "Etapa7_Operator_Diagnostics",
         P1_MEMETIC_TESTS_DIR,
         P1_HAAR_TESTS_DIR,
     ),
@@ -2181,22 +2286,18 @@ def generate_haar_panel_suite(
     )
 
 
-def run_haar_generalization_panel(
+def evaluate_haar_generalization_panel_noisy(
     tier: int = 1,
     workers: int = 8,
     shots: int = DEFAULT_SHOTS,
     suite_dir: Path = P1_HAAR_TESTS_DIR,
-    results_subdir: str = P1_HAAR_RESULTS_SUBDIR,
     targets_dir: Path = DEFAULT_TARGETS_DIR,
     output_path: Path = P1_HAAR_PANEL_JSON,
     optimizer_seeds: tuple[int, ...] = HAAR_PANEL_OPTIMIZER_SEEDS,
     target_specs_override: tuple[TargetSpec, ...] | None = None,
     methods_override: tuple[str, ...] | None = None,
 ) -> dict[str, Any]:
-    """
-    Executa o painel de generalizacao Haar 5-seed (P1.1c) em modo Tier 1 (6 metodos) ou Tier 2 (4 metodos),
-    incluindo Qiskit opt=3 nos mesmos 15 estados e seeds pareadas.
-    """
+    """Reavalia apenas os circuitos vencedores arquivados do painel Haar P1.1c + Qiskit opt=3 (sem re-otimizar)."""
     specs = (
         target_specs_override
         if target_specs_override is not None
@@ -2207,22 +2308,6 @@ def run_haar_generalization_panel(
         if methods_override is not None
         else (HAAR_PANEL_TIER1_METHODS if tier == 1 else HAAR_PANEL_TIER2_METHODS)
     )
-
-    configs, filepaths = generate_haar_panel_suite(
-        tier=tier,
-        suite_dir=suite_dir,
-        results_subdir=results_subdir,
-        targets_dir=targets_dir,
-        optimizer_seeds=optimizer_seeds,
-        target_specs_override=specs,
-        methods_override=methods,
-    )
-    manager = ParallelExperimentManager(
-        configs=configs,
-        filepaths=filepaths,
-        max_processes=min(workers, len(configs)) if configs else 1,
-    )
-    manager.run_all()
 
     with tempfile.TemporaryDirectory(prefix="gaes4qco_haar_tmp_") as tmp_dir:
         tmp_path = Path(tmp_dir)
@@ -2277,6 +2362,141 @@ def run_haar_generalization_panel(
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(payload, indent=4), encoding="utf-8")
     return payload
+
+
+def run_haar_generalization_panel(
+    tier: int = 1,
+    workers: int = 8,
+    shots: int = DEFAULT_SHOTS,
+    suite_dir: Path = P1_HAAR_TESTS_DIR,
+    results_subdir: str = P1_HAAR_RESULTS_SUBDIR,
+    targets_dir: Path = DEFAULT_TARGETS_DIR,
+    output_path: Path = P1_HAAR_PANEL_JSON,
+    optimizer_seeds: tuple[int, ...] = HAAR_PANEL_OPTIMIZER_SEEDS,
+    target_specs_override: tuple[TargetSpec, ...] | None = None,
+    methods_override: tuple[str, ...] | None = None,
+) -> dict[str, Any]:
+    """
+    Executa o painel de generalizacao Haar 5-seed (P1.1c) em modo Tier 1 (6 metodos) ou Tier 2 (4 metodos),
+    incluindo Qiskit opt=3 nos mesmos 15 estados e seeds pareadas.
+    """
+    specs = (
+        target_specs_override
+        if target_specs_override is not None
+        else build_haar_panel_specs(targets_dir=targets_dir, optimizer_seeds=optimizer_seeds)
+    )
+    methods = (
+        methods_override
+        if methods_override is not None
+        else (HAAR_PANEL_TIER1_METHODS if tier == 1 else HAAR_PANEL_TIER2_METHODS)
+    )
+
+    configs, filepaths = generate_haar_panel_suite(
+        tier=tier,
+        suite_dir=suite_dir,
+        results_subdir=results_subdir,
+        targets_dir=targets_dir,
+        optimizer_seeds=optimizer_seeds,
+        target_specs_override=specs,
+        methods_override=methods,
+    )
+    manager = ParallelExperimentManager(
+        configs=configs,
+        filepaths=filepaths,
+        max_processes=min(workers, len(configs)) if configs else 1,
+    )
+    manager.run_all()
+
+    return evaluate_haar_generalization_panel_noisy(
+        tier=tier,
+        workers=workers,
+        shots=shots,
+        suite_dir=suite_dir,
+        targets_dir=targets_dir,
+        output_path=output_path,
+        optimizer_seeds=optimizer_seeds,
+        target_specs_override=specs,
+        methods_override=methods,
+    )
+
+
+def reevaluate_all_archived_noisy(
+    workers: int = 8,
+    shots: int = DEFAULT_SHOTS,
+    haar_tier: int = 1,
+) -> dict[str, int]:
+    """
+    Reavalia pos-hoc todos os 6 artefatos JSON ruidosos exclusivamente a partir dos circuitos
+    vencedores ja arquivados (sem re-executar buscas evolutivas via ParallelExperimentManager).
+    """
+    t_start = time.perf_counter()
+    counts: dict[str, int] = {}
+
+    print("🧭 [1/6] Reavaliando qiskit_deterministic_baselines.json (1.056 registros)...")
+    q_recs = run_qiskit_deterministic_baselines(
+        output_path=BASELINES_JSON,
+        shots=shots,
+        workers=workers,
+    )
+    counts[BASELINES_JSON.name] = len(q_recs)
+    print(f"   ✅ {len(q_recs)} registros salvos em {BASELINES_JSON}")
+
+    print("🔊 [2/6] Reavaliando stage7_noisy_evaluation.json (1.320 registros)...")
+    s7_recs = evaluate_stage7_noisy(
+        suite_dir=SUITE_TESTS_DIR,
+        output_path=NOISY_EVAL_JSON,
+        workers=workers,
+        shots=shots,
+    )
+    counts[NOISY_EVAL_JSON.name] = len(s7_recs)
+    print(f"   ✅ {len(s7_recs)} registros salvos em {NOISY_EVAL_JSON}")
+
+    print("🔊 [3/6] Reavaliando rq2_ablation_evaluation.json (2.112 registros)...")
+    rq2_recs = evaluate_rq2_noisy(
+        suite_dir=RQ2_TESTS_DIR,
+        output_path=RQ2_EVAL_JSON,
+        workers=workers,
+        shots=shots,
+    )
+    counts[RQ2_EVAL_JSON.name] = len(rq2_recs)
+    print(f"   ✅ {len(rq2_recs)} registros salvos em {RQ2_EVAL_JSON}")
+
+    print("📐 [4/6] Reavaliando analytic_canonical_baselines.json (372 registros)...")
+    canon_recs = run_analytic_canonical_baselines(
+        output_path=ANALYTIC_CANONICAL_JSON,
+        shots=shots,
+        workers=workers,
+    )
+    counts[ANALYTIC_CANONICAL_JSON.name] = len(canon_recs)
+    print(f"   ✅ {len(canon_recs)} registros salvos em {ANALYTIC_CANONICAL_JSON}")
+
+    print("🧬 [5/6] Reavaliando p1_memetic_evaluation.json (528 registros)...")
+    mem_recs = evaluate_p1_memetic_noisy(
+        suite_dir=P1_MEMETIC_TESTS_DIR,
+        output_path=P1_MEMETIC_EVAL_JSON,
+        workers=workers,
+        shots=shots,
+    )
+    counts[P1_MEMETIC_EVAL_JSON.name] = len(mem_recs)
+    print(f"   ✅ {len(mem_recs)} registros salvos em {P1_MEMETIC_EVAL_JSON}")
+
+    print(f"🎲 [6/6] Reavaliando haar_generalization_panel.json (Tier {haar_tier}, 1.050 registros)...")
+    haar_payload = evaluate_haar_generalization_panel_noisy(
+        tier=haar_tier,
+        workers=workers,
+        shots=shots,
+        suite_dir=P1_HAAR_TESTS_DIR,
+        targets_dir=DEFAULT_TARGETS_DIR,
+        output_path=P1_HAAR_PANEL_JSON,
+    )
+    counts[P1_HAAR_PANEL_JSON.name] = int(haar_payload["metadata"]["total_records"])
+    print(
+        f"   ✅ {haar_payload['metadata']['total_records']} registros "
+        f"({haar_payload['metadata']['total_ea_records']} EA + "
+        f"{haar_payload['metadata']['total_qiskit_records']} Qiskit) salvos em {P1_HAAR_PANEL_JSON}"
+    )
+    print(f"🏁 Reavaliacao pos-hoc completa dos 6 datasets em {time.perf_counter() - t_start:.1f}s.")
+    return counts
 
 
 def run_p1_smoke_test(workers: int) -> None:
@@ -2405,6 +2625,14 @@ def parse_args() -> argparse.Namespace:
         action="store_true",
         help="Executa apenas os 1.056 baselines Qiskit, auditoria ruidosa O0/O3, S1-6 e telemetria.",
     )
+    parser.add_argument(
+        "--reevaluate-all-archived-noisy",
+        action="store_true",
+        help=(
+            "Reavalia pos-hoc todos os 6 JSONs ruidosos (Qiskit, Stage7, RQ2, Analytic_Canonical, "
+            "P1_Memetic e Haar_Panel) a partir dos circuitos vencedores ja arquivados, sem re-otimizar."
+        ),
+    )
     parser.add_argument("--consolidate-s16", action="store_true", help="Consolida auditoria das Etapas 1 a 6.")
     parser.add_argument("--consolidate-telemetry", action="store_true", help="Consolida telemetria em telemetry_summary.json.")
     parser.add_argument(
@@ -2480,6 +2708,13 @@ def main() -> None:
             f"({haar_payload['metadata']['total_records']} registros)"
         )
         executed = True
+    if args.reevaluate_all_archived_noisy:
+        reevaluate_all_archived_noisy(
+            workers=args.workers,
+            shots=DEFAULT_SHOTS,
+            haar_tier=args.haar_tier,
+        )
+        executed = True
     if args.evaluate_noisy_only:
         baselines = run_qiskit_deterministic_baselines(
             output_path=BASELINES_JSON,
@@ -2529,7 +2764,8 @@ def main() -> None:
             "Especifique ao menos uma acao (--generate-only, --generate-rq2, --generate-p1-memetic, "
             "--generate-haar-panel, --smoke, --smoke-p1, --run-all, --run-rq2, "
             "--run-analytic-canonical, --run-p1-memetic, --run-haar-panel, "
-            "--evaluate-noisy-only, --consolidate-s16, --consolidate-telemetry ou --package-artifacts)."
+            "--reevaluate-all-archived-noisy, --evaluate-noisy-only, --consolidate-s16, "
+            "--consolidate-telemetry ou --package-artifacts)."
         )
 
 

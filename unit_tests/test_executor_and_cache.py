@@ -10,13 +10,15 @@ from unittest.mock import patch
 import build_stage7_qsp_suite as suite
 import containers
 import experiment.test_loader as test_loader_mod
+import numpy as np
 import pytest
 import verify_circuit_error
 from experiment.runner import circuits_folder_path
 from generate_benchmarks import evaluate_qiskit_deterministic_baselines
+from optimization.baselines import FixedAnsatzVQEBaseline
 from qiskit import QuantumCircuit, transpile
 from qiskit.circuit.library import CXGate, HGate
-from qiskit.quantum_info import Statevector, state_fidelity
+from qiskit.quantum_info import DensityMatrix, Statevector, state_fidelity
 from qiskit.transpiler import StagedPassManager
 from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 from qiskit_aer import AerSimulator
@@ -583,3 +585,153 @@ def test_p1_memetic_configs_and_5seed_haar_panel_generation(tmp_path: Path) -> N
     )
     assert len(t2_cfgs) == 15 * 5 * 4  # 300 configs
     assert all(c.results_subdir == "results/paper_natcomp/runs/p1_haar" for c in t2_cfgs)
+
+
+def test_align_density_matrix_non_involution_3cycle_exact_oracle() -> None:
+    """Verify exact little-endian wire permutation inversion on a non-involution 3-cycle [1, 2, 0]."""
+    qc_logical = QuantumCircuit(3)
+    qc_logical.ry(0.37, 0)
+    qc_logical.rx(1.13, 1)
+    qc_logical.ry(0.71, 2)
+    qc_logical.rz(2.41, 2)
+    qc_logical.cx(0, 1)
+    sv_logical = Statevector.from_instruction(qc_logical)
+
+    # Independent physical oracle: map logical qubit i -> physical wire final_layout[i]
+    final_layout = [1, 2, 0]
+    qc_phys = QuantumCircuit(3)
+    qc_phys.ry(0.37, final_layout[0])
+    qc_phys.rx(1.13, final_layout[1])
+    qc_phys.ry(0.71, final_layout[2])
+    qc_phys.rz(2.41, final_layout[2])
+    qc_phys.cx(final_layout[0], final_layout[1])
+    rho_phys = DensityMatrix.from_instruction(qc_phys)
+
+    # Unaligned and wrongly-inverted 3-cycle ([2, 0, 1]) must both fail
+    assert float(state_fidelity(sv_logical, rho_phys)) < 0.85
+    wrong_aligned = suite.align_density_matrix_to_logical_wires(rho_phys, [2, 0, 1])
+    assert float(state_fidelity(sv_logical, wrong_aligned)) < 0.85
+
+    # Exact layout alignment must recover F=1.0 and TVD_exact=0.0 to machine precision
+    rho_aligned = suite.align_density_matrix_to_logical_wires(rho_phys, final_layout)
+    assert float(state_fidelity(sv_logical, rho_aligned)) == pytest.approx(1.0, abs=1e-12)
+    assert suite.compute_exact_tvd_from_density_matrix(sv_logical, rho_aligned) == pytest.approx(0.0, abs=1e-12)
+    assert suite.extract_final_logical_to_physical_layout(qc_logical) == [0, 1, 2]
+
+
+def test_noiseless_transpiled_haar4_5_6_layout_alignment_exact_fidelity() -> None:
+    """Transpiled Qiskit prepare_state for Haar-4/5/6 on line/ring must recover F=1.0 after layout alignment."""
+    target_svs = suite.load_target_statevectors()
+    bundles = suite.build_backend_pairs()
+    non_trivial_seen = 0
+
+    for target_name in ("Haar-4", "Haar-5", "Haar-6"):
+        haar_sv, nq = target_svs[target_name]
+        qc_prep = QuantumCircuit(nq)
+        qc_prep.prepare_state(haar_sv.data)
+
+        opt_levels = (0, 1, 2, 3) if target_name == "Haar-4" else (3,)
+        for topo_kind in ("line", "ring"):
+            bundle = bundles[(nq, topo_kind)]
+            for opt_level in opt_levels:
+                transpiled, _ = suite.transpile_with_exact_swap_count(
+                    qc_prep,
+                    backend=bundle.backend,
+                    optimization_level=opt_level,
+                    seed_transpiler=100,
+                )
+                final_layout = suite.extract_final_logical_to_physical_layout(transpiled)
+                rho_phys = DensityMatrix.from_instruction(transpiled)
+                rho_logical = suite.align_density_matrix_to_logical_wires(rho_phys, final_layout)
+
+                fid_aligned = float(state_fidelity(haar_sv, rho_logical))
+                tvd_exact = suite.compute_exact_tvd_from_density_matrix(haar_sv, rho_logical)
+                assert fid_aligned == pytest.approx(1.0, abs=1e-11), (
+                    f"{target_name} {topo_kind}_{nq} O{opt_level} layout={final_layout} F={fid_aligned}"
+                )
+                assert tvd_exact == pytest.approx(0.0, abs=1e-11)
+
+                if opt_level == 3 and final_layout != list(range(nq)):
+                    non_trivial_seen += 1
+                    fid_unaligned = float(state_fidelity(haar_sv, rho_phys))
+                    assert fid_unaligned < 0.30, (
+                        f"Expected unaligned collapse on {target_name} {topo_kind}_{nq}, got {fid_unaligned}"
+                    )
+
+    assert non_trivial_seen == 6, f"Expected all 6 Haar-4/5/6 O3 cases to have non-trivial layouts, saw {non_trivial_seen}"
+
+
+def test_noisy_hea_cobyla_ring_vf2postlayout_invariance_and_haar4_qiskit_recovery() -> None:
+    """Verify zero-SWAP HEA_COBYLA ring_4 O0/O3 invariance under VF2PostLayout and Qiskit L3 Haar-4 recovery."""
+    bundles = suite.build_backend_pairs()
+    target_svs = suite.load_target_statevectors()
+    adapter = QiskitAdapter()
+
+    # 1. Zero-SWAP 4-qubit HEA circuit preparing a non-trivial asymmetric state
+    rng = np.random.default_rng(2025)
+    num_qubits = 4
+    num_layers = 2 * num_qubits
+    angles = rng.uniform(-np.pi, np.pi, size=2 * num_qubits * (num_layers + 1))
+    hea_domain = FixedAnsatzVQEBaseline.build_hea_circuit(num_qubits, num_layers=num_layers, angles=angles)
+    qc_hea = adapter.from_domain(hea_domain)
+    hea_sv = Statevector.from_instruction(qc_hea)
+    hea_probs = hea_sv.probabilities_dict()
+
+    ring4 = bundles[(4, "ring")]
+    for opt_level in (0, 3):
+        t_hea, swaps = suite.transpile_with_exact_swap_count(
+            qc_hea,
+            backend=ring4.backend,
+            optimization_level=opt_level,
+            seed_transpiler=100,
+        )
+        assert swaps == 0
+        fid, tvd, _ = suite.evaluate_transpiled_noisy_circuit(
+            transpiled=t_hea,
+            sim_backend=ring4.sim_backend,
+            target_sv=hea_sv,
+            ideal_probs=hea_probs,
+            shots=8192,
+            seed_simulator=100,
+        )
+        assert fid > 0.88, f"HEA_COBYLA ring_4 O{opt_level} collapsed: F={fid:.4f}"
+        assert tvd < 0.08, f"HEA_COBYLA ring_4 O{opt_level} high TVD: {tvd:.4f}"
+
+        details = suite.evaluate_transpiled_noisy_circuit_detailed(
+            transpiled=t_hea,
+            sim_backend=ring4.sim_backend,
+            target_sv=hea_sv,
+            ideal_probs=hea_probs,
+            shots=8192,
+            seed_simulator=100,
+        )
+        assert details["noisy_fidelity"] == pytest.approx(fid, abs=1e-12)
+        assert details["tvd"] == pytest.approx(tvd, abs=1e-12)
+        assert 0.0 <= float(details["tvd_exact"]) < 0.05
+        if opt_level == 3:
+            assert details["final_layout"] != [0, 1, 2, 3]
+
+    # 2. Qiskit StatePreparation L3 on Haar-4 (line_4 and ring_4) recovers F_noisy > 0.80
+    haar4_sv, _ = target_svs["Haar-4"]
+    haar4_probs = haar4_sv.probabilities_dict()
+    qc_haar4 = QuantumCircuit(4)
+    qc_haar4.prepare_state(haar4_sv.data)
+
+    for topo_kind in ("line", "ring"):
+        bundle = bundles[(4, topo_kind)]
+        t_haar4, _ = suite.transpile_with_exact_swap_count(
+            qc_haar4,
+            backend=bundle.backend,
+            optimization_level=3,
+            seed_transpiler=100,
+        )
+        fid_h4, tvd_h4, _ = suite.evaluate_transpiled_noisy_circuit(
+            transpiled=t_haar4,
+            sim_backend=bundle.sim_backend,
+            target_sv=haar4_sv,
+            ideal_probs=haar4_probs,
+            shots=8192,
+            seed_simulator=100,
+        )
+        assert fid_h4 > 0.80, f"Qiskit L3 Haar-4 {topo_kind}_4 collapsed: F={fid_h4:.4f}"
+        assert tvd_h4 < 0.15, f"Qiskit L3 Haar-4 {topo_kind}_4 high TVD: {tvd_h4:.4f}"

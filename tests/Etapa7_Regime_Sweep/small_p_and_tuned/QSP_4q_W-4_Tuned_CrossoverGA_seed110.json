@@ -1,0 +1,50 @@
+{
+    "seed": 110,
+    "filename_target_circuit": "results/target_circuits/target_W_STATE.json",
+    "resume_from_checkpoint": true,
+    "num_qubits": 4,
+    "min_depth": 4,
+    "target_depth": 20,
+    "max_depth": 40,
+    "max_allowed_cx": 14,
+    "allowed_gates": [
+        "IGate",
+        "HGate",
+        "RXGate",
+        "RYGate",
+        "RZGate",
+        "CXGate"
+    ],
+    "max_evaluations": 20000,
+    "results_subdir": "results/paper_natcomp/runs/regime_sweep/small_p_and_tuned/Tuned_CrossoverGA",
+    "backend_seed": 42,
+    "metadata": {
+        "target": "W-4",
+        "method": "Tuned_CrossoverGA",
+        "num_qubits": 4,
+        "budget": 20000
+    },
+    "optimizer_type": "ga",
+    "population_size": 50,
+    "elitism_size": 5,
+    "tournament_size": 3,
+    "c_factor": 0.92,
+    "phases": [
+        {
+            "fitness_evaluator": "CNOT_PENALTY",
+            "use_stepsize": true,
+            "use_adaptive_rates": false,
+            "crossover_rate": 0.55,
+            "mutation_rate": 0.8,
+            "use_bandit_mutation": false,
+            "parent_selection": "TOURNAMENT",
+            "survivor_selection": "TOURNAMENT",
+            "use_fitness_sharing": false,
+            "crossover_strategy": "singlepoint",
+            "generations": 2400,
+            "fidelity_threshold_stop": null,
+            "max_evaluations": null,
+            "result_filepath": "results/paper_natcomp/runs/regime_sweep/small_p_and_tuned/Tuned_CrossoverGA/pha=0_CP_si_to_to_FX_RD_ST_NL/b2c2da8a_results.json"
+        }
+    ]
+}

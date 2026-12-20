@@ -6,9 +6,10 @@
 % =============================================================================
 \begin{table}[h]
 \caption{Summary of the six-stage ablation audit (Stages 1--6) on 4-qubit target circuits, reporting run counts, target counts, evaluation ranges, and median [IQR] final ideal fidelity and logical depth.}\label{tab:stages_1_to_6}
+\footnotesize
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}lccccc}
 \toprule
-Stage & Runs ($n$) & Targets & Evaluations (Min--Max) & Ideal Fidelity (Med [IQR]) & Logical Depth (Med [IQR]) \\
+Stage & Runs ($n$) & Targets & Evaluations (Min--Max) & Ideal Fidelity $\uparrow$ & Logical Depth $\downarrow$ \\
 \midrule
 Stage 1 & 72 & 2 & 205,800--250,250 & 0.8661 [0.2836] & 23.5 [23.5] \\
 Stage 2 & 12 & 2 & 250,250 & 0.9588 [0.1056] & 18.5 [9.2] \\
@@ -24,105 +25,228 @@ Stage 6 & 18 & 3 & 250,741--250,750 & 0.9007 [0.1796] & 12.5 [9.0] \\
 % Table 2: Multi-Scale Performance Across 4, 5, and 6 Qubits
 % =============================================================================
 \begin{table}[h]
-\caption{Multi-scale descriptive performance across 4-, 5-, and 6-qubit benchmarks (median [IQR]). Topology-invariant noiseless metrics (Ideal Fidelity, Logical Depth) are computed over $n = 132$ unique evolutionary runs per method ($60/36/36$ at $4/5/6$ qubits); topology-dependent noisy metrics (Noisy Fidelity, Noisy TVD, Routed CX, SWAPs) are pooled across $\mathrm{line}_n$ and $\mathrm{ring}_n$ ($n = 264$ evaluations per method; $120/72/72$ per scale).}\label{tab:multiscale_summary}
+\caption{Multi-scale descriptive performance across 4-, 5-, and 6-qubit benchmarks (median [IQR]). Topology-invariant noiseless metrics are computed over $n = 132$ unique runs per method ($60/36/36$ at $4/5/6$ qubits); topology-dependent noisy metrics are pooled across $\mathrm{line}_n$ and $\mathrm{ring}_n$ ($n = 264$ evaluations per method).}\label{tab:multiscale_summary}
+\footnotesize
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}clcccccc}
 \toprule
-Qubits & Method & Ideal Fidelity & Noisy Fidelity & Noisy TVD & Log. Depth & Routed CX & SWAPs \\
+Qubits & Method & Ideal Fid.\ $\uparrow$ & Noisy Fid.\ $\uparrow$ & Noisy TVD $\downarrow$ & Log.\ Depth $\downarrow$ & Routed CX $\downarrow$ & SWAPs $\downarrow$ \\
 \midrule
-4 & Adaptive GA (MP) & 0.656 [0.230] & 0.500 [0.284] & 0.356 [0.229] & 39.0 [3.0] & 2.0 [5.0] & 0.0 [1.0] \\
-4 & Static GA (MP) & 0.665 [0.194] & 0.622 [0.235] & 0.356 [0.214] & 37.5 [3.2] & 3.0 [5.2] & 0.0 [1.0] \\
-4 & Coupled GA (SP) & 0.667 [0.239] & 0.646 [0.299] & 0.354 [0.242] & 39.0 [3.0] & 3.5 [7.0] & 0.0 [1.0] \\
-4 & (1+1)-ES & 0.914 [0.208] & 0.809 [0.446] & 0.236 [0.290] & 19.0 [14.2] & 10.0 [9.2] & 1.0 [1.2] \\
-4 & Random Search & 0.532 [0.082] & 0.482 [0.156] & 0.434 [0.131] & 14.0 [17.5] & 9.0 [13.0] & 1.0 [3.0] \\
+4 & Adapt-GA & 0.656 [0.230] & 0.647 [0.215] & 0.329 [0.223] & 39.0 [3.0] & 2.0 [5.0] & 0.0 [1.0] \\
+4 & Static-GA & 0.665 [0.194] & 0.652 [0.158] & 0.330 [0.138] & 37.5 [3.2] & 3.0 [5.2] & 0.0 [1.0] \\
+4 & Coupl-GA & 0.667 [0.239] & 0.656 [0.186] & 0.325 [0.145] & 39.0 [3.0] & 3.5 [7.0] & 0.0 [1.0] \\
+4 & (1+1)-ES & 0.914 [0.208] & 0.840 [0.172] & 0.190 [0.179] & 19.0 [14.2] & 10.0 [9.2] & 1.0 [1.2] \\
+4 & Rand-Search & 0.532 [0.082] & 0.495 [0.088] & 0.394 [0.111] & 14.0 [17.5] & 9.0 [13.0] & 1.0 [3.0] \\
 \midrule
-5 & Adaptive GA (MP) & 0.461 [0.081] & 0.439 [0.463] & 0.500 [0.049] & 48.0 [3.0] & 2.0 [3.0] & 0.0 [0.0] \\
-5 & Static GA (MP) & 0.500 [0.155] & 0.497 [0.482] & 0.470 [0.102] & 47.0 [4.0] & 4.0 [7.2] & 0.0 [1.0] \\
-5 & Coupled GA (SP) & 0.485 [0.090] & 0.446 [0.423] & 0.500 [0.061] & 49.0 [4.2] & 1.0 [3.2] & 0.0 [0.0] \\
-5 & (1+1)-ES & 0.861 [0.298] & 0.665 [0.731] & 0.329 [0.249] & 21.5 [27.5] & 23.5 [31.8] & 4.5 [7.0] \\
-5 & Random Search & 0.328 [0.083] & 0.314 [0.324] & 0.500 [0.083] & 14.5 [18.0] & 14.0 [22.0] & 2.0 [5.0] \\
+5 & Adapt-GA & 0.461 [0.081] & 0.455 [0.082] & 0.498 [0.082] & 48.0 [3.0] & 2.0 [3.0] & 0.0 [0.0] \\
+5 & Static-GA & 0.500 [0.155] & 0.498 [0.143] & 0.415 [0.136] & 47.0 [4.0] & 4.0 [7.2] & 0.0 [1.0] \\
+5 & Coupl-GA & 0.485 [0.090] & 0.470 [0.091] & 0.500 [0.059] & 49.0 [4.2] & 1.0 [3.2] & 0.0 [0.0] \\
+5 & (1+1)-ES & 0.861 [0.298] & 0.714 [0.160] & 0.247 [0.194] & 21.5 [27.5] & 23.5 [31.8] & 4.5 [7.0] \\
+5 & Rand-Search & 0.328 [0.083] & 0.316 [0.104] & 0.500 [0.095] & 14.5 [18.0] & 14.0 [22.0] & 2.0 [5.0] \\
 \midrule
-6 & Adaptive GA (MP) & 0.411 [0.177] & 0.401 [0.476] & 0.566 [0.103] & 59.0 [1.5] & 1.0 [2.0] & 0.0 [0.0] \\
-6 & Static GA (MP) & 0.455 [0.117] & 0.425 [0.463] & 0.500 [0.068] & 56.0 [7.0] & 4.0 [8.5] & 0.0 [2.0] \\
-6 & Coupled GA (SP) & 0.420 [0.174] & 0.417 [0.464] & 0.557 [0.100] & 58.0 [5.0] & 1.5 [5.0] & 0.0 [0.0] \\
-6 & (1+1)-ES & 0.729 [0.332] & 0.458 [0.528] & 0.443 [0.124] & 27.0 [29.8] & 39.5 [51.0] & 9.0 [12.5] \\
-6 & Random Search & 0.204 [0.073] & 0.201 [0.224] & 0.544 [0.131] & 9.0 [26.2] & 13.0 [38.2] & 2.0 [8.2] \\
+6 & Adapt-GA & 0.411 [0.177] & 0.409 [0.180] & 0.557 [0.101] & 59.0 [1.5] & 1.0 [2.0] & 0.0 [0.0] \\
+6 & Static-GA & 0.455 [0.117] & 0.425 [0.159] & 0.500 [0.098] & 56.0 [7.0] & 4.0 [8.5] & 0.0 [2.0] \\
+6 & Coupl-GA & 0.420 [0.174] & 0.417 [0.189] & 0.522 [0.068] & 58.0 [5.0] & 1.5 [5.0] & 0.0 [0.0] \\
+6 & (1+1)-ES & 0.729 [0.332] & 0.507 [0.141] & 0.386 [0.230] & 27.0 [29.8] & 39.5 [51.0] & 9.0 [12.5] \\
+6 & Rand-Search & 0.204 [0.073] & 0.201 [0.111] & 0.543 [0.182] & 9.0 [26.2] & 13.0 [38.2] & 2.0 [8.2] \\
 \botrule
 \end{tabular*}
 \end{table}
 
 % =============================================================================
-% Table 3: Per-Target Median Noisy TVD on Ring Topology vs Qiskit (opt=3)
+% Table 3: Per-Target Median Noisy TVD on Ring Topology vs Qiskit-L3
 % =============================================================================
 \begin{table}[h]
-\caption{Median noisy TVD on ring topologies ($\mathrm{ring}_n$, 32,768 shots) across all ten multi-scale targets, alongside per-target seed medians of the Qiskit \texttt{transpile(opt\_level=3)} baseline.}\label{tab:per_target_tvd}
+\caption{Median noisy TVD ($\downarrow$) on ring topologies ($\mathrm{ring}_n$, 32,768 shots) across all ten multi-scale targets alongside seed-matched Qiskit-L3 medians.}\label{tab:per_target_tvd}
+\scriptsize
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccc}
 \toprule
-Target & Adaptive GA & Static GA & Coupled GA & (1+1)-ES & Random & Qiskit L3 \\
+Target & Adapt-GA & Static-GA & Coupl-GA & (1+1)-ES & Rand-Search & Qiskit-L3 \\
 \midrule
 Dicke-4-2 & 0.333 & 0.333 & 0.333 & 0.197 & 0.434 & 0.065 \\
-GHZ-4 & 0.500 & 0.500 & 0.500 & 0.065 & 0.363 & 0.084 \\
-Haar-4 & 0.521 & 0.543 & 0.544 & 0.439 & 0.519 & 0.403 \\
-W-4 & 0.335 & 0.354 & 0.359 & 0.252 & 0.407 & 0.060 \\
+GHZ-4 & 0.500 & 0.500 & 0.500 & 0.065 & 0.363 & 0.085 \\
+Haar-4 & 0.321 & 0.314 & 0.314 & 0.208 & 0.357 & 0.040 \\
+W-4 & 0.335 & 0.355 & 0.359 & 0.252 & 0.408 & 0.060 \\
 GHZ-5 & 0.500 & 0.500 & 0.500 & 0.159 & 0.500 & 0.179 \\
-Haar-5 & 0.477 & 0.475 & 0.486 & 0.427 & 0.445 & 0.163 \\
-W-5 & 0.513 & 0.406 & 0.531 & 0.282 & 0.556 & 0.113 \\
-GHZ-6 & 0.500 & 0.500 & 0.500 & 0.236 & 0.543 & 0.347 \\
-Haar-6 & 0.658 & 0.509 & 0.634 & 0.439 & 0.444 & 0.445 \\
-W-6 & 0.598 & 0.559 & 0.564 & 0.464 & 0.619 & 0.199 \\
+Haar-5 & 0.422 & 0.389 & 0.429 & 0.238 & 0.420 & 0.068 \\
+W-5 & 0.513 & 0.406 & 0.531 & 0.282 & 0.557 & 0.113 \\
+GHZ-6 & 0.500 & 0.500 & 0.500 & 0.236 & 0.544 & 0.347 \\
+Haar-6 & 0.582 & 0.473 & 0.542 & 0.323 & 0.418 & 0.153 \\
+W-6 & 0.598 & 0.560 & 0.564 & 0.464 & 0.619 & 0.198 \\
 \botrule
 \end{tabular*}
 \end{table}
 
 % =============================================================================
-% Table 4: Global Paired Wilcoxon Signed-Rank Tests with Holm-Bonferroni, r_rb & Cliff's Delta
+% Table 4: Global Paired Wilcoxon & Target-Stratified Permutation Tests
 % =============================================================================
 \begin{table}[h]
-\caption{Global seed-paired Wilcoxon signed-rank tests across all 4--6 qubit targets ($n = 132$ independent paired runs; $60/36/36$ at $4/5/6$ qubits), with $\Delta\mathrm{Med}(A, B) := \mathrm{median}_i(A_i - B_i)$, Holm--Bonferroni adjusted $p_{\mathrm{Holm}}$, matched-pairs rank-biserial correlation $r_{\mathrm{rb}}$, and Cliff's $\delta$. Topology-dependent metrics (Noisy Fidelity, Noisy TVD) are averaged across $\mathrm{line}_n$ and $\mathrm{ring}_n$ within each run for both evolutionary methods and seed-matched Qiskit (opt=3). Holm families pool $m = 10$ EA pairs for Ideal Fidelity and $m = 15$ contrasts (10 EA $+$ 5 Qiskit) for Noisy Fidelity and Noisy TVD.}\label{tab:paired_tests}
-\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llccccc}
+\caption{Global seed-paired Wilcoxon signed-rank and target-stratified sign-flip permutation tests across all 4--6 qubit targets ($n = 132$ paired runs), reporting $\Delta\mathrm{Med}(A, B) := \mathrm{median}_i(A_i - B_i)$, raw Wilcoxon $p_{\mathrm{raw}}$, Holm--Bonferroni adjusted $p_{\mathrm{Holm}}$, target-stratified $p_{\mathrm{perm}}$, rank-biserial $r_{\mathrm{rb}}$, and Cliff's $\delta$.}\label{tab:paired_tests}
+\scriptsize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llcccccc}
 \toprule
-Comparison ($A$ vs.\ $B$) & Metric & $\Delta\mathrm{Med}$ & $p_{\mathrm{raw}}$ & $p_{\mathrm{Holm}}$ & $r_{\mathrm{rb}}$ & Cliff's $\delta$ \\
+Comparison ($A$ vs.\ $B$) & Metric & $\Delta\mathrm{Med}$ & $p_{\mathrm{raw}}$ & $p_{\mathrm{Holm}}$ & $p_{\mathrm{perm}}$ & $r_{\mathrm{rb}}$ & Cliff's $\delta$ \\
 \midrule
-Adaptive GA (MP) vs.\ Static GA (MP) & Ideal Fidelity & -0.0000 & 0.025 & 0.076 & -0.224 & -0.087 (negligible) \\
-Adaptive GA (MP) vs.\ Static GA (MP) & Noisy Fidelity & -0.0024 & 0.009 & 0.028 & -0.260 & -0.076 (negligible) \\
-Adaptive GA (MP) vs.\ Static GA (MP) & Noisy TVD & +0.0000 & 0.007 & 0.034 & +0.317 & +0.193 (small) \\
-Adaptive GA (MP) vs.\ Coupled GA (SP) & Ideal Fidelity & +0.0000 & 0.575 & 0.575 & -0.056 & -0.021 (negligible) \\
-Adaptive GA (MP) vs.\ Coupled GA (SP) & Noisy Fidelity & -0.0010 & 0.039 & 0.077 & -0.208 & -0.062 (negligible) \\
-Adaptive GA (MP) vs.\ Coupled GA (SP) & Noisy TVD & +0.0000 & 0.393 & 0.393 & +0.103 & +0.034 (negligible) \\
-Adaptive GA (MP) vs.\ (1+1)-ES & Ideal Fidelity & -0.2993 & $<10^{-4}$ & $<10^{-4}$ & -0.905 & -0.653 (large) \\
-Adaptive GA (MP) vs.\ (1+1)-ES & Noisy Fidelity & -0.0633 & $<10^{-4}$ & $<10^{-4}$ & -0.671 & -0.265 (small) \\
-Adaptive GA (MP) vs.\ (1+1)-ES & Noisy TVD & +0.1361 & $<10^{-4}$ & $<10^{-4}$ & +0.827 & +0.543 (large) \\
-Adaptive GA (MP) vs.\ Random Search & Ideal Fidelity & +0.1388 & $<10^{-4}$ & $<10^{-4}$ & +0.848 & +0.430 (medium) \\
-Adaptive GA (MP) vs.\ Random Search & Noisy Fidelity & +0.1161 & $<10^{-4}$ & $<10^{-4}$ & +0.748 & +0.293 (small) \\
-Adaptive GA (MP) vs.\ Random Search & Noisy TVD & -0.0057 & 0.107 & 0.214 & -0.167 & +0.003 (negligible) \\
-(1+1)-ES vs.\ Static GA (MP) & Ideal Fidelity & +0.2255 & $<10^{-4}$ & $<10^{-4}$ & +0.863 & +0.583 (large) \\
-(1+1)-ES vs.\ Static GA (MP) & Noisy Fidelity & +0.0413 & $<10^{-4}$ & $<10^{-4}$ & +0.517 & +0.203 (small) \\
-(1+1)-ES vs.\ Static GA (MP) & Noisy TVD & -0.0921 & $<10^{-4}$ & $<10^{-4}$ & -0.687 & -0.419 (medium) \\
-(1+1)-ES vs.\ Coupled GA (SP) & Ideal Fidelity & +0.2563 & $<10^{-4}$ & $<10^{-4}$ & +0.870 & +0.604 (large) \\
-(1+1)-ES vs.\ Coupled GA (SP) & Noisy Fidelity & +0.0598 & $<10^{-4}$ & $<10^{-4}$ & +0.549 & +0.221 (small) \\
-(1+1)-ES vs.\ Coupled GA (SP) & Noisy TVD & -0.1243 & $<10^{-4}$ & $<10^{-4}$ & -0.791 & -0.509 (large) \\
-(1+1)-ES vs.\ Random Search & Ideal Fidelity & +0.4222 & $<10^{-4}$ & $<10^{-4}$ & +0.995 & +0.856 (large) \\
-(1+1)-ES vs.\ Random Search & Noisy Fidelity & +0.2757 & $<10^{-4}$ & $<10^{-4}$ & +0.907 & +0.429 (medium) \\
-(1+1)-ES vs.\ Random Search & Noisy TVD & -0.1787 & $<10^{-4}$ & $<10^{-4}$ & -0.853 & -0.578 (large) \\
-Static GA (MP) vs.\ Coupled GA (SP) & Ideal Fidelity & +0.0000 & 0.200 & 0.400 & +0.129 & +0.055 (negligible) \\
-Static GA (MP) vs.\ Coupled GA (SP) & Noisy Fidelity & -0.0000 & 0.730 & 0.730 & +0.035 & +0.021 (negligible) \\
-Static GA (MP) vs.\ Coupled GA (SP) & Noisy TVD & -0.0000 & 0.047 & 0.141 & -0.224 & -0.158 (small) \\
-Static GA (MP) vs.\ Random Search & Ideal Fidelity & +0.1740 & $<10^{-4}$ & $<10^{-4}$ & +0.918 & +0.533 (large) \\
-Static GA (MP) vs.\ Random Search & Noisy Fidelity & +0.1397 & $<10^{-4}$ & $<10^{-4}$ & +0.822 & +0.356 (medium) \\
-Static GA (MP) vs.\ Random Search & Noisy TVD & -0.0393 & 0.0001 & 0.0008 & -0.398 & -0.180 (small) \\
-Coupled GA (SP) vs.\ Random Search & Ideal Fidelity & +0.1583 & $<10^{-4}$ & $<10^{-4}$ & +0.925 & +0.455 (medium) \\
-Coupled GA (SP) vs.\ Random Search & Noisy Fidelity & +0.1178 & $<10^{-4}$ & $<10^{-4}$ & +0.867 & +0.324 (small) \\
-Coupled GA (SP) vs.\ Random Search & Noisy TVD & -0.0001 & 0.025 & 0.101 & -0.241 & -0.034 (negligible) \\
+Adapt-GA vs.\ Static-GA & Ideal Fidelity & 0.0000 & 0.025 & 0.076 & 0.041 & -0.224 & -0.087 (negligible) \\
+Adapt-GA vs.\ Static-GA & Noisy Fidelity & -0.0028 & 0.004 & 0.011 & 0.041 & -0.292 & -0.101 (negligible) \\
+Adapt-GA vs.\ Static-GA & Noisy TVD & 0.0000 & 0.002 & 0.009 & 0.044 & +0.338 & +0.162 (small) \\
+Adapt-GA vs.\ Coupl-GA & Ideal Fidelity & 0.0000 & 0.575 & 0.575 & 0.685 & -0.056 & -0.021 (negligible) \\
+Adapt-GA vs.\ Coupl-GA & Noisy Fidelity & -0.0002 & 0.147 & 0.295 & 0.769 & -0.145 & -0.048 (negligible) \\
+Adapt-GA vs.\ Coupl-GA & Noisy TVD & 0.0000 & 0.269 & 0.269 & 0.875 & +0.132 & +0.031 (negligible) \\
+Adapt-GA vs.\ (1+1)-ES & Ideal Fidelity & -0.2993 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & -0.905 & -0.653 (large) \\
+Adapt-GA vs.\ (1+1)-ES & Noisy Fidelity & -0.1861 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & -0.845 & -0.495 (large) \\
+Adapt-GA vs.\ (1+1)-ES & Noisy TVD & +0.1619 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +0.845 & +0.576 (large) \\
+Adapt-GA vs.\ Rand-Search & Ideal Fidelity & +0.1388 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +0.848 & +0.430 (medium) \\
+Adapt-GA vs.\ Rand-Search & Noisy Fidelity & +0.1625 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +0.895 & +0.509 (large) \\
+Adapt-GA vs.\ Rand-Search & Noisy TVD & -0.0242 & 0.004 & 0.012 & 0.310 & -0.297 & -0.072 (negligible) \\
+(1+1)-ES vs.\ Static-GA & Ideal Fidelity & +0.2255 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +0.863 & +0.583 (large) \\
+(1+1)-ES vs.\ Static-GA & Noisy Fidelity & +0.1308 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +0.756 & +0.410 (medium) \\
+(1+1)-ES vs.\ Static-GA & Noisy TVD & -0.1184 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & -0.729 & -0.469 (medium) \\
+(1+1)-ES vs.\ Coupl-GA & Ideal Fidelity & +0.2563 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +0.870 & +0.604 (large) \\
+(1+1)-ES vs.\ Coupl-GA & Noisy Fidelity & +0.1424 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +0.800 & +0.450 (medium) \\
+(1+1)-ES vs.\ Coupl-GA & Noisy TVD & -0.1301 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & -0.813 & -0.535 (large) \\
+(1+1)-ES vs.\ Rand-Search & Ideal Fidelity & +0.4222 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +0.995 & +0.856 (large) \\
+(1+1)-ES vs.\ Rand-Search & Noisy Fidelity & +0.3437 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +0.995 & +0.794 (large) \\
+(1+1)-ES vs.\ Rand-Search & Noisy TVD & -0.2105 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & -0.926 & -0.680 (large) \\
+Static-GA vs.\ Coupl-GA & Ideal Fidelity & 0.0000 & 0.200 & 0.400 & 0.084 & +0.129 & +0.055 (negligible) \\
+Static-GA vs.\ Coupl-GA & Noisy Fidelity & 0.0000 & 0.233 & 0.295 & 0.137 & +0.120 & +0.053 (negligible) \\
+Static-GA vs.\ Coupl-GA & Noisy TVD & 0.0000 & 0.076 & 0.153 & 0.061 & -0.197 & -0.130 (negligible) \\
+Static-GA vs.\ Rand-Search & Ideal Fidelity & +0.1740 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +0.918 & +0.533 (large) \\
+Static-GA vs.\ Rand-Search & Noisy Fidelity & +0.1870 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +0.948 & +0.591 (large) \\
+Static-GA vs.\ Rand-Search & Noisy TVD & -0.0546 & $<10^{-4}$ & $<10^{-4}$ & 0.0007 & -0.520 & -0.242 (small) \\
+Coupl-GA vs.\ Rand-Search & Ideal Fidelity & +0.1583 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +0.925 & +0.455 (medium) \\
+Coupl-GA vs.\ Rand-Search & Noisy Fidelity & +0.1714 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +0.956 & +0.521 (large) \\
+Coupl-GA vs.\ Rand-Search & Noisy TVD & -0.0254 & 0.0002 & 0.0009 & 0.024 & -0.393 & -0.100 (negligible) \\
 \midrule
-Adaptive GA (MP) vs.\ Qiskit (opt=3) & Noisy Fidelity & -0.1967 & $<10^{-4}$ & $<10^{-4}$ & -0.845 & -0.379 (medium) \\
-Adaptive GA (MP) vs.\ Qiskit (opt=3) & Noisy TVD & +0.2725 & $<10^{-4}$ & $<10^{-4}$ & +0.991 & +0.802 (large) \\
-Static GA (MP) vs.\ Qiskit (opt=3) & Noisy Fidelity & -0.1025 & $<10^{-4}$ & $<10^{-4}$ & -0.771 & -0.325 (small) \\
-Static GA (MP) vs.\ Qiskit (opt=3) & Noisy TVD & +0.2233 & $<10^{-4}$ & $<10^{-4}$ & +0.969 & +0.735 (large) \\
-Coupled GA (SP) vs.\ Qiskit (opt=3) & Noisy Fidelity & -0.1049 & $<10^{-4}$ & $<10^{-4}$ & -0.819 & -0.355 (medium) \\
-Coupled GA (SP) vs.\ Qiskit (opt=3) & Noisy TVD & +0.2702 & $<10^{-4}$ & $<10^{-4}$ & +0.988 & +0.784 (large) \\
-(1+1)-ES vs.\ Qiskit (opt=3) & Noisy Fidelity & -0.0338 & 0.0008 & 0.003 & -0.336 & -0.088 (negligible) \\
-(1+1)-ES vs.\ Qiskit (opt=3) & Noisy TVD & +0.1189 & $<10^{-4}$ & $<10^{-4}$ & +0.664 & +0.369 (medium) \\
-Random Search vs.\ Qiskit (opt=3) & Noisy Fidelity & -0.3489 & $<10^{-4}$ & $<10^{-4}$ & -0.950 & -0.503 (large) \\
-Random Search vs.\ Qiskit (opt=3) & Noisy TVD & +0.3011 & $<10^{-4}$ & $<10^{-4}$ & +0.992 & +0.894 (large) \\
+Adapt-GA vs.\ Qiskit-L3 & Noisy Fidelity & -0.2573 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & -0.986 & -0.700 (large) \\
+Adapt-GA vs.\ Qiskit-L3 & Noisy TVD & +0.3278 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +0.997 & +0.890 (large) \\
+Static-GA vs.\ Qiskit-L3 & Noisy Fidelity & -0.2305 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & -0.959 & -0.617 (large) \\
+Static-GA vs.\ Qiskit-L3 & Noisy TVD & +0.2869 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +0.990 & +0.840 (large) \\
+Coupl-GA vs.\ Qiskit-L3 & Noisy Fidelity & -0.2355 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & -0.985 & -0.669 (large) \\
+Coupl-GA vs.\ Qiskit-L3 & Noisy TVD & +0.3226 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +0.996 & +0.873 (large) \\
+(1+1)-ES vs.\ Qiskit-L3 & Noisy Fidelity & -0.0704 & $<10^{-4}$ & $<10^{-4}$ & 0.034 & -0.556 & -0.230 (small) \\
+(1+1)-ES vs.\ Qiskit-L3 & Noisy TVD & +0.1635 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +0.787 & +0.551 (large) \\
+Rand-Search vs.\ Qiskit-L3 & Noisy Fidelity & -0.4057 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & -1.000 & -0.927 (large) \\
+Rand-Search vs.\ Qiskit-L3 & Noisy TVD & +0.3411 & $<10^{-4}$ & $<10^{-4}$ & $<10^{-4}$ & +1.000 & +0.973 (large) \\
+\botrule
+\end{tabular*}
+\end{table}
+
+% =============================================================================
+% Table 5: Paired 2x2 Factorial Contrasts (P in {10, 100} x Crossover in {On, Off})
+% =============================================================================
+\begin{table}[h]
+\caption{Paired $2\times 2$ factorial effect decomposition on ideal statevector fidelity ($n = 132$ target-seed blocks), reporting median [IQR], 95\% bootstrap CI, Holm-adjusted Wilcoxon $p_{\mathrm{Holm}}$ ($m = 5$), target-stratified $p_{\mathrm{perm}}$, and rank-biserial $r_{\mathrm{rb}}$.}\label{tab:rq2_factorial}
+\scriptsize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lccccc}
+\toprule
+Factorial Contrast & $\Delta\mathrm{Med}$ [IQR] & 95\% Boot.\ CI & $p_{\mathrm{Holm}}$ & $p_{\mathrm{perm}}$ & $r_{\mathrm{rb}}$ \\
+\midrule
+Disabling Crossover at $P=100$ & +0.0946 [0.2243] & [+0.0531, +0.1274] & $<10^{-4}$ & $<10^{-4}$ & +0.724 \\
+Disabling Crossover at $P=10$ & +0.1730 [0.3483] & [+0.1057, +0.2653] & $<10^{-4}$ & $<10^{-4}$ & +0.839 \\
+Main Effect: Disabling Crossover ($\Delta_{\mathrm{xover}}$) & +0.1552 [0.1956] & [+0.1266, +0.1955] & $<10^{-4}$ & $<10^{-4}$ & +0.887 \\
+Main Effect: Population $100\to 10$ ($\Delta_P$) & +0.0116 [0.2287] & [-0.0012, +0.0257] & 0.150 & 0.052 & +0.144 \\
+Interaction Contrast ($\Delta_{\mathrm{int}}$) & +0.0150 [0.1545] & [+0.0006, +0.0461] & 0.003 & 0.003 & +0.321 \\
+\botrule
+\end{tabular*}
+\end{table}
+
+% =============================================================================
+% Table 6: Non-Parametric Paired Wilcoxon TOST Equivalence Summary (margin = 0.02)
+% =============================================================================
+\begin{table}[h]
+\caption{Non-parametric paired Wilcoxon TOST equivalence tests against symmetric equivalence margin $\epsilon = 0.02$, reporting $\Delta\mathrm{Med}$, 90\% paired bootstrap CI $[L_{90}, U_{90}]$, $p_{\mathrm{TOST}} = \max(p_{\mathrm{lower}}, p_{\mathrm{upper}})$, and equivalence decision.}\label{tab:tost_equivalence}
+\scriptsize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llcccc}
+\toprule
+Comparison ($A$ vs.\ $B$) & Metric & $\Delta\mathrm{Med}$ & 90\% CI $[L_{90}, U_{90}]$ & $p_{\mathrm{TOST}}$ & Equivalent \\
+\midrule
+Fact (P=10, Xover-Off) vs.\ (1+1)-ES & ideal\_fidelity & 0.0000 & [-0.0097, +0.0010] & 0.099 & No \\
+Fact (P=10, Xover-Off) vs.\ (1+1)-ES & noisy\_fidelity & +0.0027 & [-0.0120, +0.0085] & 0.049 & Yes \\
+Fact (P=10, Xover-Off) vs.\ (1+1)-ES & tvd & -0.0043 & [-0.0152, +0.0081] & 0.069 & No \\
+Fact (P=10, Xover-Off) vs.\ (1+1)-ES & tvd\_exact & -0.0051 & [-0.0152, +0.0107] & 0.068 & No \\
+(1+9)-ES (P=10) vs.\ (1+1)-ES & ideal\_fidelity & 0.0000 & [-0.0097, +0.0010] & 0.099 & No \\
+(1+9)-ES (P=10) vs.\ (1+1)-ES & noisy\_fidelity & +0.0027 & [-0.0120, +0.0085] & 0.049 & Yes \\
+(1+9)-ES (P=10) vs.\ (1+1)-ES & tvd & -0.0043 & [-0.0152, +0.0081] & 0.069 & No \\
+(1+9)-ES (P=10) vs.\ (1+1)-ES & tvd\_exact & -0.0051 & [-0.0152, +0.0107] & 0.068 & No \\
+Tuned-GA vs.\ (1+1)-ES & ideal\_fidelity & -0.0184 & [-0.0404, -0.0008] & 0.843 & No \\
+Tuned-GA vs.\ (1+1)-ES & noisy\_fidelity & -0.0211 & [-0.0390, -0.0014] & 0.436 & No \\
+Tuned-GA vs.\ (1+1)-ES & tvd & +0.0100 & [-0.0065, +0.0387] & 0.332 & No \\
+Tuned-GA vs.\ (1+1)-ES & tvd\_exact & +0.0098 & [-0.0051, +0.0389] & 0.337 & No \\
+Tuned-ES vs.\ (1+1)-ES & ideal\_fidelity & 0.0000 & [-0.0060, 0.0000] & 0.008 & Yes \\
+Tuned-ES vs.\ (1+1)-ES & noisy\_fidelity & -0.0006 & [-0.0055, 0.0000] & 0.0002 & Yes \\
+Tuned-ES vs.\ (1+1)-ES & tvd & +0.0001 & [-0.0011, +0.0016] & 0.0005 & Yes \\
+Tuned-ES vs.\ (1+1)-ES & tvd\_exact & +0.0004 & [-0.0003, +0.0026] & 0.0006 & Yes \\
+ES+COBYLA vs.\ Qiskit-L3 & noisy\_fidelity & -0.0184 & [-0.0341, -0.0028] & 0.759 & No \\
+ES+COBYLA vs.\ Qiskit-L3 & tvd & +0.0856 & [+0.0568, +0.1297] & 1.000 & No \\
+ES+COBYLA vs.\ Qiskit-L3 & tvd\_exact & +0.0879 & [+0.0558, +0.1299] & 1.000 & No \\
+ES+COBYLA vs.\ (1+1)-ES & ideal\_fidelity & +0.0154 & [+0.0094, +0.0235] & 0.984 & No \\
+ES+COBYLA vs.\ (1+1)-ES & noisy\_fidelity & +0.0124 & [+0.0071, +0.0210] & 0.892 & No \\
+ES+COBYLA vs.\ (1+1)-ES & tvd & -0.0124 & [-0.0202, -0.0055] & 0.954 & No \\
+ES+COBYLA vs.\ (1+1)-ES & tvd\_exact & -0.0129 & [-0.0242, -0.0055] & 0.968 & No \\
+HEA+COBYLA vs.\ Qiskit-L3 & noisy\_fidelity & +0.0750 & [+0.0435, +0.1043] & 1.000 & No \\
+HEA+COBYLA vs.\ Qiskit-L3 & tvd & -0.0173 & [-0.0211, -0.0137] & 0.980 & No \\
+HEA+COBYLA vs.\ Qiskit-L3 & tvd\_exact & -0.0190 & [-0.0212, -0.0143] & 0.988 & No \\
+Adapt-GA vs.\ Static-GA & ideal\_fidelity & 0.0000 & [-0.0196, 0.0000] & 0.667 & No \\
+Adapt-GA vs.\ Static-GA & noisy\_fidelity & -0.0028 & [-0.0136, -0.0003] & 0.427 & No \\
+Adapt-GA vs.\ Static-GA & tvd & 0.0000 & [0.0000, +0.0068] & 0.663 & No \\
+Adapt-GA vs.\ Static-GA & tvd\_exact & 0.0000 & [0.0000, +0.0070] & 0.661 & No \\
+Tuned-GA vs.\ (1+1)-ES & ideal\_fidelity & 0.0000 & [-0.0005, +0.0672] & 0.511 & No \\
+Tuned-GA vs.\ (1+1)-ES & noisy\_fidelity & +0.0267 & [-0.0023, +0.0303] & 0.555 & No \\
+Tuned-GA vs.\ (1+1)-ES & tvd & -0.0026 & [-0.0866, +0.0193] & 0.681 & No \\
+Tuned-GA vs.\ (1+1)-ES & tvd\_exact & -0.0016 & [-0.0858, +0.0188] & 0.681 & No \\
+GA (P=100, Xover-On) vs.\ (1+1)-ES & ideal\_fidelity & 0.0000 & [-0.1250, +0.0772] & 0.402 & No \\
+GA (P=100, Xover-On) vs.\ (1+1)-ES & noisy\_fidelity & -0.0007 & [-0.0728, +0.0332] & 0.360 & No \\
+GA (P=100, Xover-On) vs.\ (1+1)-ES & tvd & +0.0002 & [-0.1074, +0.0642] & 0.381 & No \\
+GA (P=100, Xover-On) vs.\ (1+1)-ES & tvd\_exact & +0.0001 & [-0.1074, +0.0680] & 0.360 & No \\
+\botrule
+\end{tabular*}
+\end{table}
+
+% =============================================================================
+% Table 7: Wall-Clock Runtime Summary Across All Experimental Suites
+% =============================================================================
+\begin{table}[h]
+\caption{Wall-clock execution runtime per evolutionary run (median [IQR] in seconds) and cumulative single-core equivalent CPU-hours across all benchmark, ablation, factorial, regime-sweep, and memetic suites.}\label{tab:runtime_cost}
+\scriptsize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llcccc}
+\toprule
+Suite & Method & Runs ($n$) & Runtime (s, Med [IQR]) & ms / Eval & Total CPU-h \\
+\midrule
+Etapa7\_QSP\_Benchmark & Adapt-GA & 132 & 838.11 [859.33] & 33.484 & 32.06 \\
+Etapa7\_QSP\_Benchmark & Static-GA & 132 & 383.29 [324.10] & 15.332 & 14.04 \\
+Etapa7\_QSP\_Benchmark & Coupl-GA & 132 & 353.86 [283.55] & 13.759 & 14.35 \\
+Etapa7\_QSP\_Benchmark & (1+1)-ES & 132 & 134.04 [174.69] & 6.122 & 7.13 \\
+Etapa7\_QSP\_Benchmark & Rand-Search & 132 & 275.12 [271.40] & 11.005 & 10.06 \\
+Etapa7\_RQ2\_Controls & (1+9)-ES (P=10) & 132 & 185.25 [201.93] & 7.946 & 9.56 \\
+Etapa7\_RQ2\_Controls & MutOnly-GA (P=100) & 132 & 169.21 [234.97] & 7.167 & 8.77 \\
+Etapa7\_RQ2\_Controls & SP-Static (Matched) & 132 & 457.14 [436.78] & 18.103 & 16.69 \\
+Etapa7\_RQ2\_Controls & Static-GA (Matched) & 132 & 442.96 [434.84] & 17.633 & 16.67 \\
+Etapa7\_RQ2\_Controls & Static-GA + AdaptRates & 132 & 595.70 [663.73] & 23.828 & 21.31 \\
+Etapa7\_RQ2\_Controls & Static-GA + Sharing & 132 & 663.33 [865.50] & 28.616 & 35.20 \\
+Etapa7\_RQ2\_Controls & Static-GA + Stepsize & 132 & 452.87 [456.73] & 18.061 & 16.55 \\
+Etapa7\_RQ2\_Controls & Static-GA + UCB1 & 132 & 347.61 [356.71] & 13.882 & 14.90 \\
+Etapa7\_RQ2\_Factorial & Fact (P=100, Xover-On) & 132 & 266.71 [195.90] & 11.433 & 10.98 \\
+Etapa7\_RQ2\_Factorial & Fact (P=10, Xover-On) & 132 & 167.09 [131.54] & 7.266 & 7.11 \\
+Etapa7\_Regime\_Sweep/small\_p\_and\_tuned & Small-GA (P=20) & 50 & 248.85 [234.88] & 11.008 & 3.82 \\
+Etapa7\_Regime\_Sweep/small\_p\_and\_tuned & Small-GA (P=50) & 50 & 271.82 [207.52] & 11.801 & 4.16 \\
+Etapa7\_Regime\_Sweep/small\_p\_and\_tuned & Tuned-GA & 132 & 128.78 [108.49] & 5.588 & 5.71 \\
+Etapa7\_Regime\_Sweep/small\_p\_and\_tuned & Tuned-ES & 50 & 101.09 [112.43] & 4.063 & 1.94 \\
+Etapa7\_Regime\_Sweep/budget\_horizon & (1+1)-ES & 15 & 574.01 [482.68] & 2.296 & 2.65 \\
+Etapa7\_Regime\_Sweep/budget\_horizon & GA (P=100, Xover-On) & 15 & 1643.45 [464.05] & 7.885 & 6.82 \\
+Etapa7\_Regime\_Sweep/budget\_horizon & Tuned-GA & 15 & 939.33 [820.07] & 4.629 & 3.50 \\
+Etapa7\_Regime\_Sweep/tuning & HeldOut\_Tuning\_Grid & 144 & 7.98 [8.15] & 1.996 & 0.48 \\
+Etapa7\_P1\_Memetic & HEA+COBYLA & 132 & 265.97 [319.72] & 10.639 & 10.92 \\
+Etapa7\_P1\_Memetic & ES+COBYLA & 132 & 156.34 [157.48] & 6.496 & 7.63 \\
+Etapa7\_Operator\_Diagnostics & (1+1)-ES + Arity & 25 & 65.92 [81.20] & 3.033 & 0.72 \\
+Etapa7\_Operator\_Diagnostics & Static-GA + Arity & 25 & 194.25 [142.87] & 9.376 & 1.58 \\
+Etapa7\_Operator\_Diagnostics & Static-GA + Arity + RankUCB1 & 25 & 205.77 [190.66] & 10.275 & 1.70 \\
+Etapa7\_Operator\_Diagnostics & Static-GA + RankUCB1 & 25 & 187.62 [157.12] & 9.381 & 1.65 \\
+Etapa7\_P1\_Haar & Adapt-GA & 75 & 1157.51 [1184.99] & 46.300 & 24.80 \\
+Etapa7\_P1\_Haar & Static-GA & 75 & 433.24 [415.28] & 16.992 & 9.74 \\
+Etapa7\_P1\_Haar & (1+1)-ES & 75 & 127.50 [215.08] & 5.005 & 4.46 \\
+Etapa7\_P1\_Haar & Rand-Search & 75 & 323.38 [302.23] & 12.243 & 7.06 \\
+Etapa7\_P1\_Haar & HEA+COBYLA & 75 & 300.33 [346.38] & 12.013 & 6.99 \\
+Etapa7\_P1\_Haar & ES+COBYLA & 75 & 135.36 [265.58] & 5.491 & 4.51 \\
 \botrule
 \end{tabular*}
 \end{table}

@@ -1,0 +1,50 @@
+{
+    "seed": 200,
+    "filename_target_circuit": "results/target_circuits/target_HAAR_5.json",
+    "resume_from_checkpoint": true,
+    "num_qubits": 5,
+    "min_depth": 5,
+    "target_depth": 25,
+    "max_depth": 50,
+    "max_allowed_cx": 35,
+    "allowed_gates": [
+        "IGate",
+        "HGate",
+        "RXGate",
+        "RYGate",
+        "RZGate",
+        "CXGate"
+    ],
+    "max_evaluations": 4000,
+    "results_subdir": "results/paper_natcomp/runs/regime_sweep/tuning/GA_04",
+    "backend_seed": 42,
+    "metadata": {
+        "target": "Haar-5",
+        "method": "GA_04",
+        "num_qubits": 5,
+        "budget": 4000
+    },
+    "optimizer_type": "ga",
+    "population_size": 50,
+    "elitism_size": 5,
+    "tournament_size": 3,
+    "c_factor": 0.92,
+    "phases": [
+        {
+            "fitness_evaluator": "CNOT_PENALTY",
+            "use_stepsize": true,
+            "use_adaptive_rates": false,
+            "crossover_rate": 0.55,
+            "mutation_rate": 0.8,
+            "use_bandit_mutation": false,
+            "parent_selection": "TOURNAMENT",
+            "survivor_selection": "TOURNAMENT",
+            "use_fitness_sharing": false,
+            "crossover_strategy": "singlepoint",
+            "generations": 2080,
+            "fidelity_threshold_stop": null,
+            "max_evaluations": null,
+            "result_filepath": "results/paper_natcomp/runs/regime_sweep/tuning/GA_04/pha=0_CP_si_to_to_FX_RD_ST_NL/918a4413_results.json"
+        }
+    ]
+}

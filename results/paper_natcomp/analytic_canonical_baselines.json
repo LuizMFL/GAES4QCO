@@ -34,7 +34,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01861572265624989,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -53,7 +60,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.02090454101562489,
+            "tvd_exact": 0.010980866722064412,
             "noisy_fidelity": 0.9812688960668112,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -72,7 +86,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01861572265624989,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -90,8 +111,15 @@
             "routed_cx_count": 3,
             "cx_count": 3,
             "swap_count": 0,
-            "tvd": 0.02099609374999989,
+            "tvd": 0.02142333984374989,
+            "tvd_exact": 0.011147325171795924,
             "noisy_fidelity": 0.9805850624994343,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -110,7 +138,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01889038085937489,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -129,7 +164,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.02139282226562489,
+            "tvd_exact": 0.010980866722064412,
             "noisy_fidelity": 0.9812688960668112,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -148,7 +190,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01889038085937489,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -166,8 +215,15 @@
             "routed_cx_count": 3,
             "cx_count": 3,
             "swap_count": 0,
-            "tvd": 0.02142333984374989,
+            "tvd": 0.02139282226562489,
+            "tvd_exact": 0.011147325171795924,
             "noisy_fidelity": 0.9805850624994343,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -186,7 +242,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01858520507812489,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -205,7 +268,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.02053833007812489,
+            "tvd_exact": 0.010980866722064412,
             "noisy_fidelity": 0.9812688960668112,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -224,7 +294,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01858520507812489,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -242,8 +319,15 @@
             "routed_cx_count": 3,
             "cx_count": 3,
             "swap_count": 0,
-            "tvd": 0.02078247070312489,
+            "tvd": 0.02093505859374989,
+            "tvd_exact": 0.011147325171795924,
             "noisy_fidelity": 0.9805850624994343,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -262,7 +346,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01788330078124989,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -281,7 +372,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.02090454101562489,
+            "tvd_exact": 0.010980866722064412,
             "noisy_fidelity": 0.9812688960668112,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -300,7 +398,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01788330078124989,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -318,8 +423,15 @@
             "routed_cx_count": 3,
             "cx_count": 3,
             "swap_count": 0,
-            "tvd": 0.02105712890624989,
+            "tvd": 0.02099609374999989,
+            "tvd_exact": 0.011147325171795924,
             "noisy_fidelity": 0.9805850624994343,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -338,7 +450,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01980590820312489,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -357,7 +476,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.02313232421874989,
+            "tvd_exact": 0.010980866722064412,
             "noisy_fidelity": 0.9812688960668112,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -376,7 +502,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01980590820312489,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -394,8 +527,15 @@
             "routed_cx_count": 3,
             "cx_count": 3,
             "swap_count": 0,
-            "tvd": 0.02319335937499989,
+            "tvd": 0.02261352539062489,
+            "tvd_exact": 0.011147325171795924,
             "noisy_fidelity": 0.9805850624994343,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -414,7 +554,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.0213623046875,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -433,7 +580,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.022735595703125,
+            "tvd_exact": 0.010980866722064412,
             "noisy_fidelity": 0.9812688960668112,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -452,7 +606,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.0213623046875,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -470,8 +631,15 @@
             "routed_cx_count": 3,
             "cx_count": 3,
             "swap_count": 0,
-            "tvd": 0.022796630859375,
+            "tvd": 0.022705078125,
+            "tvd_exact": 0.011147325171795924,
             "noisy_fidelity": 0.9805850624994343,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -490,7 +658,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01580810546874989,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -509,7 +684,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01953124999999989,
+            "tvd_exact": 0.010980866722064412,
             "noisy_fidelity": 0.9812688960668112,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -528,7 +710,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01580810546874989,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -546,8 +735,15 @@
             "routed_cx_count": 3,
             "cx_count": 3,
             "swap_count": 0,
-            "tvd": 0.01962280273437489,
+            "tvd": 0.01882934570312489,
+            "tvd_exact": 0.011147325171795924,
             "noisy_fidelity": 0.9805850624994343,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -566,7 +762,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01943969726562489,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -585,7 +788,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.02166748046874989,
+            "tvd_exact": 0.010980866722064412,
             "noisy_fidelity": 0.9812688960668112,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -604,7 +814,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01943969726562489,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -622,8 +839,15 @@
             "routed_cx_count": 3,
             "cx_count": 3,
             "swap_count": 0,
-            "tvd": 0.02178955078124989,
+            "tvd": 0.02209472656249989,
+            "tvd_exact": 0.011147325171795924,
             "noisy_fidelity": 0.9805850624994343,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -642,7 +866,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01797485351562489,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -661,7 +892,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.02075195312499989,
+            "tvd_exact": 0.010980866722064412,
             "noisy_fidelity": 0.9812688960668112,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -680,7 +918,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01797485351562489,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -698,8 +943,15 @@
             "routed_cx_count": 3,
             "cx_count": 3,
             "swap_count": 0,
-            "tvd": 0.02084350585937489,
+            "tvd": 0.02087402343749989,
+            "tvd_exact": 0.011147325171795924,
             "noisy_fidelity": 0.9805850624994343,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -718,7 +970,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.021270751953125,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -737,7 +996,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.022430419921875,
+            "tvd_exact": 0.010980866722064412,
             "noisy_fidelity": 0.9812688960668112,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -756,7 +1022,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.021270751953125,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -774,8 +1047,15 @@
             "routed_cx_count": 3,
             "cx_count": 3,
             "swap_count": 0,
-            "tvd": 0.02276611328125,
+            "tvd": 0.0230712890625,
+            "tvd_exact": 0.011147325171795924,
             "noisy_fidelity": 0.9805850624994343,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -794,7 +1074,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01916503906249989,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -813,7 +1100,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.02108764648437489,
+            "tvd_exact": 0.010980866722064412,
             "noisy_fidelity": 0.9812688960668112,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -832,7 +1126,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01916503906249989,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -850,8 +1151,15 @@
             "routed_cx_count": 3,
             "cx_count": 3,
             "swap_count": 0,
-            "tvd": 0.02124023437499989,
+            "tvd": 0.02160644531249989,
+            "tvd_exact": 0.011147325171795924,
             "noisy_fidelity": 0.9805850624994343,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -870,7 +1178,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01919555664062489,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -889,7 +1204,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.02200317382812489,
+            "tvd_exact": 0.010980866722064412,
             "noisy_fidelity": 0.9812688960668112,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -908,7 +1230,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01919555664062489,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -926,8 +1255,15 @@
             "routed_cx_count": 3,
             "cx_count": 3,
             "swap_count": 0,
-            "tvd": 0.02185058593749989,
+            "tvd": 0.02172851562499989,
+            "tvd_exact": 0.011147325171795924,
             "noisy_fidelity": 0.9805850624994343,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -946,7 +1282,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01892089843749989,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 112
         },
@@ -965,7 +1308,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.02102661132812489,
+            "tvd_exact": 0.010980866722064412,
             "noisy_fidelity": 0.9812688960668112,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 112
         },
@@ -984,7 +1334,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01892089843749989,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 112
         },
@@ -1002,8 +1359,15 @@
             "routed_cx_count": 3,
             "cx_count": 3,
             "swap_count": 0,
-            "tvd": 0.02102661132812489,
+            "tvd": 0.02114868164062489,
+            "tvd_exact": 0.011147325171795924,
             "noisy_fidelity": 0.9805850624994343,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 112
         },
@@ -1022,7 +1386,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01763916015624989,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 113
         },
@@ -1041,7 +1412,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.02120971679687489,
+            "tvd_exact": 0.010980866722064412,
             "noisy_fidelity": 0.9812688960668112,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 113
         },
@@ -1060,7 +1438,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01763916015624989,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 113
         },
@@ -1078,8 +1463,15 @@
             "routed_cx_count": 3,
             "cx_count": 3,
             "swap_count": 0,
-            "tvd": 0.02151489257812489,
+            "tvd": 0.02090454101562489,
+            "tvd_exact": 0.011147325171795924,
             "noisy_fidelity": 0.9805850624994343,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 113
         },
@@ -1098,7 +1490,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01934814453124989,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 114
         },
@@ -1117,7 +1516,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.02172851562499989,
+            "tvd_exact": 0.010980866722064412,
             "noisy_fidelity": 0.9812688960668112,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 114
         },
@@ -1136,7 +1542,14 @@
             "cx_count": 3,
             "swap_count": 0,
             "tvd": 0.01934814453124989,
+            "tvd_exact": 0.010996777897088621,
             "noisy_fidelity": 0.9812495493414801,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 114
         },
@@ -1154,8 +1567,15 @@
             "routed_cx_count": 3,
             "cx_count": 3,
             "swap_count": 0,
-            "tvd": 0.02182006835937489,
+            "tvd": 0.02175903320312489,
+            "tvd_exact": 0.011147325171795924,
             "noisy_fidelity": 0.9805850624994343,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 114
         },
@@ -1174,7 +1594,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.031738281250000056,
+            "tvd_exact": 0.025566782156866995,
             "noisy_fidelity": 0.9485988523210782,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -1193,7 +1620,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.034179687500000056,
+            "tvd_exact": 0.02550794246569087,
             "noisy_fidelity": 0.9485085655516441,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -1212,7 +1646,14 @@
             "cx_count": 6,
             "swap_count": 0,
             "tvd": 0.030731201171875056,
+            "tvd_exact": 0.023128667192881872,
             "noisy_fidelity": 0.9659813028058246,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -1230,8 +1671,15 @@
             "routed_cx_count": 6,
             "cx_count": 6,
             "swap_count": 0,
-            "tvd": 0.029144287109375056,
+            "tvd": 0.029174804687500056,
+            "tvd_exact": 0.018942382219228324,
             "noisy_fidelity": 0.9708371144139432,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -1250,7 +1698,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.032623291015625056,
+            "tvd_exact": 0.025566782156866995,
             "noisy_fidelity": 0.9485988523210782,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -1269,7 +1724,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.034484863281250056,
+            "tvd_exact": 0.02550794246569087,
             "noisy_fidelity": 0.9485085655516441,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -1288,7 +1750,14 @@
             "cx_count": 6,
             "swap_count": 0,
             "tvd": 0.031280517578125056,
+            "tvd_exact": 0.023128667192881872,
             "noisy_fidelity": 0.9659813028058246,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -1306,8 +1775,15 @@
             "routed_cx_count": 6,
             "cx_count": 6,
             "swap_count": 0,
-            "tvd": 0.028472900390625056,
+            "tvd": 0.029479980468750056,
+            "tvd_exact": 0.018942382219228324,
             "noisy_fidelity": 0.9708371144139432,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -1326,7 +1802,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.034362792968750056,
+            "tvd_exact": 0.025566782156866995,
             "noisy_fidelity": 0.9485988523210782,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -1345,7 +1828,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.036712646484375056,
+            "tvd_exact": 0.02550794246569087,
             "noisy_fidelity": 0.9485085655516441,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -1364,7 +1854,14 @@
             "cx_count": 6,
             "swap_count": 0,
             "tvd": 0.033264160156250056,
+            "tvd_exact": 0.023128667192881872,
             "noisy_fidelity": 0.9659813028058246,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -1382,8 +1879,15 @@
             "routed_cx_count": 6,
             "cx_count": 6,
             "swap_count": 0,
-            "tvd": 0.031860351562500056,
+            "tvd": 0.031890869140625056,
+            "tvd_exact": 0.018942382219228324,
             "noisy_fidelity": 0.9708371144139432,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -1402,7 +1906,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.030944824218750056,
+            "tvd_exact": 0.025566782156866995,
             "noisy_fidelity": 0.9485988523210782,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -1421,7 +1932,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.034210205078125056,
+            "tvd_exact": 0.02550794246569087,
             "noisy_fidelity": 0.9485085655516441,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -1440,7 +1958,14 @@
             "cx_count": 6,
             "swap_count": 0,
             "tvd": 0.029510498046875056,
+            "tvd_exact": 0.023128667192881872,
             "noisy_fidelity": 0.9659813028058246,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -1458,8 +1983,15 @@
             "routed_cx_count": 6,
             "cx_count": 6,
             "swap_count": 0,
-            "tvd": 0.028076171875000056,
+            "tvd": 0.028625488281250056,
+            "tvd_exact": 0.018942382219228324,
             "noisy_fidelity": 0.9708371144139432,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -1478,7 +2010,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.03637695312500011,
+            "tvd_exact": 0.025566782156866995,
             "noisy_fidelity": 0.9485988523210782,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -1497,7 +2036,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.03820800781250011,
+            "tvd_exact": 0.02550794246569087,
             "noisy_fidelity": 0.9485085655516441,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -1516,7 +2062,14 @@
             "cx_count": 6,
             "swap_count": 0,
             "tvd": 0.031890869140625056,
+            "tvd_exact": 0.023128667192881872,
             "noisy_fidelity": 0.9659813028058246,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -1534,8 +2087,15 @@
             "routed_cx_count": 6,
             "cx_count": 6,
             "swap_count": 0,
-            "tvd": 0.029876708984375056,
+            "tvd": 0.029937744140625056,
+            "tvd_exact": 0.018942382219228324,
             "noisy_fidelity": 0.9708371144139432,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -1554,7 +2114,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.03707885742187511,
+            "tvd_exact": 0.025566782156866995,
             "noisy_fidelity": 0.9485988523210782,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -1573,7 +2140,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.03793334960937511,
+            "tvd_exact": 0.02550794246569087,
             "noisy_fidelity": 0.9485085655516441,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -1592,7 +2166,14 @@
             "cx_count": 6,
             "swap_count": 0,
             "tvd": 0.030944824218750056,
+            "tvd_exact": 0.023128667192881872,
             "noisy_fidelity": 0.9659813028058246,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -1610,8 +2191,15 @@
             "routed_cx_count": 6,
             "cx_count": 6,
             "swap_count": 0,
-            "tvd": 0.029327392578125056,
+            "tvd": 0.029968261718750056,
+            "tvd_exact": 0.018942382219228324,
             "noisy_fidelity": 0.9708371144139432,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -1630,7 +2218,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.03198242187500011,
+            "tvd_exact": 0.025566782156866995,
             "noisy_fidelity": 0.9485988523210782,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -1649,7 +2244,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.03469848632812511,
+            "tvd_exact": 0.02550794246569087,
             "noisy_fidelity": 0.9485085655516441,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -1668,7 +2270,14 @@
             "cx_count": 6,
             "swap_count": 0,
             "tvd": 0.028076171875000056,
+            "tvd_exact": 0.023128667192881872,
             "noisy_fidelity": 0.9659813028058246,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -1686,8 +2295,15 @@
             "routed_cx_count": 6,
             "cx_count": 6,
             "swap_count": 0,
-            "tvd": 0.027526855468750056,
+            "tvd": 0.026824951171875056,
+            "tvd_exact": 0.018942382219228324,
             "noisy_fidelity": 0.9708371144139432,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -1706,7 +2322,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.033111572265625056,
+            "tvd_exact": 0.025566782156866995,
             "noisy_fidelity": 0.9485988523210782,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -1725,7 +2348,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.035095214843750056,
+            "tvd_exact": 0.02550794246569087,
             "noisy_fidelity": 0.9485085655516441,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -1744,7 +2374,14 @@
             "cx_count": 6,
             "swap_count": 0,
             "tvd": 0.031250000000000056,
+            "tvd_exact": 0.023128667192881872,
             "noisy_fidelity": 0.9659813028058246,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -1762,8 +2399,15 @@
             "routed_cx_count": 6,
             "cx_count": 6,
             "swap_count": 0,
-            "tvd": 0.030090332031250056,
+            "tvd": 0.029510498046875056,
+            "tvd_exact": 0.018942382219228324,
             "noisy_fidelity": 0.9708371144139432,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -1782,7 +2426,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.032226562500000056,
+            "tvd_exact": 0.025566782156866995,
             "noisy_fidelity": 0.9485988523210782,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -1801,7 +2452,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.035095214843750056,
+            "tvd_exact": 0.02550794246569087,
             "noisy_fidelity": 0.9485085655516441,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -1820,7 +2478,14 @@
             "cx_count": 6,
             "swap_count": 0,
             "tvd": 0.031677246093750056,
+            "tvd_exact": 0.023128667192881872,
             "noisy_fidelity": 0.9659813028058246,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -1838,8 +2503,15 @@
             "routed_cx_count": 6,
             "cx_count": 6,
             "swap_count": 0,
-            "tvd": 0.030395507812500056,
+            "tvd": 0.029541015625000056,
+            "tvd_exact": 0.018942382219228324,
             "noisy_fidelity": 0.9708371144139432,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -1858,7 +2530,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.03561401367187511,
+            "tvd_exact": 0.025566782156866995,
             "noisy_fidelity": 0.9485988523210782,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -1877,7 +2556,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.03695678710937511,
+            "tvd_exact": 0.02550794246569087,
             "noisy_fidelity": 0.9485085655516441,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -1896,7 +2582,14 @@
             "cx_count": 6,
             "swap_count": 0,
             "tvd": 0.030151367187500056,
+            "tvd_exact": 0.023128667192881872,
             "noisy_fidelity": 0.9659813028058246,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -1914,8 +2607,15 @@
             "routed_cx_count": 6,
             "cx_count": 6,
             "swap_count": 0,
-            "tvd": 0.029449462890625056,
+            "tvd": 0.029876708984375056,
+            "tvd_exact": 0.018942382219228324,
             "noisy_fidelity": 0.9708371144139432,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -1934,7 +2634,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.033050537109375056,
+            "tvd_exact": 0.025566782156866995,
             "noisy_fidelity": 0.9485988523210782,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -1953,7 +2660,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.035186767578125056,
+            "tvd_exact": 0.02550794246569087,
             "noisy_fidelity": 0.9485085655516441,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -1972,7 +2686,14 @@
             "cx_count": 6,
             "swap_count": 0,
             "tvd": 0.031341552734375056,
+            "tvd_exact": 0.023128667192881872,
             "noisy_fidelity": 0.9659813028058246,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -1990,8 +2711,15 @@
             "routed_cx_count": 6,
             "cx_count": 6,
             "swap_count": 0,
-            "tvd": 0.029876708984375056,
+            "tvd": 0.030578613281250056,
+            "tvd_exact": 0.018942382219228324,
             "noisy_fidelity": 0.9708371144139432,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -2010,7 +2738,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.033355712890625056,
+            "tvd_exact": 0.025566782156866995,
             "noisy_fidelity": 0.9485988523210782,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -2029,7 +2764,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.035461425781250056,
+            "tvd_exact": 0.02550794246569087,
             "noisy_fidelity": 0.9485085655516441,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -2048,7 +2790,14 @@
             "cx_count": 6,
             "swap_count": 0,
             "tvd": 0.031402587890625056,
+            "tvd_exact": 0.023128667192881872,
             "noisy_fidelity": 0.9659813028058246,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -2066,8 +2815,15 @@
             "routed_cx_count": 6,
             "cx_count": 6,
             "swap_count": 0,
-            "tvd": 0.029388427734375056,
+            "tvd": 0.029815673828125056,
+            "tvd_exact": 0.018942382219228324,
             "noisy_fidelity": 0.9708371144139432,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -2086,7 +2842,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.03259277343750011,
+            "tvd_exact": 0.025566782156866995,
             "noisy_fidelity": 0.9485988523210782,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 112
         },
@@ -2105,7 +2868,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.035125732421875056,
+            "tvd_exact": 0.02550794246569087,
             "noisy_fidelity": 0.9485085655516441,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 112
         },
@@ -2124,7 +2894,14 @@
             "cx_count": 6,
             "swap_count": 0,
             "tvd": 0.030273437500000056,
+            "tvd_exact": 0.023128667192881872,
             "noisy_fidelity": 0.9659813028058246,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 112
         },
@@ -2142,8 +2919,15 @@
             "routed_cx_count": 6,
             "cx_count": 6,
             "swap_count": 0,
-            "tvd": 0.028808593750000056,
+            "tvd": 0.028289794921875056,
+            "tvd_exact": 0.018942382219228324,
             "noisy_fidelity": 0.9708371144139432,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 112
         },
@@ -2162,7 +2946,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.032958984375000056,
+            "tvd_exact": 0.025566782156866995,
             "noisy_fidelity": 0.9485988523210782,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 113
         },
@@ -2181,7 +2972,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.035339355468750056,
+            "tvd_exact": 0.02550794246569087,
             "noisy_fidelity": 0.9485085655516441,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 113
         },
@@ -2200,7 +2998,14 @@
             "cx_count": 6,
             "swap_count": 0,
             "tvd": 0.032653808593750056,
+            "tvd_exact": 0.023128667192881872,
             "noisy_fidelity": 0.9659813028058246,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 113
         },
@@ -2218,8 +3023,15 @@
             "routed_cx_count": 6,
             "cx_count": 6,
             "swap_count": 0,
-            "tvd": 0.029754638671875056,
+            "tvd": 0.030029296875000056,
+            "tvd_exact": 0.018942382219228324,
             "noisy_fidelity": 0.9708371144139432,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 113
         },
@@ -2238,7 +3050,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.033508300781250056,
+            "tvd_exact": 0.025566782156866995,
             "noisy_fidelity": 0.9485988523210782,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 114
         },
@@ -2257,7 +3076,14 @@
             "cx_count": 9,
             "swap_count": 0,
             "tvd": 0.035339355468750056,
+            "tvd_exact": 0.02550794246569087,
             "noisy_fidelity": 0.9485085655516441,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 114
         },
@@ -2276,7 +3102,14 @@
             "cx_count": 6,
             "swap_count": 0,
             "tvd": 0.032196044921875056,
+            "tvd_exact": 0.023128667192881872,
             "noisy_fidelity": 0.9659813028058246,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 114
         },
@@ -2294,8 +3127,15 @@
             "routed_cx_count": 6,
             "cx_count": 6,
             "swap_count": 0,
-            "tvd": 0.028991699218750056,
+            "tvd": 0.029418945312500056,
+            "tvd_exact": 0.018942382219228324,
             "noisy_fidelity": 0.9708371144139432,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 114
         },
@@ -2314,7 +3154,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05218505859375004,
+            "tvd_exact": 0.046625097708592425,
             "noisy_fidelity": 0.9070372056894859,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -2333,7 +3180,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05545043945312504,
+            "tvd_exact": 0.04675685514346761,
             "noisy_fidelity": 0.906947573401093,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -2352,7 +3206,14 @@
             "cx_count": 11,
             "swap_count": 0,
             "tvd": 0.04306030273437504,
+            "tvd_exact": 0.037523454393140754,
             "noisy_fidelity": 0.9379651799273625,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -2370,8 +3231,15 @@
             "routed_cx_count": 11,
             "cx_count": 11,
             "swap_count": 0,
-            "tvd": 0.04364013671875004,
+            "tvd": 0.04287719726562504,
+            "tvd_exact": 0.03440263362178824,
             "noisy_fidelity": 0.9441578491642422,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -2390,7 +3258,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05566406250000004,
+            "tvd_exact": 0.046625097708592425,
             "noisy_fidelity": 0.9070372056894859,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -2409,7 +3284,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05755615234375004,
+            "tvd_exact": 0.04675685514346761,
             "noisy_fidelity": 0.906947573401093,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -2428,7 +3310,14 @@
             "cx_count": 11,
             "swap_count": 0,
             "tvd": 0.04519653320312504,
+            "tvd_exact": 0.037523454393140754,
             "noisy_fidelity": 0.9379651799273625,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -2446,8 +3335,15 @@
             "routed_cx_count": 11,
             "cx_count": 11,
             "swap_count": 0,
-            "tvd": 0.04425048828125004,
+            "tvd": 0.04519653320312504,
+            "tvd_exact": 0.03440263362178824,
             "noisy_fidelity": 0.9441578491642422,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -2466,7 +3362,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05664062500000004,
+            "tvd_exact": 0.046625097708592425,
             "noisy_fidelity": 0.9070372056894859,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -2485,7 +3388,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05917358398437504,
+            "tvd_exact": 0.04675685514346761,
             "noisy_fidelity": 0.906947573401093,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -2504,7 +3414,14 @@
             "cx_count": 11,
             "swap_count": 0,
             "tvd": 0.04687500000000004,
+            "tvd_exact": 0.037523454393140754,
             "noisy_fidelity": 0.9379651799273625,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -2522,8 +3439,15 @@
             "routed_cx_count": 11,
             "cx_count": 11,
             "swap_count": 0,
-            "tvd": 0.04589843750000004,
+            "tvd": 0.04574584960937504,
+            "tvd_exact": 0.03440263362178824,
             "noisy_fidelity": 0.9441578491642422,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -2542,7 +3466,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05419921875000004,
+            "tvd_exact": 0.046625097708592425,
             "noisy_fidelity": 0.9070372056894859,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -2561,7 +3492,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05718994140625004,
+            "tvd_exact": 0.04675685514346761,
             "noisy_fidelity": 0.906947573401093,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -2580,7 +3518,14 @@
             "cx_count": 11,
             "swap_count": 0,
             "tvd": 0.04376220703125004,
+            "tvd_exact": 0.037523454393140754,
             "noisy_fidelity": 0.9379651799273625,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -2598,8 +3543,15 @@
             "routed_cx_count": 11,
             "cx_count": 11,
             "swap_count": 0,
-            "tvd": 0.04315185546875004,
+            "tvd": 0.04257202148437504,
+            "tvd_exact": 0.03440263362178824,
             "noisy_fidelity": 0.9441578491642422,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -2618,7 +3570,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05548095703125004,
+            "tvd_exact": 0.046625097708592425,
             "noisy_fidelity": 0.9070372056894859,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -2637,7 +3596,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05856323242187504,
+            "tvd_exact": 0.04675685514346761,
             "noisy_fidelity": 0.906947573401093,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -2656,7 +3622,14 @@
             "cx_count": 11,
             "swap_count": 0,
             "tvd": 0.04580688476562504,
+            "tvd_exact": 0.037523454393140754,
             "noisy_fidelity": 0.9379651799273625,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -2674,8 +3647,15 @@
             "routed_cx_count": 11,
             "cx_count": 11,
             "swap_count": 0,
-            "tvd": 0.04574584960937504,
+            "tvd": 0.04562377929687504,
+            "tvd_exact": 0.03440263362178824,
             "noisy_fidelity": 0.9441578491642422,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -2694,7 +3674,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05432128906250004,
+            "tvd_exact": 0.046625097708592425,
             "noisy_fidelity": 0.9070372056894859,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -2713,7 +3700,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05639648437500004,
+            "tvd_exact": 0.04675685514346761,
             "noisy_fidelity": 0.906947573401093,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -2732,7 +3726,14 @@
             "cx_count": 11,
             "swap_count": 0,
             "tvd": 0.04522705078125004,
+            "tvd_exact": 0.037523454393140754,
             "noisy_fidelity": 0.9379651799273625,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -2750,8 +3751,15 @@
             "routed_cx_count": 11,
             "cx_count": 11,
             "swap_count": 0,
-            "tvd": 0.04479980468750004,
+            "tvd": 0.04504394531250004,
+            "tvd_exact": 0.03440263362178824,
             "noisy_fidelity": 0.9441578491642422,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -2770,7 +3778,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05313110351562504,
+            "tvd_exact": 0.046625097708592425,
             "noisy_fidelity": 0.9070372056894859,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -2789,7 +3804,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05709838867187504,
+            "tvd_exact": 0.04675685514346761,
             "noisy_fidelity": 0.906947573401093,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -2808,7 +3830,14 @@
             "cx_count": 11,
             "swap_count": 0,
             "tvd": 0.04248046875000004,
+            "tvd_exact": 0.037523454393140754,
             "noisy_fidelity": 0.9379651799273625,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -2826,8 +3855,15 @@
             "routed_cx_count": 11,
             "cx_count": 11,
             "swap_count": 0,
-            "tvd": 0.04263305664062504,
+            "tvd": 0.04226684570312504,
+            "tvd_exact": 0.03440263362178824,
             "noisy_fidelity": 0.9441578491642422,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -2846,7 +3882,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05218505859375004,
+            "tvd_exact": 0.046625097708592425,
             "noisy_fidelity": 0.9070372056894859,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -2865,7 +3908,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05441284179687504,
+            "tvd_exact": 0.04675685514346761,
             "noisy_fidelity": 0.906947573401093,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -2884,7 +3934,14 @@
             "cx_count": 11,
             "swap_count": 0,
             "tvd": 0.04421997070312504,
+            "tvd_exact": 0.037523454393140754,
             "noisy_fidelity": 0.9379651799273625,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -2902,8 +3959,15 @@
             "routed_cx_count": 11,
             "cx_count": 11,
             "swap_count": 0,
-            "tvd": 0.04382324218750004,
+            "tvd": 0.04412841796875004,
+            "tvd_exact": 0.03440263362178824,
             "noisy_fidelity": 0.9441578491642422,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -2922,7 +3986,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05471801757812504,
+            "tvd_exact": 0.046625097708592425,
             "noisy_fidelity": 0.9070372056894859,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -2941,7 +4012,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05740356445312504,
+            "tvd_exact": 0.04675685514346761,
             "noisy_fidelity": 0.906947573401093,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -2960,7 +4038,14 @@
             "cx_count": 11,
             "swap_count": 0,
             "tvd": 0.04440307617187504,
+            "tvd_exact": 0.037523454393140754,
             "noisy_fidelity": 0.9379651799273625,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -2978,8 +4063,15 @@
             "routed_cx_count": 11,
             "cx_count": 11,
             "swap_count": 0,
-            "tvd": 0.04373168945312504,
+            "tvd": 0.04449462890625004,
+            "tvd_exact": 0.03440263362178824,
             "noisy_fidelity": 0.9441578491642422,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -2998,7 +4090,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05383300781250004,
+            "tvd_exact": 0.046625097708592425,
             "noisy_fidelity": 0.9070372056894859,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -3017,7 +4116,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05624389648437504,
+            "tvd_exact": 0.04675685514346761,
             "noisy_fidelity": 0.906947573401093,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -3036,7 +4142,14 @@
             "cx_count": 11,
             "swap_count": 0,
             "tvd": 0.04498291015625004,
+            "tvd_exact": 0.037523454393140754,
             "noisy_fidelity": 0.9379651799273625,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -3054,8 +4167,15 @@
             "routed_cx_count": 11,
             "cx_count": 11,
             "swap_count": 0,
-            "tvd": 0.04394531250000004,
+            "tvd": 0.04412841796875004,
+            "tvd_exact": 0.03440263362178824,
             "noisy_fidelity": 0.9441578491642422,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -3074,7 +4194,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05380249023437504,
+            "tvd_exact": 0.046625097708592425,
             "noisy_fidelity": 0.9070372056894859,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -3093,7 +4220,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05603027343750004,
+            "tvd_exact": 0.04675685514346761,
             "noisy_fidelity": 0.906947573401093,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -3112,7 +4246,14 @@
             "cx_count": 11,
             "swap_count": 0,
             "tvd": 0.04522705078125004,
+            "tvd_exact": 0.037523454393140754,
             "noisy_fidelity": 0.9379651799273625,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -3130,8 +4271,15 @@
             "routed_cx_count": 11,
             "cx_count": 11,
             "swap_count": 0,
-            "tvd": 0.04522705078125004,
+            "tvd": 0.04632568359375004,
+            "tvd_exact": 0.03440263362178824,
             "noisy_fidelity": 0.9441578491642422,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -3150,7 +4298,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05429077148437504,
+            "tvd_exact": 0.046625097708592425,
             "noisy_fidelity": 0.9070372056894859,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -3169,7 +4324,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05645751953125004,
+            "tvd_exact": 0.04675685514346761,
             "noisy_fidelity": 0.906947573401093,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -3188,7 +4350,14 @@
             "cx_count": 11,
             "swap_count": 0,
             "tvd": 0.04492187500000004,
+            "tvd_exact": 0.037523454393140754,
             "noisy_fidelity": 0.9379651799273625,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -3206,8 +4375,15 @@
             "routed_cx_count": 11,
             "cx_count": 11,
             "swap_count": 0,
-            "tvd": 0.04446411132812504,
+            "tvd": 0.04592895507812504,
+            "tvd_exact": 0.03440263362178824,
             "noisy_fidelity": 0.9441578491642422,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -3226,7 +4402,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05413818359375004,
+            "tvd_exact": 0.046625097708592425,
             "noisy_fidelity": 0.9070372056894859,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 112
         },
@@ -3245,7 +4428,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05676269531250004,
+            "tvd_exact": 0.04675685514346761,
             "noisy_fidelity": 0.906947573401093,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 112
         },
@@ -3264,7 +4454,14 @@
             "cx_count": 11,
             "swap_count": 0,
             "tvd": 0.04501342773437504,
+            "tvd_exact": 0.037523454393140754,
             "noisy_fidelity": 0.9379651799273625,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 112
         },
@@ -3282,8 +4479,15 @@
             "routed_cx_count": 11,
             "cx_count": 11,
             "swap_count": 0,
-            "tvd": 0.04440307617187504,
+            "tvd": 0.04318237304687504,
+            "tvd_exact": 0.03440263362178824,
             "noisy_fidelity": 0.9441578491642422,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 112
         },
@@ -3302,7 +4506,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05426025390625004,
+            "tvd_exact": 0.046625097708592425,
             "noisy_fidelity": 0.9070372056894859,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 113
         },
@@ -3321,7 +4532,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05685424804687504,
+            "tvd_exact": 0.04675685514346761,
             "noisy_fidelity": 0.906947573401093,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 113
         },
@@ -3340,7 +4558,14 @@
             "cx_count": 11,
             "swap_count": 0,
             "tvd": 0.04409790039062504,
+            "tvd_exact": 0.037523454393140754,
             "noisy_fidelity": 0.9379651799273625,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 113
         },
@@ -3358,8 +4583,15 @@
             "routed_cx_count": 11,
             "cx_count": 11,
             "swap_count": 0,
-            "tvd": 0.04348754882812504,
+            "tvd": 0.04489135742187504,
+            "tvd_exact": 0.03440263362178824,
             "noisy_fidelity": 0.9441578491642422,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 113
         },
@@ -3378,7 +4610,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05526733398437504,
+            "tvd_exact": 0.046625097708592425,
             "noisy_fidelity": 0.9070372056894859,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 114
         },
@@ -3397,7 +4636,14 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05758666992187504,
+            "tvd_exact": 0.04675685514346761,
             "noisy_fidelity": 0.906947573401093,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 114
         },
@@ -3416,7 +4662,14 @@
             "cx_count": 11,
             "swap_count": 0,
             "tvd": 0.04656982421875004,
+            "tvd_exact": 0.037523454393140754,
             "noisy_fidelity": 0.9379651799273625,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 114
         },
@@ -3434,8 +4687,15 @@
             "routed_cx_count": 11,
             "cx_count": 11,
             "swap_count": 0,
-            "tvd": 0.04458618164062504,
+            "tvd": 0.04492187500000004,
+            "tvd_exact": 0.03440263362178824,
             "noisy_fidelity": 0.9441578491642422,
+            "final_layout": [
+                3,
+                0,
+                1,
+                2
+            ],
             "shots": 32768,
             "seed": 114
         },
@@ -3454,7 +4714,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.021026611328125056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -3473,7 +4741,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.018676757812500056,
+            "tvd_exact": 0.011032305468808451,
             "noisy_fidelity": 0.9816362773851536,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -3492,7 +4768,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.021026611328125056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -3510,8 +4794,16 @@
             "routed_cx_count": 4,
             "cx_count": 4,
             "swap_count": 0,
-            "tvd": 0.022613525390625056,
+            "tvd": 0.023254394531250056,
+            "tvd_exact": 0.015418584982469893,
             "noisy_fidelity": 0.9749434275805556,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -3530,7 +4822,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.020263671875000056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -3549,7 +4849,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.019531250000000056,
+            "tvd_exact": 0.011032305468808451,
             "noisy_fidelity": 0.9816362773851536,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -3568,7 +4876,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.020263671875000056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -3586,8 +4902,16 @@
             "routed_cx_count": 4,
             "cx_count": 4,
             "swap_count": 0,
-            "tvd": 0.023803710937500056,
+            "tvd": 0.023681640625000056,
+            "tvd_exact": 0.015418584982469893,
             "noisy_fidelity": 0.9749434275805556,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -3606,7 +4930,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.020233154296875056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -3625,7 +4957,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.019042968750000056,
+            "tvd_exact": 0.011032305468808451,
             "noisy_fidelity": 0.9816362773851536,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -3644,7 +4984,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.020233154296875056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -3662,8 +5010,16 @@
             "routed_cx_count": 4,
             "cx_count": 4,
             "swap_count": 0,
-            "tvd": 0.022766113281250056,
+            "tvd": 0.022338867187500056,
+            "tvd_exact": 0.015418584982469893,
             "noisy_fidelity": 0.9749434275805556,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -3682,7 +5038,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.020324707031250056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -3701,7 +5065,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.018707275390625056,
+            "tvd_exact": 0.011032305468808451,
             "noisy_fidelity": 0.9816362773851536,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -3720,7 +5092,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.020324707031250056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -3738,8 +5118,16 @@
             "routed_cx_count": 4,
             "cx_count": 4,
             "swap_count": 0,
-            "tvd": 0.022979736328125056,
+            "tvd": 0.023315429687500056,
+            "tvd_exact": 0.015418584982469893,
             "noisy_fidelity": 0.9749434275805556,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -3758,7 +5146,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.021850585937500056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -3777,7 +5173,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.019592285156250056,
+            "tvd_exact": 0.011032305468808451,
             "noisy_fidelity": 0.9816362773851536,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -3796,7 +5200,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.021850585937500056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -3814,8 +5226,16 @@
             "routed_cx_count": 4,
             "cx_count": 4,
             "swap_count": 0,
-            "tvd": 0.023925781250000056,
+            "tvd": 0.024139404296875056,
+            "tvd_exact": 0.015418584982469893,
             "noisy_fidelity": 0.9749434275805556,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -3834,7 +5254,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.022369384765625167,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -3853,7 +5281,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.021606445312500167,
+            "tvd_exact": 0.011032305468808451,
             "noisy_fidelity": 0.9816362773851536,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -3872,7 +5308,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.022369384765625167,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -3890,8 +5334,16 @@
             "routed_cx_count": 4,
             "cx_count": 4,
             "swap_count": 0,
-            "tvd": 0.025726318359375167,
+            "tvd": 0.026153564453125167,
+            "tvd_exact": 0.015418584982469893,
             "noisy_fidelity": 0.9749434275805556,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -3910,7 +5362,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.018005371093750056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -3929,7 +5389,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.016296386718750056,
+            "tvd_exact": 0.011032305468808451,
             "noisy_fidelity": 0.9816362773851536,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -3948,7 +5416,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.018005371093750056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -3966,8 +5442,16 @@
             "routed_cx_count": 4,
             "cx_count": 4,
             "swap_count": 0,
-            "tvd": 0.020782470703125056,
+            "tvd": 0.021728515625000056,
+            "tvd_exact": 0.015418584982469893,
             "noisy_fidelity": 0.9749434275805556,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -3986,7 +5470,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.020111083984375056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -4005,7 +5497,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.018798828125000056,
+            "tvd_exact": 0.011032305468808451,
             "noisy_fidelity": 0.9816362773851536,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -4024,7 +5524,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.020111083984375056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -4042,8 +5550,16 @@
             "routed_cx_count": 4,
             "cx_count": 4,
             "swap_count": 0,
-            "tvd": 0.023345947265625056,
+            "tvd": 0.023468017578125056,
+            "tvd_exact": 0.015418584982469893,
             "noisy_fidelity": 0.9749434275805556,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -4062,7 +5578,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.019714355468750056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -4081,7 +5605,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.019073486328125056,
+            "tvd_exact": 0.011032305468808451,
             "noisy_fidelity": 0.9816362773851536,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -4100,7 +5632,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.019714355468750056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -4118,8 +5658,16 @@
             "routed_cx_count": 4,
             "cx_count": 4,
             "swap_count": 0,
-            "tvd": 0.023437500000000056,
+            "tvd": 0.022705078125000056,
+            "tvd_exact": 0.015418584982469893,
             "noisy_fidelity": 0.9749434275805556,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -4138,7 +5686,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.021972656250000167,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -4157,7 +5713,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.021728515625000167,
+            "tvd_exact": 0.011032305468808451,
             "noisy_fidelity": 0.9816362773851536,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -4176,7 +5740,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.021972656250000167,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -4194,8 +5766,16 @@
             "routed_cx_count": 4,
             "cx_count": 4,
             "swap_count": 0,
-            "tvd": 0.025604248046875167,
+            "tvd": 0.025024414062500167,
+            "tvd_exact": 0.015418584982469893,
             "noisy_fidelity": 0.9749434275805556,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -4214,7 +5794,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.021575927734375056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -4233,7 +5821,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.019256591796875056,
+            "tvd_exact": 0.011032305468808451,
             "noisy_fidelity": 0.9816362773851536,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -4252,7 +5848,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.021575927734375056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -4270,8 +5874,16 @@
             "routed_cx_count": 4,
             "cx_count": 4,
             "swap_count": 0,
-            "tvd": 0.023681640625000056,
+            "tvd": 0.024200439453125056,
+            "tvd_exact": 0.015418584982469893,
             "noisy_fidelity": 0.9749434275805556,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -4290,7 +5902,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.020782470703125056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -4309,7 +5929,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.020477294921875056,
+            "tvd_exact": 0.011032305468808451,
             "noisy_fidelity": 0.9816362773851536,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -4328,7 +5956,15 @@
             "cx_count": 4,
             "swap_count": 0,
             "tvd": 0.020782470703125056,
+            "tvd_exact": 0.011034140648475604,
             "noisy_fidelity": 0.9816340426885559,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -4346,8 +5982,16 @@
             "routed_cx_count": 4,
             "cx_count": 4,
             "swap_count": 0,
-            "tvd": 0.023925781250000056,
+            "tvd": 0.023681640625000056,
+            "tvd_exact": 0.015418584982469893,
             "noisy_fidelity": 0.9749434275805556,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -4366,7 +6010,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.034881591796875666,
+            "tvd_exact": 0.02559808640057457,
             "noisy_fidelity": 0.9489642881810945,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -4385,7 +6037,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.032745361328125666,
+            "tvd_exact": 0.025612526154588297,
             "noisy_fidelity": 0.9491017464349065,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -4404,7 +6064,15 @@
             "cx_count": 8,
             "swap_count": 0,
             "tvd": 0.030273437500000666,
+            "tvd_exact": 0.019448742393380108,
             "noisy_fidelity": 0.9689931448041313,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -4422,8 +6090,16 @@
             "routed_cx_count": 8,
             "cx_count": 8,
             "swap_count": 0,
-            "tvd": 0.031555175781250666,
+            "tvd": 0.032104492187500666,
+            "tvd_exact": 0.022246577939396696,
             "noisy_fidelity": 0.9646998060738197,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -4442,7 +6118,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.034393310546875666,
+            "tvd_exact": 0.02559808640057457,
             "noisy_fidelity": 0.9489642881810945,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -4461,7 +6145,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.033691406250000666,
+            "tvd_exact": 0.025612526154588297,
             "noisy_fidelity": 0.9491017464349065,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -4480,7 +6172,15 @@
             "cx_count": 8,
             "swap_count": 0,
             "tvd": 0.029876708984375666,
+            "tvd_exact": 0.019448742393380108,
             "noisy_fidelity": 0.9689931448041313,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -4498,8 +6198,16 @@
             "routed_cx_count": 8,
             "cx_count": 8,
             "swap_count": 0,
-            "tvd": 0.031127929687500666,
+            "tvd": 0.030273437500000666,
+            "tvd_exact": 0.022246577939396696,
             "noisy_fidelity": 0.9646998060738197,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -4518,7 +6226,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.036315917968750666,
+            "tvd_exact": 0.02559808640057457,
             "noisy_fidelity": 0.9489642881810945,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -4537,7 +6253,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.035003662109375666,
+            "tvd_exact": 0.025612526154588297,
             "noisy_fidelity": 0.9491017464349065,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -4556,7 +6280,15 @@
             "cx_count": 8,
             "swap_count": 0,
             "tvd": 0.030212402343750666,
+            "tvd_exact": 0.019448742393380108,
             "noisy_fidelity": 0.9689931448041313,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -4574,8 +6306,16 @@
             "routed_cx_count": 8,
             "cx_count": 8,
             "swap_count": 0,
-            "tvd": 0.032836914062500666,
+            "tvd": 0.032653808593750666,
+            "tvd_exact": 0.022246577939396696,
             "noisy_fidelity": 0.9646998060738197,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -4594,7 +6334,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.034301757812500666,
+            "tvd_exact": 0.02559808640057457,
             "noisy_fidelity": 0.9489642881810945,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -4613,7 +6361,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.032867431640625666,
+            "tvd_exact": 0.025612526154588297,
             "noisy_fidelity": 0.9491017464349065,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -4632,7 +6388,15 @@
             "cx_count": 8,
             "swap_count": 0,
             "tvd": 0.028625488281250666,
+            "tvd_exact": 0.019448742393380108,
             "noisy_fidelity": 0.9689931448041313,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -4650,8 +6414,16 @@
             "routed_cx_count": 8,
             "cx_count": 8,
             "swap_count": 0,
-            "tvd": 0.029693603515625666,
+            "tvd": 0.030059814453125666,
+            "tvd_exact": 0.022246577939396696,
             "noisy_fidelity": 0.9646998060738197,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -4670,7 +6442,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.038311767578125266,
+            "tvd_exact": 0.02559808640057457,
             "noisy_fidelity": 0.9489642881810945,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -4689,7 +6469,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.035961914062500266,
+            "tvd_exact": 0.025612526154588297,
             "noisy_fidelity": 0.9491017464349065,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -4708,7 +6496,15 @@
             "cx_count": 8,
             "swap_count": 0,
             "tvd": 0.029370117187500266,
+            "tvd_exact": 0.019448742393380108,
             "noisy_fidelity": 0.9689931448041313,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -4726,8 +6522,16 @@
             "routed_cx_count": 8,
             "cx_count": 8,
             "swap_count": 0,
-            "tvd": 0.030395507812500666,
+            "tvd": 0.031005859375000666,
+            "tvd_exact": 0.022246577939396696,
             "noisy_fidelity": 0.9646998060738197,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -4746,7 +6550,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.037731933593750266,
+            "tvd_exact": 0.02559808640057457,
             "noisy_fidelity": 0.9489642881810945,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -4765,7 +6577,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.036968994140625266,
+            "tvd_exact": 0.025612526154588297,
             "noisy_fidelity": 0.9491017464349065,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -4784,7 +6604,15 @@
             "cx_count": 8,
             "swap_count": 0,
             "tvd": 0.030120849609375666,
+            "tvd_exact": 0.019448742393380108,
             "noisy_fidelity": 0.9689931448041313,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -4802,8 +6630,16 @@
             "routed_cx_count": 8,
             "cx_count": 8,
             "swap_count": 0,
-            "tvd": 0.030487060546875666,
+            "tvd": 0.030883789062500666,
+            "tvd_exact": 0.022246577939396696,
             "noisy_fidelity": 0.9646998060738197,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -4822,7 +6658,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.035351562500000266,
+            "tvd_exact": 0.02559808640057457,
             "noisy_fidelity": 0.9489642881810945,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -4841,7 +6685,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.033734130859375266,
+            "tvd_exact": 0.025612526154588297,
             "noisy_fidelity": 0.9491017464349065,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -4860,7 +6712,15 @@
             "cx_count": 8,
             "swap_count": 0,
             "tvd": 0.028411865234375666,
+            "tvd_exact": 0.019448742393380108,
             "noisy_fidelity": 0.9689931448041313,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -4878,8 +6738,16 @@
             "routed_cx_count": 8,
             "cx_count": 8,
             "swap_count": 0,
-            "tvd": 0.029663085937500666,
+            "tvd": 0.031433105468750666,
+            "tvd_exact": 0.022246577939396696,
             "noisy_fidelity": 0.9646998060738197,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -4898,7 +6766,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.035003662109375666,
+            "tvd_exact": 0.02559808640057457,
             "noisy_fidelity": 0.9489642881810945,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -4917,7 +6793,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.034118652343750666,
+            "tvd_exact": 0.025612526154588297,
             "noisy_fidelity": 0.9491017464349065,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -4936,7 +6820,15 @@
             "cx_count": 8,
             "swap_count": 0,
             "tvd": 0.029205322265625666,
+            "tvd_exact": 0.019448742393380108,
             "noisy_fidelity": 0.9689931448041313,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -4954,8 +6846,16 @@
             "routed_cx_count": 8,
             "cx_count": 8,
             "swap_count": 0,
-            "tvd": 0.030578613281250666,
+            "tvd": 0.030059814453125666,
+            "tvd_exact": 0.022246577939396696,
             "noisy_fidelity": 0.9646998060738197,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -4974,7 +6874,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.034667968750000666,
+            "tvd_exact": 0.02559808640057457,
             "noisy_fidelity": 0.9489642881810945,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -4993,7 +6901,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.033447265625000666,
+            "tvd_exact": 0.025612526154588297,
             "noisy_fidelity": 0.9491017464349065,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -5012,7 +6928,15 @@
             "cx_count": 8,
             "swap_count": 0,
             "tvd": 0.029632568359375666,
+            "tvd_exact": 0.019448742393380108,
             "noisy_fidelity": 0.9689931448041313,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -5030,8 +6954,16 @@
             "routed_cx_count": 8,
             "cx_count": 8,
             "swap_count": 0,
-            "tvd": 0.030639648437500666,
+            "tvd": 0.030212402343750666,
+            "tvd_exact": 0.022246577939396696,
             "noisy_fidelity": 0.9646998060738197,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -5050,7 +6982,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.036083984375000266,
+            "tvd_exact": 0.02559808640057457,
             "noisy_fidelity": 0.9489642881810945,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -5069,7 +7009,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.035229492187500266,
+            "tvd_exact": 0.025612526154588297,
             "noisy_fidelity": 0.9491017464349065,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -5088,7 +7036,15 @@
             "cx_count": 8,
             "swap_count": 0,
             "tvd": 0.028686523437500666,
+            "tvd_exact": 0.019448742393380108,
             "noisy_fidelity": 0.9689931448041313,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -5106,8 +7062,16 @@
             "routed_cx_count": 8,
             "cx_count": 8,
             "swap_count": 0,
-            "tvd": 0.030822753906250666,
+            "tvd": 0.030487060546875666,
+            "tvd_exact": 0.022246577939396696,
             "noisy_fidelity": 0.9646998060738197,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -5126,7 +7090,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.034301757812500666,
+            "tvd_exact": 0.02559808640057457,
             "noisy_fidelity": 0.9489642881810945,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -5145,7 +7117,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.032562255859375666,
+            "tvd_exact": 0.025612526154588297,
             "noisy_fidelity": 0.9491017464349065,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -5164,7 +7144,15 @@
             "cx_count": 8,
             "swap_count": 0,
             "tvd": 0.028778076171875666,
+            "tvd_exact": 0.019448742393380108,
             "noisy_fidelity": 0.9689931448041313,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -5182,8 +7170,16 @@
             "routed_cx_count": 8,
             "cx_count": 8,
             "swap_count": 0,
-            "tvd": 0.030151367187500666,
+            "tvd": 0.030090332031250666,
+            "tvd_exact": 0.022246577939396696,
             "noisy_fidelity": 0.9646998060738197,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -5202,7 +7198,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.035095214843750666,
+            "tvd_exact": 0.02559808640057457,
             "noisy_fidelity": 0.9489642881810945,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -5221,7 +7225,15 @@
             "cx_count": 12,
             "swap_count": 0,
             "tvd": 0.034118652343750666,
+            "tvd_exact": 0.025612526154588297,
             "noisy_fidelity": 0.9491017464349065,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -5240,7 +7252,15 @@
             "cx_count": 8,
             "swap_count": 0,
             "tvd": 0.029693603515625666,
+            "tvd_exact": 0.019448742393380108,
             "noisy_fidelity": 0.9689931448041313,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -5258,8 +7278,16 @@
             "routed_cx_count": 8,
             "cx_count": 8,
             "swap_count": 0,
-            "tvd": 0.029937744140625666,
+            "tvd": 0.029724121093750666,
+            "tvd_exact": 0.022246577939396696,
             "noisy_fidelity": 0.9646998060738197,
+            "final_layout": [
+                4,
+                0,
+                1,
+                2,
+                3
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -5278,7 +7306,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.030639648437500666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -5297,7 +7334,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.030151367187500666,
+            "tvd_exact": 0.019877652419677542,
             "noisy_fidelity": 0.9677513526165901,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -5316,7 +7362,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.030639648437500666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -5334,8 +7389,17 @@
             "routed_cx_count": 5,
             "cx_count": 5,
             "swap_count": 0,
-            "tvd": 0.029602050781250666,
+            "tvd": 0.030029296875000666,
+            "tvd_exact": 0.019095737759669686,
             "noisy_fidelity": 0.968265767366356,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -5354,7 +7418,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.032073974609375666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -5373,7 +7446,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.032104492187500666,
+            "tvd_exact": 0.019877652419677542,
             "noisy_fidelity": 0.9677513526165901,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -5392,7 +7474,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.032073974609375666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -5410,8 +7501,17 @@
             "routed_cx_count": 5,
             "cx_count": 5,
             "swap_count": 0,
-            "tvd": 0.031311035156250666,
+            "tvd": 0.031433105468750666,
+            "tvd_exact": 0.019095737759669686,
             "noisy_fidelity": 0.968265767366356,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -5430,7 +7530,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.030609130859375666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -5449,7 +7558,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.029541015625000666,
+            "tvd_exact": 0.019877652419677542,
             "noisy_fidelity": 0.9677513526165901,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -5468,7 +7586,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.030609130859375666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -5486,8 +7613,17 @@
             "routed_cx_count": 5,
             "cx_count": 5,
             "swap_count": 0,
-            "tvd": 0.029052734375000666,
+            "tvd": 0.029815673828125666,
+            "tvd_exact": 0.019095737759669686,
             "noisy_fidelity": 0.968265767366356,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -5506,7 +7642,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.031097412109375666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -5525,7 +7670,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.031219482421875666,
+            "tvd_exact": 0.019877652419677542,
             "noisy_fidelity": 0.9677513526165901,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -5544,7 +7698,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.031097412109375666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -5562,8 +7725,17 @@
             "routed_cx_count": 5,
             "cx_count": 5,
             "swap_count": 0,
-            "tvd": 0.030639648437500666,
+            "tvd": 0.030395507812500666,
+            "tvd_exact": 0.019095737759669686,
             "noisy_fidelity": 0.968265767366356,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -5582,7 +7754,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.031890869140625666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -5601,7 +7782,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.031677246093750666,
+            "tvd_exact": 0.019877652419677542,
             "noisy_fidelity": 0.9677513526165901,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -5620,7 +7810,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.031890869140625666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -5638,8 +7837,17 @@
             "routed_cx_count": 5,
             "cx_count": 5,
             "swap_count": 0,
-            "tvd": 0.031036376953125666,
+            "tvd": 0.031616210937500666,
+            "tvd_exact": 0.019095737759669686,
             "noisy_fidelity": 0.968265767366356,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -5658,7 +7866,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.03164672851562533,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -5677,7 +7894,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.03161621093750033,
+            "tvd_exact": 0.019877652419677542,
             "noisy_fidelity": 0.9677513526165901,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -5696,7 +7922,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.03164672851562533,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -5714,8 +7949,17 @@
             "routed_cx_count": 5,
             "cx_count": 5,
             "swap_count": 0,
-            "tvd": 0.030822753906250333,
+            "tvd": 0.030792236328125333,
+            "tvd_exact": 0.019095737759669686,
             "noisy_fidelity": 0.968265767366356,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -5734,7 +7978,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.031738281250000666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -5753,7 +8006,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.030517578125000666,
+            "tvd_exact": 0.019877652419677542,
             "noisy_fidelity": 0.9677513526165901,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -5772,7 +8034,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.031738281250000666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -5790,8 +8061,17 @@
             "routed_cx_count": 5,
             "cx_count": 5,
             "swap_count": 0,
-            "tvd": 0.029754638671875666,
+            "tvd": 0.030578613281250666,
+            "tvd_exact": 0.019095737759669686,
             "noisy_fidelity": 0.968265767366356,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -5810,7 +8090,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.030670166015625666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -5829,7 +8118,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.031433105468750666,
+            "tvd_exact": 0.019877652419677542,
             "noisy_fidelity": 0.9677513526165901,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -5848,7 +8146,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.030670166015625666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -5866,8 +8173,17 @@
             "routed_cx_count": 5,
             "cx_count": 5,
             "swap_count": 0,
-            "tvd": 0.030639648437500666,
+            "tvd": 0.029968261718750666,
+            "tvd_exact": 0.019095737759669686,
             "noisy_fidelity": 0.968265767366356,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -5886,7 +8202,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.030670166015625666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -5905,7 +8230,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.030212402343750666,
+            "tvd_exact": 0.019877652419677542,
             "noisy_fidelity": 0.9677513526165901,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -5924,7 +8258,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.030670166015625666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -5942,8 +8285,17 @@
             "routed_cx_count": 5,
             "cx_count": 5,
             "swap_count": 0,
-            "tvd": 0.029510498046875666,
+            "tvd": 0.029663085937500666,
+            "tvd_exact": 0.019095737759669686,
             "noisy_fidelity": 0.968265767366356,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -5962,7 +8314,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.03186035156250033,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -5981,7 +8342,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.03179931640625033,
+            "tvd_exact": 0.019877652419677542,
             "noisy_fidelity": 0.9677513526165901,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -6000,7 +8370,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.03186035156250033,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -6018,8 +8397,17 @@
             "routed_cx_count": 5,
             "cx_count": 5,
             "swap_count": 0,
-            "tvd": 0.030792236328125333,
+            "tvd": 0.030944824218750333,
+            "tvd_exact": 0.019095737759669686,
             "noisy_fidelity": 0.968265767366356,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -6038,7 +8426,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.031829833984375666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -6057,7 +8454,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.032012939453125666,
+            "tvd_exact": 0.019877652419677542,
             "noisy_fidelity": 0.9677513526165901,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -6076,7 +8482,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.031829833984375666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -6094,8 +8509,17 @@
             "routed_cx_count": 5,
             "cx_count": 5,
             "swap_count": 0,
-            "tvd": 0.031250000000000666,
+            "tvd": 0.031402587890625666,
+            "tvd_exact": 0.019095737759669686,
             "noisy_fidelity": 0.968265767366356,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -6114,7 +8538,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.030975341796875666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -6133,7 +8566,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.029968261718750666,
+            "tvd_exact": 0.019877652419677542,
             "noisy_fidelity": 0.9677513526165901,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -6152,7 +8594,16 @@
             "cx_count": 5,
             "swap_count": 0,
             "tvd": 0.030975341796875666,
+            "tvd_exact": 0.019836793259916857,
             "noisy_fidelity": 0.9678006248032327,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -6170,8 +8621,17 @@
             "routed_cx_count": 5,
             "cx_count": 5,
             "swap_count": 0,
-            "tvd": 0.029510498046875666,
+            "tvd": 0.030364990234375666,
+            "tvd_exact": 0.019095737759669686,
             "noisy_fidelity": 0.968265767366356,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -6190,7 +8650,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05098470052083344,
+            "tvd_exact": 0.042566825467262724,
             "noisy_fidelity": 0.9203117731350927,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -6209,7 +8678,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05074055989583344,
+            "tvd_exact": 0.042620348640174326,
             "noisy_fidelity": 0.920285786912818,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -6228,7 +8706,16 @@
             "cx_count": 10,
             "swap_count": 0,
             "tvd": 0.04293823242187607,
+            "tvd_exact": 0.03262623766479214,
             "noisy_fidelity": 0.9479047489784924,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -6246,8 +8733,17 @@
             "routed_cx_count": 10,
             "cx_count": 10,
             "swap_count": 0,
-            "tvd": 0.04467773437500107,
-            "noisy_fidelity": 0.9450659799994863,
+            "tvd": 0.04556274414062607,
+            "tvd_exact": 0.03469173126315519,
+            "noisy_fidelity": 0.9450659799994864,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 100
         },
@@ -6266,7 +8762,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05321248372395844,
+            "tvd_exact": 0.042566825467262724,
             "noisy_fidelity": 0.9203117731350927,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -6285,7 +8790,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05431111653645844,
+            "tvd_exact": 0.042620348640174326,
             "noisy_fidelity": 0.920285786912818,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -6304,7 +8818,16 @@
             "cx_count": 10,
             "swap_count": 0,
             "tvd": 0.04446411132812607,
+            "tvd_exact": 0.03262623766479214,
             "noisy_fidelity": 0.9479047489784924,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -6322,8 +8845,17 @@
             "routed_cx_count": 10,
             "cx_count": 10,
             "swap_count": 0,
-            "tvd": 0.04699707031250107,
-            "noisy_fidelity": 0.9450659799994863,
+            "tvd": 0.04647827148437607,
+            "tvd_exact": 0.03469173126315519,
+            "noisy_fidelity": 0.9450659799994864,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 101
         },
@@ -6342,7 +8874,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05328369140625107,
+            "tvd_exact": 0.042566825467262724,
             "noisy_fidelity": 0.9203117731350927,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -6361,7 +8902,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05290730794270844,
+            "tvd_exact": 0.042620348640174326,
             "noisy_fidelity": 0.920285786912818,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -6380,7 +8930,16 @@
             "cx_count": 10,
             "swap_count": 0,
             "tvd": 0.04586791992187607,
+            "tvd_exact": 0.03262623766479214,
             "noisy_fidelity": 0.9479047489784924,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -6398,8 +8957,17 @@
             "routed_cx_count": 10,
             "cx_count": 10,
             "swap_count": 0,
-            "tvd": 0.04711914062500107,
-            "noisy_fidelity": 0.9450659799994863,
+            "tvd": 0.04788208007812607,
+            "tvd_exact": 0.03469173126315519,
+            "noisy_fidelity": 0.9450659799994864,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 102
         },
@@ -6418,7 +8986,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05244954427083344,
+            "tvd_exact": 0.042566825467262724,
             "noisy_fidelity": 0.9203117731350927,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -6437,7 +9014,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05183919270833344,
+            "tvd_exact": 0.042620348640174326,
             "noisy_fidelity": 0.920285786912818,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -6456,7 +9042,16 @@
             "cx_count": 10,
             "swap_count": 0,
             "tvd": 0.04409790039062607,
+            "tvd_exact": 0.03262623766479214,
             "noisy_fidelity": 0.9479047489784924,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -6474,8 +9069,17 @@
             "routed_cx_count": 10,
             "cx_count": 10,
             "swap_count": 0,
-            "tvd": 0.04495239257812607,
-            "noisy_fidelity": 0.9450659799994863,
+            "tvd": 0.04516601562500107,
+            "tvd_exact": 0.03469173126315519,
+            "noisy_fidelity": 0.9450659799994864,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 103
         },
@@ -6494,7 +9098,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05577596028645844,
+            "tvd_exact": 0.042566825467262724,
             "noisy_fidelity": 0.9203117731350927,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -6513,7 +9126,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05568440755208344,
+            "tvd_exact": 0.042620348640174326,
             "noisy_fidelity": 0.920285786912818,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -6532,7 +9154,16 @@
             "cx_count": 10,
             "swap_count": 0,
             "tvd": 0.04489135742187607,
+            "tvd_exact": 0.03262623766479214,
             "noisy_fidelity": 0.9479047489784924,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -6550,8 +9181,17 @@
             "routed_cx_count": 10,
             "cx_count": 10,
             "swap_count": 0,
-            "tvd": 0.04608154296875107,
-            "noisy_fidelity": 0.9450659799994863,
+            "tvd": 0.04571533203125107,
+            "tvd_exact": 0.03469173126315519,
+            "noisy_fidelity": 0.9450659799994864,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 104
         },
@@ -6570,7 +9210,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05373128255208344,
+            "tvd_exact": 0.042566825467262724,
             "noisy_fidelity": 0.9203117731350927,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -6589,7 +9238,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05379231770833344,
+            "tvd_exact": 0.042620348640174326,
             "noisy_fidelity": 0.920285786912818,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -6608,7 +9266,16 @@
             "cx_count": 10,
             "swap_count": 0,
             "tvd": 0.04434204101562607,
+            "tvd_exact": 0.03262623766479214,
             "noisy_fidelity": 0.9479047489784924,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -6626,8 +9293,17 @@
             "routed_cx_count": 10,
             "cx_count": 10,
             "swap_count": 0,
-            "tvd": 0.04592895507812607,
-            "noisy_fidelity": 0.9450659799994863,
+            "tvd": 0.04504394531250107,
+            "tvd_exact": 0.03469173126315519,
+            "noisy_fidelity": 0.9450659799994864,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 105
         },
@@ -6646,7 +9322,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05425008138020844,
+            "tvd_exact": 0.042566825467262724,
             "noisy_fidelity": 0.9203117731350927,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -6665,7 +9350,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05418904622395844,
+            "tvd_exact": 0.042620348640174326,
             "noisy_fidelity": 0.920285786912818,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -6684,7 +9378,16 @@
             "cx_count": 10,
             "swap_count": 0,
             "tvd": 0.04281616210937607,
+            "tvd_exact": 0.03262623766479214,
             "noisy_fidelity": 0.9479047489784924,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -6702,8 +9405,17 @@
             "routed_cx_count": 10,
             "cx_count": 10,
             "swap_count": 0,
-            "tvd": 0.04598999023437607,
-            "noisy_fidelity": 0.9450659799994863,
+            "tvd": 0.04492187500000107,
+            "tvd_exact": 0.03469173126315519,
+            "noisy_fidelity": 0.9450659799994864,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 106
         },
@@ -6722,7 +9434,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.04867553710937607,
+            "tvd_exact": 0.042566825467262724,
             "noisy_fidelity": 0.9203117731350927,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -6741,7 +9462,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.04946899414062607,
+            "tvd_exact": 0.042620348640174326,
             "noisy_fidelity": 0.920285786912818,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -6760,7 +9490,16 @@
             "cx_count": 10,
             "swap_count": 0,
             "tvd": 0.04287719726562607,
+            "tvd_exact": 0.03262623766479214,
             "noisy_fidelity": 0.9479047489784924,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -6778,8 +9517,17 @@
             "routed_cx_count": 10,
             "cx_count": 10,
             "swap_count": 0,
-            "tvd": 0.04592895507812607,
-            "noisy_fidelity": 0.9450659799994863,
+            "tvd": 0.04553222656250107,
+            "tvd_exact": 0.03469173126315519,
+            "noisy_fidelity": 0.9450659799994864,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 107
         },
@@ -6798,7 +9546,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05294799804687607,
+            "tvd_exact": 0.042566825467262724,
             "noisy_fidelity": 0.9203117731350927,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -6817,7 +9574,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05297851562500107,
+            "tvd_exact": 0.042620348640174326,
             "noisy_fidelity": 0.920285786912818,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -6836,7 +9602,16 @@
             "cx_count": 10,
             "swap_count": 0,
             "tvd": 0.04452514648437607,
+            "tvd_exact": 0.03262623766479214,
             "noisy_fidelity": 0.9479047489784924,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -6854,8 +9629,17 @@
             "routed_cx_count": 10,
             "cx_count": 10,
             "swap_count": 0,
-            "tvd": 0.04638671875000107,
-            "noisy_fidelity": 0.9450659799994863,
+            "tvd": 0.04635620117187607,
+            "tvd_exact": 0.03469173126315519,
+            "noisy_fidelity": 0.9450659799994864,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 108
         },
@@ -6874,7 +9658,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05357869466145844,
+            "tvd_exact": 0.042566825467262724,
             "noisy_fidelity": 0.9203117731350927,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -6893,7 +9686,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05357869466145844,
+            "tvd_exact": 0.042620348640174326,
             "noisy_fidelity": 0.920285786912818,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -6912,7 +9714,16 @@
             "cx_count": 10,
             "swap_count": 0,
             "tvd": 0.04287719726562607,
+            "tvd_exact": 0.03262623766479214,
             "noisy_fidelity": 0.9479047489784924,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -6930,8 +9741,17 @@
             "routed_cx_count": 10,
             "cx_count": 10,
             "swap_count": 0,
-            "tvd": 0.04577636718750107,
-            "noisy_fidelity": 0.9450659799994863,
+            "tvd": 0.04620361328125107,
+            "tvd_exact": 0.03469173126315519,
+            "noisy_fidelity": 0.9450659799994864,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 109
         },
@@ -6950,7 +9770,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05177815755208344,
+            "tvd_exact": 0.042566825467262724,
             "noisy_fidelity": 0.9203117731350927,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -6969,7 +9798,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05147298177083344,
+            "tvd_exact": 0.042620348640174326,
             "noisy_fidelity": 0.920285786912818,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -6988,7 +9826,16 @@
             "cx_count": 10,
             "swap_count": 0,
             "tvd": 0.04382324218750107,
+            "tvd_exact": 0.03262623766479214,
             "noisy_fidelity": 0.9479047489784924,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -7006,8 +9853,17 @@
             "routed_cx_count": 10,
             "cx_count": 10,
             "swap_count": 0,
-            "tvd": 0.04467773437500107,
-            "noisy_fidelity": 0.9450659799994863,
+            "tvd": 0.04574584960937607,
+            "tvd_exact": 0.03469173126315519,
+            "noisy_fidelity": 0.9450659799994864,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 110
         },
@@ -7026,7 +9882,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05278523763020844,
+            "tvd_exact": 0.042566825467262724,
             "noisy_fidelity": 0.9203117731350927,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -7045,7 +9910,16 @@
             "cx_count": 15,
             "swap_count": 0,
             "tvd": 0.05238850911458344,
+            "tvd_exact": 0.042620348640174326,
             "noisy_fidelity": 0.920285786912818,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -7064,7 +9938,16 @@
             "cx_count": 10,
             "swap_count": 0,
             "tvd": 0.04376220703125107,
+            "tvd_exact": 0.03262623766479214,
             "noisy_fidelity": 0.9479047489784924,
+            "final_layout": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+            ],
             "shots": 32768,
             "seed": 111
         },
@@ -7082,8 +9965,17 @@
             "routed_cx_count": 10,
             "cx_count": 10,
             "swap_count": 0,
-            "tvd": 0.04565429687500107,
-            "noisy_fidelity": 0.9450659799994863,
+            "tvd": 0.04675292968750107,
+            "tvd_exact": 0.03469173126315519,
+            "noisy_fidelity": 0.9450659799994864,
+            "final_layout": [
+                5,
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
             "shots": 32768,
             "seed": 111
         }

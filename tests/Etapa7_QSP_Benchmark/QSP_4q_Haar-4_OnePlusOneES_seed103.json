@@ -1,0 +1,50 @@
+{
+    "seed": 103,
+    "filename_target_circuit": "results/target_circuits/target_HAAR_4.json",
+    "resume_from_checkpoint": true,
+    "num_qubits": 4,
+    "min_depth": 4,
+    "target_depth": 20,
+    "max_depth": 40,
+    "max_allowed_cx": 14,
+    "allowed_gates": [
+        "IGate",
+        "HGate",
+        "RXGate",
+        "RYGate",
+        "RZGate",
+        "CXGate"
+    ],
+    "max_evaluations": 20000,
+    "results_subdir": "results/paper_natcomp/runs",
+    "backend_seed": 42,
+    "metadata": {
+        "target": "Haar-4",
+        "method": "OnePlusOneES",
+        "num_qubits": 4,
+        "budget": 20000
+    },
+    "optimizer_type": "one_plus_one_es",
+    "population_size": 1,
+    "elitism_size": 1,
+    "tournament_size": 1,
+    "c_factor": 0.85,
+    "phases": [
+        {
+            "fitness_evaluator": "CNOT_PENALTY",
+            "use_stepsize": true,
+            "use_adaptive_rates": false,
+            "crossover_rate": 0.0,
+            "mutation_rate": 1.0,
+            "use_bandit_mutation": false,
+            "parent_selection": "TOURNAMENT",
+            "survivor_selection": "TOURNAMENT",
+            "use_fitness_sharing": false,
+            "crossover_strategy": "singlepoint",
+            "generations": 35000,
+            "fidelity_threshold_stop": null,
+            "max_evaluations": null,
+            "result_filepath": "results/paper_natcomp/runs/pha=0_CP_si_to_to_FX_RD_ST_NL/454ce9b6_results.json"
+        }
+    ]
+}

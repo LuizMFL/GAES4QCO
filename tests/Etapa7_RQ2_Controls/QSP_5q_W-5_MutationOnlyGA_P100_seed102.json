@@ -1,0 +1,50 @@
+{
+    "seed": 102,
+    "filename_target_circuit": "results/target_circuits/target_W_5.json",
+    "resume_from_checkpoint": true,
+    "num_qubits": 5,
+    "min_depth": 5,
+    "target_depth": 25,
+    "max_depth": 50,
+    "max_allowed_cx": 35,
+    "allowed_gates": [
+        "IGate",
+        "HGate",
+        "RXGate",
+        "RYGate",
+        "RZGate",
+        "CXGate"
+    ],
+    "max_evaluations": 25000,
+    "results_subdir": "results/paper_natcomp/runs/rq2",
+    "backend_seed": 42,
+    "metadata": {
+        "target": "W-5",
+        "method": "MutationOnlyGA_P100",
+        "num_qubits": 5,
+        "budget": 25000
+    },
+    "optimizer_type": "ga",
+    "population_size": 100,
+    "elitism_size": 10,
+    "tournament_size": 3,
+    "c_factor": 0.85,
+    "phases": [
+        {
+            "fitness_evaluator": "CNOT_PENALTY",
+            "use_stepsize": true,
+            "use_adaptive_rates": false,
+            "crossover_rate": 0.0,
+            "mutation_rate": 1.0,
+            "use_bandit_mutation": false,
+            "parent_selection": "TOURNAMENT",
+            "survivor_selection": "TOURNAMENT",
+            "use_fitness_sharing": false,
+            "crossover_strategy": "singlepoint",
+            "generations": 1000,
+            "fidelity_threshold_stop": null,
+            "max_evaluations": null,
+            "result_filepath": "results/paper_natcomp/runs/rq2/pha=0_CP_si_to_to_FX_RD_ST_NL/69b3ac5e_results.json"
+        }
+    ]
+}

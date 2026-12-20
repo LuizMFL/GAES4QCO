@@ -220,6 +220,7 @@ def test_run_statistical_analysis_on_synthetic_fixture(tmp_path: Path) -> None:
             for method in methods:
                 fid = offsets[method] + (seed - 100) * 0.001
                 tvd = max(0.01, 1.0 - fid + topo_penalty)
+                tvd_exact = max(0.008, tvd - 0.002)
                 noisy_fid = max(0.05, min(0.99, fid - 0.05 - topo_penalty))
                 stage7_records.append(
                     {
@@ -239,8 +240,10 @@ def test_run_statistical_analysis_on_synthetic_fixture(tmp_path: Path) -> None:
                         "routed_cx_count": 4 if topo == "line_4" else 3,
                         "swap_count": 1 if topo == "line_4" else 0,
                         "tvd": tvd,
+                        "tvd_exact": tvd_exact,
                         "noisy_fidelity_opt0": max(0.04, noisy_fid - 0.03),
                         "tvd_opt0": min(0.99, tvd + 0.03),
+                        "tvd_exact_opt0": min(0.99, tvd_exact + 0.03),
                         "physical_depth_opt0": 18 if topo == "line_4" else 16,
                         "routed_cx_count_opt0": 7 if topo == "line_4" else 5,
                         "swap_count_opt0": 2 if topo == "line_4" else 1,
@@ -259,6 +262,7 @@ def test_run_statistical_analysis_on_synthetic_fixture(tmp_path: Path) -> None:
             "swap_count": 1 if topo == "line_4" else 0,
             "noisy_fidelity": (0.86 if topo == "line_4" else 0.90) + (seed - 100) * 0.002,
             "tvd": (0.06 if topo == "line_4" else 0.04) + (seed - 100) * 0.002,
+            "tvd_exact": (0.058 if topo == "line_4" else 0.038) + (seed - 100) * 0.002,
             "shots": 32768,
             "seed": seed,
         }
@@ -826,3 +830,376 @@ def test_p1_canonical_and_haar_panel_hierarchical_summaries() -> None:
     assert cs["metrics"]["noisy_fidelity"]["n_states"] == 5.0
     # Median across the 5 state medians (state_idx=2, opt_idx=1 -> 0.821)
     assert math.isclose(cs["metrics"]["noisy_fidelity"]["median"], 0.821, abs_tol=1e-12)
+
+
+def test_tvd_exact_metrics_and_compare_paired_tie_diagnostics() -> None:
+    assert "tvd_exact" in METRICS
+    assert "tvd_exact_opt0" in METRICS
+    assert "tvd_exact" in TOPOLOGY_METRICS
+    assert "tvd_exact_opt0" in TOPOLOGY_METRICS
+    assert "tvd_exact" in QISKIT_METRIC_MAP
+
+    x = [0.90, 0.85, 0.80, 0.75, 0.70, 0.65, 0.60, 0.55]
+    y = [0.90, 0.85, 0.78, 0.72, 0.68, 0.60, 0.58, 0.50]
+    res = compare_paired_methods(x, y)
+    assert res["n"] == 8
+    assert res["n_zero"] == 2
+    assert res["n_nonzero"] == 6
+    assert res["zero_method"] == "wilcox"
+    assert 0.0 <= float(res["pratt_p_value"]) <= 1.0
+
+    all_ties = compare_paired_methods([0.5] * 6, [0.5] * 6)
+    assert all_ties["n_zero"] == 6
+    assert all_ties["n_nonzero"] == 0
+    assert all_ties["zero_method"] == "wilcox"
+    assert all_ties["pratt_p_value"] == 1.0
+
+
+def test_tost_paired_wilcoxon_equivalence_vs_underpowered_and_shifted() -> None:
+    import statistical_analysis as sa
+
+    # 1. Tight near-identical paired samples within margin=0.02 -> equivalent is True
+    base = np.linspace(0.70, 0.95, 16)
+    jitter = np.array([0.001, -0.001, 0.002, -0.002] * 4)
+    res_eq = sa.tost_paired_wilcoxon(base + jitter, base, margin=0.02, seed=42, n_boot=1000)
+    assert res_eq["p_tost"] < 0.05
+    assert float(res_eq["ci90_low"]) > -0.02
+    assert float(res_eq["ci90_high"]) < 0.02
+    assert res_eq["equivalent"] is True
+
+    # 2. Shifted sample (+0.035 > 0.02) -> equivalent is False
+    res_shift = sa.tost_paired_wilcoxon(base + 0.035, base, margin=0.02, seed=42, n_boot=1000)
+    assert res_shift["p_tost"] >= 0.05
+    assert res_shift["equivalent"] is False
+
+    # 3. Noisy underpowered sample (two-sided p_raw ~ 0.70, wide CI >> [-0.02, 0.02]) -> equivalent is False
+    noisy_diffs = np.array([-0.18, 0.21, -0.15, 0.19, -0.22, 0.17, -0.11, 0.14])
+    two_sided = compare_paired_methods(base[:8] + noisy_diffs, base[:8])
+    assert two_sided["p_value"] > 0.50
+    res_noisy = sa.tost_paired_wilcoxon(base[:8] + noisy_diffs, base[:8], margin=0.02, seed=42, n_boot=1000)
+    assert res_noisy["equivalent"] is False
+
+
+def test_stratified_paired_permutation_test_equal_target_weighting_and_determinism() -> None:
+    import statistical_analysis as sa
+
+    # 5 15-seed strata (+0.10) and 5 12-seed strata (+0.30) -> equal-weighted t_obs_median == 0.20 (NOT 25.5/135 = 0.1889)
+    x = [0.60] * (15 * 5) + [0.80] * (12 * 5)
+    y = [0.50] * (15 * 5 + 12 * 5)
+    strata = (
+        [f"T4_{g}" for g in range(5) for _ in range(15)]
+        + [f"T56_{g}" for g in range(5) for _ in range(12)]
+    )
+
+    perm_a = sa.stratified_paired_permutation_test(x, y, strata, n_perm=5000, seed=42)
+    perm_b = sa.stratified_paired_permutation_test(x, y, strata, n_perm=5000, seed=42)
+    assert perm_a == perm_b
+    assert math.isclose(perm_a["t_obs_median"], 0.20, rel_tol=1e-12, abs_tol=1e-12)
+    assert math.isclose(perm_a["t_obs_mean"], 0.20, rel_tol=1e-12, abs_tol=1e-12)
+    assert 0.0 < perm_a["p_perm"] <= 1.0
+    assert perm_a["p_perm"] < 0.01
+    assert perm_a["p_perm_mean"] < 0.001
+    assert perm_a["n_strata"] == 10.0
+
+    # All-zero differences -> exact p_perm == 1.0
+    perm_zero = sa.stratified_paired_permutation_test(y, y, strata, n_perm=1000, seed=42)
+    assert perm_zero["p_perm"] == 1.0
+
+
+def test_compute_factorial_2x2_effects_additive_and_interactive() -> None:
+    import statistical_analysis as sa
+
+    # Synthetic 2x2 factorial across 2 targets x 6 seeds = 12 paired blocks (with 2 topologies each)
+    # Additive case: disabling xover adds +0.12, contracting P (100->10) adds +0.08, interaction = 0.0
+    additive_records: list[dict[str, Any]] = []
+    interactive_records: list[dict[str, Any]] = []
+    for t_idx, (nq, target) in enumerate([(4, "GHZ-4"), (5, "W-5")]):
+        for s_idx, seed in enumerate(range(100, 106)):
+            base = 0.50 + 0.02 * t_idx + 0.005 * s_idx
+            cells_add = {
+                "Fact_P100_XoverOn": base,
+                "Fact_P100_XoverOff": base + 0.12,
+                "Fact_P10_XoverOn": base + 0.08,
+                "Fact_P10_XoverOff": base + 0.20,
+            }
+            # Synergistic interaction: extra +0.06 in (P=10, Off) -> d_xover|10 = 0.18, d_xover|100 = 0.12
+            # -> M_xover = 0.15, M_P = 0.11, Interaction = 0.5*(0.18 - 0.12) = +0.03
+            cells_int = {
+                **cells_add,
+                "Fact_P10_XoverOff": base + 0.26,
+            }
+            for topo in (f"line_{nq}", f"ring_{nq}"):
+                for method, val in cells_add.items():
+                    additive_records.append({
+                        "num_qubits": nq,
+                        "target": target,
+                        "method": method,
+                        "seed": seed,
+                        "topology": topo,
+                        "ideal_fidelity": val,
+                        "noisy_fidelity": val - 0.04,
+                    })
+                for method, val in cells_int.items():
+                    interactive_records.append({
+                        "num_qubits": nq,
+                        "target": target,
+                        "method": method,
+                        "seed": seed,
+                        "topology": topo,
+                        "ideal_fidelity": val,
+                        "noisy_fidelity": val - 0.04,
+                    })
+
+    res_add = sa.compute_factorial_2x2_effects(additive_records, metric="ideal_fidelity")
+    assert res_add["n_blocks"] == 12
+    c_add = {row["contrast"]: row for row in res_add["contrasts"]}
+    assert math.isclose(c_add["simple_xover_at_P100"]["median"], 0.12, abs_tol=1e-12)
+    assert math.isclose(c_add["simple_xover_at_P10"]["median"], 0.12, abs_tol=1e-12)
+    assert math.isclose(c_add["main_effect_disabling_xover"]["median"], 0.12, abs_tol=1e-12)
+    assert math.isclose(c_add["main_effect_pop_100_to_10"]["median"], 0.08, abs_tol=1e-12)
+    assert math.isclose(c_add["interaction_xover_by_pop"]["median"], 0.0, abs_tol=1e-12)
+    assert c_add["interaction_xover_by_pop"]["p_raw"] == 1.0
+    assert all(row["holm_family_size"] == 5 for row in res_add["contrasts"])
+
+    res_int = sa.compute_factorial_2x2_effects(interactive_records, metric="ideal_fidelity")
+    c_int = {row["contrast"]: row for row in res_int["contrasts"]}
+    assert math.isclose(c_int["main_effect_disabling_xover"]["median"], 0.15, abs_tol=1e-12)
+    assert math.isclose(c_int["main_effect_pop_100_to_10"]["median"], 0.11, abs_tol=1e-12)
+    assert math.isclose(c_int["interaction_xover_by_pop"]["median"], 0.03, abs_tol=1e-12)
+    assert c_int["interaction_xover_by_pop"]["p_holm"] < 0.05
+
+
+def test_unsigned_zero_latex_formatting_and_dereplicated_deterministic_summary(tmp_path: Path) -> None:
+    import json
+
+    import statistical_analysis as sa
+
+    # 1. Verify -1e-7 and +1e-7 differences never render as -0.0000 or +0.0000 in _generate_latex_tables
+    methods = [
+        "MultiPhase_AdaptiveGA",
+        "MultiPhase_StaticGA",
+        "SinglePhase_CoupledGA",
+        "OnePlusOneES",
+        "RandomSearch",
+    ]
+    shifts = {
+        "MultiPhase_AdaptiveGA": 0.0,
+        "MultiPhase_StaticGA": 1e-7,
+        "SinglePhase_CoupledGA": -1e-7,
+        "OnePlusOneES": 2e-7,
+        "RandomSearch": -2e-7,
+    }
+    s7_recs = []
+    qk_recs = []
+    for seed in [100, 101, 102, 103, 104]:
+        for topo in ["line_4", "ring_4"]:
+            qk_recs.append({
+                "num_qubits": 4,
+                "target": "GHZ-4",
+                "topology": topo,
+                "optimization_level": 3,
+                "physical_depth": 10,
+                "cx_count": 3,
+                "swap_count": 0,
+                "noisy_fidelity": 0.90,
+                "tvd": 0.05,
+                "tvd_exact": 0.05,
+                "seed": seed,
+            })
+            for m in methods:
+                eps = shifts[m]
+                s7_recs.append({
+                    "num_qubits": 4,
+                    "target": "GHZ-4",
+                    "method": m,
+                    "seed": seed,
+                    "topology": topo,
+                    "ideal_fidelity": 0.90 + eps,
+                    "noisy_fidelity": 0.90 + eps,
+                    "tvd": 0.05 + eps,
+                    "tvd_exact": 0.05 + eps,
+                    "logical_depth": 10,
+                    "physical_depth": 10,
+                    "cx_count": 3,
+                    "routed_cx_count": 3,
+                    "swap_count": 0,
+                    "total_evaluations": 20000,
+                })
+
+    s7_p = tmp_path / "stage7_noisy_evaluation.json"
+    qk_p = tmp_path / "qiskit_deterministic_baselines.json"
+    s16_p = tmp_path / "stages_1_to_6_audit.json"
+    s7_p.write_text(json.dumps({"records": s7_recs}))
+    qk_p.write_text(json.dumps({"records": qk_recs}))
+    s16_p.write_text(json.dumps({"stages": {}}))
+
+    sa.run_statistical_analysis(s7_p, qk_p, s16_p, output_dir=tmp_path, n_boot=50)
+    tex = (tmp_path / "latex_tables.tex").read_text(encoding="utf-8")
+    assert "-0.0000" not in tex
+    assert "+0.0000" not in tex
+    assert "$-0.0000$" not in tex
+    assert "0.0000" in tex
+
+    # 2. De-replicated deterministic baselines: 7 structured targets x (15/12 seeds = 93 records per topology)
+    structured_specs = [
+        (4, "GHZ-4", 15),
+        (4, "W-4", 15),
+        (4, "Dicke-4-2", 15),
+        (5, "GHZ-5", 12),
+        (5, "W-5", 12),
+        (6, "GHZ-6", 12),
+        (6, "W-6", 12),
+    ]
+    canon_recs = []
+    qiskit_det_recs = []
+    sparse_recs = []
+    for nq, target, n_seeds in structured_specs:
+        for topo in (f"line_{nq}", f"ring_{nq}"):
+            for s_i in range(n_seeds):
+                canon_recs.append({
+                    "num_qubits": nq,
+                    "target": target,
+                    "method": "Analytic_Canonical",
+                    "topology": topo,
+                    "optimization_level": 3,
+                    "routed_cx_count": 2 * nq,
+                    "swap_count": 0,
+                    "noisy_fidelity": 0.94,
+                    "tvd": 0.03,
+                    "tvd_exact": 0.028,
+                    "seed": 100 + s_i,
+                })
+                qiskit_det_recs.append({
+                    "num_qubits": nq,
+                    "target": target,
+                    "topology": topo,
+                    "optimization_level": 3,
+                    "cx_count": 8 * nq,
+                    "swap_count": 2,
+                    "noisy_fidelity": 0.72,
+                    "tvd": 0.16,
+                    "tvd_exact": 0.155,
+                    "seed": 100 + s_i,
+                })
+                sparse_recs.append({
+                    "num_qubits": nq,
+                    "target": target,
+                    "method": "Sparse_GleinigHoefler",
+                    "topology": topo,
+                    "optimization_level": 3,
+                    "routed_cx_count": 2 * nq - 1,
+                    "swap_count": 0,
+                    "noisy_fidelity": 0.95,
+                    "tvd": 0.025,
+                    "tvd_exact": 0.023,
+                    "seed": 100 + s_i,
+                })
+
+    derep = sa.summarize_dereplicated_deterministic_baselines(canon_recs, qiskit_det_recs, sparse_recs)
+    assert derep["n_structured_targets"] == 7
+    for topo_key in ("line_n", "ring_n"):
+        assert derep["by_topology"][topo_key]["n_targets"] == 7
+        assert derep["by_topology"][topo_key]["canon_vs_qiskit"]["n_targets"] == 7
+        assert derep["by_topology"][topo_key]["canon_vs_qiskit"]["noisy_fidelity_wins"] == 7
+    # Ensure zero n=93 pseudo-replicated sample sizes or p-values appear anywhere in serialized output
+    derep_str = json.dumps(derep)
+    assert '"n": 93' not in derep_str
+    assert '"n_pairs": 93' not in derep_str
+    assert '"n_targets": 93' not in derep_str
+
+
+def test_rq3_compactness_correlations_runtime_table_and_haar_friedman(tmp_path: Path) -> None:
+    import json
+
+    import statistical_analysis as sa
+
+    # 1. RQ3 compactness correlation & shared-noise circuit-level de-replication
+    records = []
+    for idx in range(1, 13):
+        cx = idx * 4
+        nfid = 0.98 - 0.025 * idx
+        tvd = 0.01 + 0.02 * idx
+        records.append({
+            "num_qubits": 4,
+            "target": "GHZ-4",
+            "method": "OnePlusOneES",
+            "seed": 100 + idx,
+            "topology": "line_4",
+            "ideal_fidelity": 0.995,
+            "routed_cx_count": cx,
+            "physical_depth": cx + 4,
+            "swap_count": idx // 2,
+            "noisy_fidelity": nfid,
+            "tvd": tvd,
+            "tvd_exact": tvd - 0.001,
+        })
+
+    paired_deltas = []
+    for c_seed in (100, 101, 102, 103, 104, 105):
+        for cal_seed in (42, 142, 242, 342, 442):
+            paired_deltas.append({
+                "method": "OnePlusOneES",
+                "target": "GHZ-4",
+                "circuit_seed": c_seed,
+                "calibration_seed": cal_seed,
+                "delta_noisy_fidelity_ring_minus_line": 0.001,
+                "delta_tvd_ring_minus_line": -0.0005,
+                "delta_swap_ring_minus_line": 0,
+                "delta_routed_cx_ring_minus_line": 0,
+            })
+
+    rq3_res = sa.compute_rq3_compactness_correlations(
+        records,
+        {"metadata": {"calibration_seeds": [42, 142, 242, 342, 442]}, "paired_deltas": paired_deltas, "records": []},
+    )
+    assert rq3_res["spearman_correlations"]["all_records"]["routed_cx_vs_noisy_fidelity"]["rho"] < -0.95
+    assert rq3_res["shared_noise_by_method"]["OnePlusOneES"]["n_unique_circuits"] == 6
+
+    # 2. Runtime table aggregation across multi-phase and nested subdirectory configs
+    suite_dir = tmp_path / "Etapa7_TestSuite" / "sub_panel"
+    suite_dir.mkdir(parents=True)
+    res_dir = tmp_path / "runs"
+    res_dir.mkdir(parents=True)
+    for s_i in range(3):
+        p0_res = res_dir / f"run{s_i}_p0_results.json"
+        p1_res = res_dir / f"run{s_i}_p1_results.json"
+        p0_res.write_text(json.dumps({"summary": {"phase_duration_seconds": 10.0 + s_i, "total_fitness_evaluations": 8000}}))
+        p1_res.write_text(json.dumps({"summary": {"phase_duration_seconds": 15.0 + s_i, "total_fitness_evaluations": 12000}}))
+        cfg_json = suite_dir / f"exp_{s_i}.json"
+        cfg_json.write_text(json.dumps({
+            "metadata": {"method": "MultiPhase_AdaptiveGA", "target": "GHZ-4", "num_qubits": 4, "budget": 20000},
+            "explicit_config_paths": [
+                str(res_dir / f"run{s_i}_p0_config.json"),
+                str(res_dir / f"run{s_i}_p1_config.json"),
+            ],
+        }))
+
+    rt_rows = sa.compute_runtime_table_all_methods([tmp_path / "Etapa7_TestSuite"])
+    assert len(rt_rows) == 1
+    assert rt_rows[0]["method"] == "MultiPhase_AdaptiveGA"
+    assert rt_rows[0]["n_runs"] == 3
+    assert math.isclose(rt_rows[0]["median_seconds"], 27.0, abs_tol=1e-9)
+
+    # 3. Cross-state Friedman test over K=5 Haar states
+    haar_recs = []
+    for m_idx, m_name in enumerate(("OnePlusOneES_COBYLA", "OnePlusOneES", "RandomSearch")):
+        for s_idx, s_seed in enumerate((46, 146, 246, 346, 446)):
+            for o_seed in (100, 101, 102):
+                haar_recs.append({
+                    "num_qubits": 5,
+                    "target": f"Haar-5-s{s_idx}",
+                    "method": m_name,
+                    "topology": "line_5",
+                    "state_seed": s_seed,
+                    "optimizer_seed": o_seed,
+                    "ideal_fidelity": 0.90 - 0.20 * m_idx + 0.01 * s_idx,
+                    "noisy_fidelity": 0.80 - 0.15 * m_idx + 0.01 * s_idx,
+                    "tvd": 0.10 + 0.15 * m_idx - 0.005 * s_idx,
+                    "routed_cx_count": 10 + 5 * m_idx,
+                    "swap_count": m_idx,
+                })
+    haar_out = sa.summarize_haar_generalization_panel({"metadata": {"tier": 1}, "ea_records": haar_recs, "qiskit_records": []})
+    assert len(haar_out["cross_state_friedman"]) >= 1
+    assert haar_out["cross_state_friedman"][0]["n_states"] == 5
+
+

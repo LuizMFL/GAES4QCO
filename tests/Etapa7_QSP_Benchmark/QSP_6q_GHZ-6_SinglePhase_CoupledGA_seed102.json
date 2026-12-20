@@ -1,0 +1,50 @@
+{
+    "seed": 102,
+    "filename_target_circuit": "results/target_circuits/target_GHZ_6.json",
+    "resume_from_checkpoint": true,
+    "num_qubits": 6,
+    "min_depth": 6,
+    "target_depth": 30,
+    "max_depth": 60,
+    "max_allowed_cx": 75,
+    "allowed_gates": [
+        "IGate",
+        "HGate",
+        "RXGate",
+        "RYGate",
+        "RZGate",
+        "CXGate"
+    ],
+    "max_evaluations": 30000,
+    "results_subdir": "results/paper_natcomp/runs",
+    "backend_seed": 42,
+    "metadata": {
+        "target": "GHZ-6",
+        "method": "SinglePhase_CoupledGA",
+        "num_qubits": 6,
+        "budget": 30000
+    },
+    "optimizer_type": "ga",
+    "population_size": 100,
+    "elitism_size": 2,
+    "tournament_size": 3,
+    "c_factor": 0.85,
+    "phases": [
+        {
+            "fitness_evaluator": "CNOT_PENALTY",
+            "use_stepsize": true,
+            "use_adaptive_rates": false,
+            "crossover_rate": 0.8,
+            "mutation_rate": 0.3,
+            "use_bandit_mutation": false,
+            "parent_selection": "TOURNAMENT",
+            "survivor_selection": "TOURNAMENT",
+            "use_fitness_sharing": false,
+            "crossover_strategy": "blockwise",
+            "generations": 1000,
+            "fidelity_threshold_stop": null,
+            "max_evaluations": null,
+            "result_filepath": "results/paper_natcomp/runs/pha=0_CP_bl_to_to_FX_RD_ST_NL/526aa86c_results.json"
+        }
+    ]
+}

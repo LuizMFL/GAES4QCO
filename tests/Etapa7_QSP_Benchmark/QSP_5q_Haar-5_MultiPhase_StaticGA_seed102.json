@@ -1,0 +1,65 @@
+{
+    "seed": 102,
+    "filename_target_circuit": "results/target_circuits/target_HAAR_5.json",
+    "resume_from_checkpoint": true,
+    "num_qubits": 5,
+    "min_depth": 5,
+    "target_depth": 25,
+    "max_depth": 50,
+    "max_allowed_cx": 35,
+    "allowed_gates": [
+        "IGate",
+        "HGate",
+        "RXGate",
+        "RYGate",
+        "RZGate",
+        "CXGate"
+    ],
+    "max_evaluations": 25000,
+    "results_subdir": "results/paper_natcomp/runs",
+    "backend_seed": 42,
+    "metadata": {
+        "target": "Haar-5",
+        "method": "MultiPhase_StaticGA",
+        "num_qubits": 5,
+        "budget": 25000
+    },
+    "optimizer_type": "ga",
+    "population_size": 100,
+    "elitism_size": 2,
+    "tournament_size": 3,
+    "phases": [
+        {
+            "fitness_evaluator": "DEFAULT",
+            "use_stepsize": false,
+            "use_adaptive_rates": false,
+            "crossover_rate": 0.8,
+            "mutation_rate": 0.3,
+            "use_bandit_mutation": false,
+            "parent_selection": "TOURNAMENT",
+            "survivor_selection": "TOURNAMENT",
+            "use_fitness_sharing": false,
+            "crossover_strategy": "blockwise",
+            "generations": 300,
+            "fidelity_threshold_stop": 0.9999,
+            "max_evaluations": 10000,
+            "result_filepath": "results/paper_natcomp/runs/pha=0_FD_bl_to_to_FX_RD_NR_NL/f48f7657_results.json"
+        },
+        {
+            "fitness_evaluator": "CNOT_PENALTY",
+            "use_stepsize": false,
+            "use_adaptive_rates": false,
+            "crossover_rate": 0.8,
+            "mutation_rate": 0.3,
+            "use_bandit_mutation": false,
+            "parent_selection": "TOURNAMENT",
+            "survivor_selection": "TOURNAMENT",
+            "use_fitness_sharing": false,
+            "crossover_strategy": "singlepoint",
+            "generations": 1000,
+            "fidelity_threshold_stop": null,
+            "max_evaluations": null,
+            "result_filepath": "results/paper_natcomp/runs/pha=0_FD_bl_to_to_FX_RD_NR_NL/pha=1_CP_si_to_to_FX_RD_NR_NL/c9433805_results.json"
+        }
+    ]
+}

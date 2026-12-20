@@ -1,0 +1,66 @@
+{
+    "seed": 106,
+    "filename_target_circuit": "results/target_circuits/target_DICKE_4_2.json",
+    "resume_from_checkpoint": true,
+    "num_qubits": 4,
+    "min_depth": 4,
+    "target_depth": 20,
+    "max_depth": 40,
+    "max_allowed_cx": 14,
+    "allowed_gates": [
+        "IGate",
+        "HGate",
+        "RXGate",
+        "RYGate",
+        "RZGate",
+        "CXGate"
+    ],
+    "max_evaluations": 20000,
+    "results_subdir": "results/paper_natcomp/runs/rq2",
+    "backend_seed": 42,
+    "metadata": {
+        "target": "Dicke-4-2",
+        "method": "StaticGA_Matched",
+        "num_qubits": 4,
+        "budget": 20000
+    },
+    "optimizer_type": "ga",
+    "population_size": 100,
+    "elitism_size": 10,
+    "tournament_size": 3,
+    "fixed_angle_sigma": 0.5,
+    "phases": [
+        {
+            "fitness_evaluator": "DEFAULT",
+            "use_stepsize": false,
+            "use_adaptive_rates": false,
+            "crossover_rate": 0.7,
+            "mutation_rate": 0.35,
+            "use_bandit_mutation": false,
+            "parent_selection": "TOURNAMENT",
+            "survivor_selection": "TOURNAMENT",
+            "use_fitness_sharing": false,
+            "crossover_strategy": "blockwise",
+            "generations": 300,
+            "fidelity_threshold_stop": 0.9999,
+            "max_evaluations": 8000,
+            "result_filepath": "results/paper_natcomp/runs/rq2/pha=0_FD_bl_to_to_FX_RD_NR_NL/79568765_results.json"
+        },
+        {
+            "fitness_evaluator": "CNOT_PENALTY",
+            "use_stepsize": false,
+            "use_adaptive_rates": false,
+            "crossover_rate": 0.7,
+            "mutation_rate": 0.35,
+            "use_bandit_mutation": false,
+            "parent_selection": "TOURNAMENT",
+            "survivor_selection": "TOURNAMENT",
+            "use_fitness_sharing": false,
+            "crossover_strategy": "singlepoint",
+            "generations": 1000,
+            "fidelity_threshold_stop": null,
+            "max_evaluations": null,
+            "result_filepath": "results/paper_natcomp/runs/rq2/pha=0_FD_bl_to_to_FX_RD_NR_NL/pha=1_CP_si_to_to_FX_RD_NR_NL/006bbf04_results.json"
+        }
+    ]
+}
