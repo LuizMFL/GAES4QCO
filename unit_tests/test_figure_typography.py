@@ -219,7 +219,7 @@ def test_fig2_through_fig5_panel_labels_and_canonical_nomenclature() -> None:
     txt5 = _extract_plain_text(
         gpf.PAPER_OUT_DIR / "fig5_failure_modes_diagnostics.pdf"
     )
-    for tok in ("(a1)", "(a2)", "(b)", "(c)", "Qiskit-L3", "Shende"):
+    for tok in ("(a1)", "(a2)", "(b)", "(c)", "Qiskit-L3", "Plesch LB (6, 13, 29)"):
         assert tok in txt5, f"Fig. 5 missing required label/reference {tok!r}"
     for m_lbl in canonical_5:
         assert m_lbl in txt5, f"Fig. 5 missing canonical legend label {m_lbl!r}"

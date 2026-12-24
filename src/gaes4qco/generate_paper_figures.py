@@ -1833,7 +1833,7 @@ def generate_fig5_failure_modes(
     )
 
     # -----------------------------------------------------------------------
-    # Bottom-Right Panel (c): Logical CNOT Starvation + Shende/Plesch Bounds
+    # Bottom-Right Panel (c): Logical CNOT Starvation + Plesch-Brukner Bounds
     # -----------------------------------------------------------------------
     x_q3 = np.arange(len(q_scales), dtype=np.float64)
     for m_i, method in enumerate(METHODS_ORDER):
@@ -1880,9 +1880,9 @@ def generate_fig5_failure_modes(
             zorder=3,
         )
 
-    # Overlay Shende/Plesch generic Haar-random CNOT lower bounds: 5, 12, 27 CX
-    shende_bounds = (5.0, 12.0, 27.0)
-    for idx_q, lb_cx in enumerate(shende_bounds):
+    # Overlay Plesch-Brukner generic-state CNOT lower bounds: 6, 13, 29 CX
+    plesch_bounds = (6.0, 13.0, 29.0)
+    for idx_q, lb_cx in enumerate(plesch_bounds):
         ax_c.hlines(
             lb_cx,
             float(idx_q) - 0.42,
@@ -1913,7 +1913,7 @@ def generate_fig5_failure_modes(
                 color="#111111",
                 linestyle="--",
                 linewidth=1.3,
-                label="Shende LB (5, 12, 27)",
+                label="Plesch LB (6, 13, 29)",
             )
         ],
         loc="upper left",
